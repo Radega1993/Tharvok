@@ -1,0 +1,125 @@
+{
+  "brand": "THARVOK",
+  "subtitle": "un juego del universo gol’wark",
+  "video": [
+    {
+      "path": "Assets/Tharvok/Video/THARVOK_Intro_720p.mp4",
+      "duration": 6.4,
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "audioChannels": 2,
+      "size": 900774
+    },
+    {
+      "path": "Assets/Tharvok/Video/THARVOK_Intro_1080p.mp4",
+      "duration": 6.4,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "audioChannels": 2,
+      "size": 2683553
+    }
+  ],
+  "files": [
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK.ico",
+      "sha256": "09d76360c253e7cfef66309018f7606a915e89bf3dec3683699437576c60a2e5",
+      "bytes": 148703
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Icon_1024.png",
+      "sha256": "c1d613f06c06434b45cfbd1218dcf3a21633b1295068bdcae044722c1d627e2f",
+      "bytes": 1773490
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Icon_128.png",
+      "sha256": "91a2dd75592dd5c2b4d1aa0dc1b0501129e7b7138a472abdbdb4c03f48116448",
+      "bytes": 27525
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Icon_144.png",
+      "sha256": "85dd6c384cb43c29ada8c2ece92c982d51587d8e6c7c146656e0ce9256ec8577",
+      "bytes": 34495
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Icon_16.png",
+      "sha256": "5cec58c38eefcb23978f4b9a40e298b80e0b1d792b043bd18abe1970aa9fd0de",
+      "bytes": 648
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Icon_180.png",
+      "sha256": "39fa53e97830daafdcbf2b19a6c4af097d35f899d8c7583afa3d73867f743085",
+      "bytes": 52906
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Icon_192.png",
+      "sha256": "e504a97909ee22de2674e98c67512b84a22cf9379fd3230350ff8fa5092e4a5f",
+      "bytes": 59767
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Icon_256.png",
+      "sha256": "a5167d164b34af22990b7bd685827b03d661d7f8010e2dcded34adf1fe3f8f45",
+      "bytes": 104702
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Icon_32.png",
+      "sha256": "097e2400bf2779c43dbbcb21f90c971a3463288f793e345fb485ca32bb2eb0e9",
+      "bytes": 2204
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Icon_48.png",
+      "sha256": "b566a977ebc2dd9fefbff6423e0974241b233d41f0b782b1dc9f5e54d96f9122",
+      "bytes": 4579
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Icon_512.png",
+      "sha256": "03121caf6f9d278ce8ec1d50680de500e5139fe5f38598d5181e1cc07a8555b6",
+      "bytes": 429721
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Icon_64.png",
+      "sha256": "a1296ee890c76a383ae982d2c7f31619122a0e0774b04143cfca68b0d3e6c7ca",
+      "bytes": 7621
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Icon_72.png",
+      "sha256": "b9cd52308ac4f114466a2d3518a36914bffcdc9ef9da82a0500969fe7dbc2ad7",
+      "bytes": 9434
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Icon_96.png",
+      "sha256": "16867e2e4cd54dd7e23f8c8403a1a6e78a0e6d20b2db1eee6c39fcc56576559e",
+      "bytes": 16115
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Intro_Background.jpg",
+      "sha256": "c8b1f6367baad422497370b94d9b4fceec6d2c891b945cbd44bee3c3d12fcedd",
+      "bytes": 481577
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Intro_Fallback.jpg",
+      "sha256": "aab74101c26d84927bbcc566ace97d06a2c709ad1a3434cc9cb7821a33ed4626",
+      "bytes": 453157
+    },
+    {
+      "path": "Assets/Tharvok/Art/Branding/V1_1/THARVOK_Logo.png",
+      "sha256": "47b8257c75ad017386ba32240e85c867055c298671a86599b287766956b0647b",
+      "bytes": 1248342
+    },
+    {
+      "path": "Assets/Tharvok/Video/THARVOK_Intro_1080p.mp4",
+      "sha256": "cafa49c0b7bda8fef326f2f30c8628a89e53936333c762857db47e32f09e24a4",
+      "bytes": 2683553
+    },
+    {
+      "path": "Assets/Tharvok/Video/THARVOK_Intro_720p.mp4",
+      "sha256": "c0d5d10de626cf9a63c220923a3838c2633cbba1b9dcca600a0f20ee8596b12d",
+      "bytes": 900774
+    }
+  ]
+}

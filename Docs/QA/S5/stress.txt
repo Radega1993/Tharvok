@@ -1,0 +1,6 @@
+alive=180 ticks=200
+p95_ms=0.003
+max_ms=0.06
+mono_before=900399104
+mono_after=900415488
+budget_ms=16

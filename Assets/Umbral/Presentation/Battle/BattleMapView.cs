@@ -39,19 +39,21 @@ namespace Umbral.Presentation.Battle
             {
                 long key = ((long)x << 32) | (uint)y;
                 string tile = path.Contains(key) ? "dirt" : groundId;
-                Place("terrain", tile, catalog, new Vector2(x + 0.5f, y + 0.5f), "Ground", 0);
+                PlaceFitted("terrain", tile, catalog, new Vector2(x + 0.5f, y + 0.5f), "Ground", 0, 1f, 1f);
             }
 
             if (route.Path.Count > 0)
             {
+                var entrance = route.Path[0];
                 var exit = route.Path[route.Path.Count - 1];
-                Place("terrain", "gate", catalog, CellCenter(exit.X, exit.Y), "Props", 2);
+                PlaceFitted("terrain", "entrance", catalog, CellCenter(entrance.X, entrance.Y), "Props", 2, 1.35f, 1.35f);
+                PlaceFitted("terrain", "gate", catalog, CellCenter(exit.X, exit.Y), "Props", 3, 1.7f, 1.7f);
             }
 
             for (int i = 0; i < route.Slots.Count; i++)
             {
                 var slot = route.Slots[i];
-                Place("terrain", "platform", catalog, CellCenter(slot.X, slot.Y), "Props", 1);
+                PlaceFitted("terrain", "platform", catalog, CellCenter(slot.X, slot.Y), "Props", 1, 1.12f, 1.12f);
             }
         }
 
@@ -60,11 +62,13 @@ namespace Umbral.Presentation.Battle
             return new Vector2(x + 0.5f, y + 0.5f);
         }
 
-        void Place(string group, string id, UmbralAssetCatalog catalog, Vector2 cellCenter, string layer, int order)
+        void PlaceFitted(string group, string id, UmbralAssetCatalog catalog, Vector2 center, string layer, int order, float worldWidth, float worldHeight)
         {
             var sprite = catalog.FindSprite(group, id);
             if (sprite == null)
             {
+                if (id.StartsWith("map_") || id == "entrance")
+                    return;
                 string warning = group + "/" + id;
                 if (_warned.Add(warning))
                     Debug.LogWarning("Umbral sprite missing: " + warning + ". Using placeholder.");
@@ -80,10 +84,10 @@ namespace Umbral.Presentation.Battle
             renderer.sprite = sprite;
             renderer.sortingLayerName = layer;
             renderer.sortingOrder = order;
-            float pivotY = sprite.pivot.y / Mathf.Max(1f, sprite.rect.height);
+            float width = sprite.rect.width / Mathf.Max(1f, sprite.pixelsPerUnit);
             float height = sprite.rect.height / Mathf.Max(1f, sprite.pixelsPerUnit);
-            float y = cellCenter.y - (0.5f - pivotY) * height;
-            go.transform.position = new Vector3(cellCenter.x, y, 0f);
+            go.transform.localScale = new Vector3(worldWidth / Mathf.Max(0.01f, width), worldHeight / Mathf.Max(0.01f, height), 1f);
+            go.transform.position = new Vector3(center.x, center.y, 0f);
         }
     }
 }

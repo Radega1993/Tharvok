@@ -7,6 +7,9 @@ namespace Umbral.Application.Progression
         public string Id;
         public int Xp;
         public int Rank = 1;
+        public int Level = 1;
+        public string ClassId = string.Empty;
+        public string SpecializationId = string.Empty;
     }
 
     public sealed class RouteMedal
@@ -43,6 +46,20 @@ namespace Umbral.Application.Progression
         public List<UnitProgress> Units = new List<UnitProgress>();
         public List<RouteMedal> Medals = new List<RouteMedal>();
         public List<string> ProcessedRunIds = new List<string>();
+        public int Purse;
+        public int TavernSeed = 1;
+        public bool TavernReady;
+        public List<RecruitedHero> Heroes = new List<RecruitedHero>();
+        public List<OwnedItem> Items = new List<OwnedItem>();
         public ProfileSettings Settings = new ProfileSettings();
+        public int ContentVersion;
+        public int PurchaseCount;
+        public int Stars;
+        public int PrepSeconds = 5;
+        public bool AutoAdvance;
+        public List<string> GrantedModels = new List<string>();
+        public List<string> Presets = new List<string>();
+        public List<string> ClaimedContracts = new List<string>();
+        public List<string> CampaignClears = new List<string>();
     }
 }

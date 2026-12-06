@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebc506e760eefad98b72bf0a8b45c826, type: 3}
+  m_Name: korax_rank1
+  m_EditorClassIdentifier: Umbral.Infrastructure::Umbral.Infrastructure.UnityAdapters.TharvokVisualSheet
+  GroupId: korax_rank1
+  Sprites:
+  - Id: assassin
+    Sprite: {fileID: 21300000, guid: a8d7ddd51673702828db1f2092cf271b, type: 3}
+  - Id: berserker
+    Sprite: {fileID: 21300000, guid: 0a6f5f7000572fcb1b0d2633001f7d51, type: 3}
+  - Id: warlock
+    Sprite: {fileID: 21300000, guid: a4312912ec05eb0218f7309358f1dfd2, type: 3}
+  - Id: knight
+    Sprite: {fileID: 21300000, guid: 26aada480b335ec4bb7a43c84982157d, type: 3}
+  - Id: sentinel
+    Sprite: {fileID: 21300000, guid: 8df9888873a47760798dc6f8685d50b8, type: 3}
+  - Id: shaman
+    Sprite: {fileID: 21300000, guid: 16defb74351352bf084e6621faaaa67b, type: 3}
+  - Id: cleric
+    Sprite: {fileID: 21300000, guid: ce54f3dbe3d7a429e92da87beda6f7d1, type: 3}
+  - Id: druid
+    Sprite: {fileID: 21300000, guid: 8bc582a5e497a4b9b9457ba79c8e87c9, type: 3}
+  - Id: mage
+    Sprite: {fileID: 21300000, guid: 6a6764e3d6abb5b5281cd727152563c2, type: 3}
+  - Id: paladin
+    Sprite: {fileID: 21300000, guid: bb2eaa3cb4deb115ea073121dc913ac1, type: 3}
+  - Id: templar
+    Sprite: {fileID: 21300000, guid: 6cd860f0cda8b7dd7973c18f965c1ca1, type: 3}
+  - Id: necromancer
+    Sprite: {fileID: 21300000, guid: 732e8c121bcb6c7aa9c0f2b34757515a, type: 3}

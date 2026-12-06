@@ -1,0 +1,130 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: BestiaryV1_1
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 2
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: cd8538e244b2122c4915f41ae1514119, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - c27797e0e101b9ccc8966843007a7379: 21300000
+    - ec3c8801273509800a089d7a9cba2088: 21300000
+    - 56f64581826c8598088310449eb08de0: 21300000
+    - 17bbdd2244108a13c9a23253ab8cf58f: 21300000
+    - 401d85f2e65f6931d81306b74781748b: 21300000
+    - 73d2edf2cc7889dcea817fe761b3e29a: 21300000
+    - 3f2e697346765464ab4d81a6bdbd40c6: 21300000
+    - 8f5e4be3d91b129b8bb02d13f75a1d0c: 21300000
+    - 98e2e715d4c97e5f5a5337f8748177f0: 21300000
+    - dd2623255639d3647a850f14eb8f5db6: 21300000
+    - 8b303d9564cfacdec85a4ec423b03510: 21300000
+    - c66b0c86d0a3ba62f9ba319b6363c36b: 21300000
+    - 19c0747725348ee79801a18b71a74306: 21300000
+    - a39eee382f1dd99679e6d03e7a267eac: 21300000
+    - f4a067096b863280f8adb5ad71de9d20: 21300000
+    - 882ad32af3a615394b49143a9530eef5: 21300000
+    - 85af565abbe95de6485a9c5b6cae4448: 21300000
+    - 39b503aab035c300b820ec3c4820a170: 21300000
+    - 41b03baaa4de7a7a4a9336bc5ae5fa2a: 21300000
+    - 6457ddfa40191166eb85fd072c3cdd7c: 21300000
+    - 3660c50c2eafeca72b8ff63163b6cfa8: 21300000
+    - b45822bd077b624a8bbb9408100a397d: 21300000
+    - 4bf92cedddc434455ba14ff31a2a532a: 21300000
+    - 2dd250ce17906118da4a30d251873976: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: c27797e0e101b9ccc8966843007a7379, type: 3}
+  - {fileID: 21300000, guid: ec3c8801273509800a089d7a9cba2088, type: 3}
+  - {fileID: 21300000, guid: 56f64581826c8598088310449eb08de0, type: 3}
+  - {fileID: 21300000, guid: 17bbdd2244108a13c9a23253ab8cf58f, type: 3}
+  - {fileID: 21300000, guid: 401d85f2e65f6931d81306b74781748b, type: 3}
+  - {fileID: 21300000, guid: 73d2edf2cc7889dcea817fe761b3e29a, type: 3}
+  - {fileID: 21300000, guid: 3f2e697346765464ab4d81a6bdbd40c6, type: 3}
+  - {fileID: 21300000, guid: 8f5e4be3d91b129b8bb02d13f75a1d0c, type: 3}
+  - {fileID: 21300000, guid: 98e2e715d4c97e5f5a5337f8748177f0, type: 3}
+  - {fileID: 21300000, guid: dd2623255639d3647a850f14eb8f5db6, type: 3}
+  - {fileID: 21300000, guid: 8b303d9564cfacdec85a4ec423b03510, type: 3}
+  - {fileID: 21300000, guid: c66b0c86d0a3ba62f9ba319b6363c36b, type: 3}
+  - {fileID: 21300000, guid: 19c0747725348ee79801a18b71a74306, type: 3}
+  - {fileID: 21300000, guid: a39eee382f1dd99679e6d03e7a267eac, type: 3}
+  - {fileID: 21300000, guid: f4a067096b863280f8adb5ad71de9d20, type: 3}
+  - {fileID: 21300000, guid: 882ad32af3a615394b49143a9530eef5, type: 3}
+  - {fileID: 21300000, guid: 85af565abbe95de6485a9c5b6cae4448, type: 3}
+  - {fileID: 21300000, guid: 39b503aab035c300b820ec3c4820a170, type: 3}
+  - {fileID: 21300000, guid: 41b03baaa4de7a7a4a9336bc5ae5fa2a, type: 3}
+  - {fileID: 21300000, guid: 6457ddfa40191166eb85fd072c3cdd7c, type: 3}
+  - {fileID: 21300000, guid: 3660c50c2eafeca72b8ff63163b6cfa8, type: 3}
+  - {fileID: 21300000, guid: b45822bd077b624a8bbb9408100a397d, type: 3}
+  - {fileID: 21300000, guid: 4bf92cedddc434455ba14ff31a2a532a, type: 3}
+  - {fileID: 21300000, guid: 2dd250ce17906118da4a30d251873976, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - ash_shell
+  - siege
+  - stone_guard
+  - purifier
+  - brood
+  - boss_basalt_air
+  - rage
+  - healer
+  - brood_husk
+  - banner
+  - mini_basalt
+  - siege_enraged
+  - boss_fanal
+  - fanal_spawn
+  - mist_beast
+  - rune_bearer
+  - abyssal
+  - boss_basalt
+  - mini_vigilia
+  - brood_spawn
+  - mini_fanal
+  - stalker
+  - siege_arcane_alt
+  - regenerating
+  m_RenderDataMap: {}
+  m_Tag: BestiaryV1_1
+  m_IsVariant: 0

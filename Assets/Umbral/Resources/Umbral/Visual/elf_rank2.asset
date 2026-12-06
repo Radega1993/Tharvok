@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebc506e760eefad98b72bf0a8b45c826, type: 3}
+  m_Name: elf_rank2
+  m_EditorClassIdentifier: Umbral.Infrastructure::Umbral.Infrastructure.UnityAdapters.TharvokVisualSheet
+  GroupId: elf_rank2
+  Sprites:
+  - Id: assassin_shadow
+    Sprite: {fileID: 21300000, guid: c80c4ddb1ece804ed9f107c026ca59b3, type: 3}
+  - Id: assassin_executioner
+    Sprite: {fileID: 21300000, guid: 8b7b4f8a966f63ee28f6eeb9158e090b, type: 3}
+  - Id: berserker_ravager
+    Sprite: {fileID: 21300000, guid: f79d1af4d77238e5aaa3670d4a42e2ac, type: 3}
+  - Id: berserker_frenzy
+    Sprite: {fileID: 21300000, guid: c3bde50223452938aad309f064670f99, type: 3}
+  - Id: warlock_hex
+    Sprite: {fileID: 21300000, guid: fa57640bc40503e7fa085abcde309346, type: 3}
+  - Id: warlock_abyss
+    Sprite: {fileID: 21300000, guid: 51ab8e0806b83e2da9f2a546f115bb57, type: 3}
+  - Id: knight_bastion
+    Sprite: {fileID: 21300000, guid: 74cb7ce7018ce80aeb265d0ca37d2ced, type: 3}
+  - Id: knight_vanguard
+    Sprite: {fileID: 21300000, guid: 12d64ad9dc8fcbb4693a71029abd4a8e, type: 3}
+  - Id: sentinel_sky
+    Sprite: {fileID: 21300000, guid: 3d6b1e9e7416ecff58881150585e8ca0, type: 3}
+  - Id: sentinel_marksman
+    Sprite: {fileID: 21300000, guid: 3184e574b5b236f08a39ebe09937a4c5, type: 3}
+  - Id: shaman_storm
+    Sprite: {fileID: 21300000, guid: 12d9b7ee0fd13326390ebebe624d246a, type: 3}
+  - Id: shaman_totem
+    Sprite: {fileID: 21300000, guid: a57c2e49ba494ce689a0b9ad98618ca6, type: 3}
+  - Id: cleric_luminary
+    Sprite: {fileID: 21300000, guid: 5d6e896b311fdfaaead8fa1cc5eb6a19, type: 3}
+  - Id: cleric_battle
+    Sprite: {fileID: 21300000, guid: fb6750b8d601afcc2b0c83da53ad8861, type: 3}
+  - Id: druid_roots
+    Sprite: {fileID: 21300000, guid: 3fc4970e68c4945acb3623818fa62ccb, type: 3}
+  - Id: druid_thorns
+    Sprite: {fileID: 21300000, guid: 747b6f69364f4397ab55292fa3478ad5, type: 3}
+  - Id: mage_archmage
+    Sprite: {fileID: 21300000, guid: 9fe67d65e7e810afbb98797637f6029a, type: 3}
+  - Id: mage_frost
+    Sprite: {fileID: 21300000, guid: 80c7d64458879e2b2b5e8e96b844913c, type: 3}
+  - Id: paladin_dawn
+    Sprite: {fileID: 21300000, guid: d069e475c6f153af78004736623418e3, type: 3}
+  - Id: paladin_oath
+    Sprite: {fileID: 21300000, guid: 5044c5d1db6f0cf4ab5b17c816f4dd8b, type: 3}
+  - Id: templar_inquisitor
+    Sprite: {fileID: 21300000, guid: 15c5e64f018f99d9799014ebc42e2e60, type: 3}
+  - Id: templar_crusader
+    Sprite: {fileID: 21300000, guid: d94d298e8e469b2ada17070a4b7462a8, type: 3}
+  - Id: necromancer_blight
+    Sprite: {fileID: 21300000, guid: cddebbcee9d8f6514bb308b339d14b23, type: 3}
+  - Id: necromancer_soul
+    Sprite: {fileID: 21300000, guid: 413c2510dddb83865b079525867a390c, type: 3}

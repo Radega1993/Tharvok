@@ -3,7 +3,8 @@
     "rootNamespace": "Umbral.Tests.EditMode",
     "references": [
         "Umbral.Domain",
-        "Umbral.Application"
+        "Umbral.Application",
+        "Umbral.Infrastructure"
     ],
     "includePlatforms": [
         "Editor"

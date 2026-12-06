@@ -1,0 +1,1464 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "THARVOK_1_1_art_001",
+  "sprites": [
+    {
+      "id": "stalker",
+      "group": "enemies_01",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/stalker.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "enemies_01.png",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceRect": [
+        0,
+        0,
+        512,
+        501
+      ],
+      "alpha": true,
+      "sha256": "63c4d8b317364a67c144b1f3a93a4eedaba958f2989bc1796d263a775dc6aad9"
+    },
+    {
+      "id": "regenerating",
+      "group": "enemies_01",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/regenerating.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "enemies_01.png",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        501
+      ],
+      "alpha": true,
+      "sha256": "15d61ce3c960297692784b79fc5e23e77df415b4ad45303cfd000e4806ace30e"
+    },
+    {
+      "id": "rune_bearer",
+      "group": "enemies_01",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/rune_bearer.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "enemies_01.png",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        501
+      ],
+      "alpha": true,
+      "sha256": "012c53b669fbd75c74d6e5f59788940c8723ea8d04ca982c52582983e6d8e655"
+    },
+    {
+      "id": "brood",
+      "group": "enemies_01",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/brood.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "enemies_01.png",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceRect": [
+        0,
+        501,
+        512,
+        1024
+      ],
+      "alpha": true,
+      "sha256": "06017604d5a5a456de37570a9ff78cc3ce77a3387d5a57a9071a2ca8e2959b6a"
+    },
+    {
+      "id": "purifier",
+      "group": "enemies_01",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/purifier.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "enemies_01.png",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceRect": [
+        512,
+        501,
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "sha256": "69a4ad0d777feb9d9c33e172124678e2199e8d86123dc820570387a5fb704f3e"
+    },
+    {
+      "id": "abyssal",
+      "group": "enemies_01",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/abyssal.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "enemies_01.png",
+      "sourceCell": [
+        2,
+        1
+      ],
+      "sourceRect": [
+        1024,
+        501,
+        1536,
+        1024
+      ],
+      "alpha": true,
+      "sha256": "b24bf0abcad587399d3128558a9cd39635c175f25ddefdb4032f0a0be41e0335"
+    },
+    {
+      "id": "stone_guard",
+      "group": "enemies_02",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/stone_guard.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "enemies_02.png",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceRect": [
+        0,
+        0,
+        512,
+        511
+      ],
+      "alpha": true,
+      "sha256": "033226dfe144becf481b6b7806a5c736d6af4144cbdef03cbdd080cfb620cfeb"
+    },
+    {
+      "id": "rage",
+      "group": "enemies_02",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/rage.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "enemies_02.png",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        511
+      ],
+      "alpha": true,
+      "sha256": "fde73f109628491842e10d53c38085d20f862f086c59ad099d02681cc42fc917"
+    },
+    {
+      "id": "ash_shell",
+      "group": "enemies_02",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/ash_shell.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "enemies_02.png",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        511
+      ],
+      "alpha": true,
+      "sha256": "9d674a38c1936b42cee508c6c249a288d471c1ea140ec98fb33718d332f27ac1"
+    },
+    {
+      "id": "healer",
+      "group": "enemies_02",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/healer.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "enemies_02.png",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceRect": [
+        0,
+        511,
+        512,
+        1024
+      ],
+      "alpha": true,
+      "sha256": "63cebeee55bac88d0e896091b79259fe2025064d6c7d9ed4ace0c529fff0d195"
+    },
+    {
+      "id": "mist_beast",
+      "group": "enemies_02",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/mist_beast.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "enemies_02.png",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceRect": [
+        512,
+        511,
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "sha256": "ff84714aa5830d9a4b2af89ac51d515c007a09a63c2d05b4a33c89731a14121c"
+    },
+    {
+      "id": "banner",
+      "group": "enemies_02",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/banner.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "enemies_02.png",
+      "sourceCell": [
+        2,
+        1
+      ],
+      "sourceRect": [
+        1024,
+        511,
+        1536,
+        1024
+      ],
+      "alpha": true,
+      "sha256": "464312347535b7746fd63cae1e08b60c255ee06032f6e7f60abc4328385de564"
+    },
+    {
+      "id": "mini_vigilia",
+      "group": "bosses",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/mini_vigilia.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "bosses.png",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceRect": [
+        0,
+        0,
+        512,
+        492
+      ],
+      "alpha": true,
+      "sha256": "8ea6db1bb13ddec478581eac783cfd0a5bbc4d830784fdb577966712468ecf91"
+    },
+    {
+      "id": "mini_fanal",
+      "group": "bosses",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/mini_fanal.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "bosses.png",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        492
+      ],
+      "alpha": true,
+      "sha256": "7cf03e8f4a1a6aadf56b68ce4cdd4a3ba371da974a8b2c347bbd956767bc78f0"
+    },
+    {
+      "id": "mini_basalt",
+      "group": "bosses",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/mini_basalt.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "bosses.png",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        492
+      ],
+      "alpha": true,
+      "sha256": "82bbed0f8e8655da2269768105ae302328bb5a9e7ca52bed6f3854ebee2b9763"
+    },
+    {
+      "id": "siege",
+      "group": "bosses",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/siege.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "bosses.png",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceRect": [
+        0,
+        492,
+        512,
+        1024
+      ],
+      "alpha": true,
+      "sha256": "7812ac8538e6c023cea1e2f0ce587ae8c2312bcb0406f9a2cee51d4d86e1fd0f"
+    },
+    {
+      "id": "boss_fanal",
+      "group": "bosses",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/boss_fanal.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "bosses.png",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceRect": [
+        512,
+        492,
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "sha256": "33ccd8f8e8b93e50f8236a7539c42393da7351181a419ce1134406995bb2ace2"
+    },
+    {
+      "id": "boss_basalt",
+      "group": "bosses",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/boss_basalt.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "bosses.png",
+      "sourceCell": [
+        2,
+        1
+      ],
+      "sourceRect": [
+        1024,
+        492,
+        1536,
+        1024
+      ],
+      "alpha": true,
+      "sha256": "c4033ab8a25023034198f7c84296811ee37f47b78df91359de92cf38e27a0e48"
+    },
+    {
+      "id": "brood_spawn",
+      "group": "states",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/brood_spawn.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "states.png",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "alpha": true,
+      "sha256": "17a099024d8c954588e7d7fac15d9b8239c8b027dcc64e73851c21a4eb2199d4"
+    },
+    {
+      "id": "fanal_spawn",
+      "group": "states",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/fanal_spawn.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "states.png",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "alpha": true,
+      "sha256": "370a8ab4f1373966ca3d927e2b5cebd46b7536b00839c1a0659031519cff62ec"
+    },
+    {
+      "id": "boss_basalt_air",
+      "group": "states",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/boss_basalt_air.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "states.png",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "alpha": true,
+      "sha256": "dced6debe713cd3a957603e40df335e8505d53d9013ab0f82817efaa66ae7c76"
+    },
+    {
+      "id": "siege_enraged",
+      "group": "states",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/siege_enraged.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "states.png",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "alpha": true,
+      "sha256": "de25426be747a4e73d7849c02a07433586c87b599aa23e85c717ae724e6c97fc"
+    },
+    {
+      "id": "siege_arcane_alt",
+      "group": "states",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/siege_arcane_alt.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "states.png",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "sha256": "5d41c8309fa88d039caf3ebb73131b977aab55221fcf68932fb918d25f967d95"
+    },
+    {
+      "id": "brood_husk",
+      "group": "states",
+      "assetPath": "Assets/Tharvok/Art/Enemies/Painted/V1_1/brood_husk.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.21
+      ],
+      "pixelsPerUnit": 256,
+      "sourceAtlas": "states.png",
+      "sourceCell": [
+        2,
+        1
+      ],
+      "sourceRect": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "alpha": true,
+      "sha256": "4f08fa03f3beedbe2689f1d2e38eb4568d69cac44ffe3ece8726c4acbd2960ce"
+    },
+    {
+      "id": "icon_hidden",
+      "group": "status_icons",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_hidden.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "status_icons.png",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceRect": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "alpha": true,
+      "sha256": "3ae7e94f1eb4655262d8ff832fbe29958f3d41e194a817294e4f3da7ce4d9648"
+    },
+    {
+      "id": "icon_regenerate",
+      "group": "status_icons",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_regenerate.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "status_icons.png",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceRect": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "alpha": true,
+      "sha256": "03e02bd2dca99e7173a56c59c4907f72269e1b69174cc47dc2a1d9c96ddd5400"
+    },
+    {
+      "id": "icon_rune_shield",
+      "group": "status_icons",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_rune_shield.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "status_icons.png",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceRect": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "alpha": true,
+      "sha256": "c142a7fab9e63788858f00d52245a505b7a3702915b70c191607f327fb1d7bba"
+    },
+    {
+      "id": "icon_split",
+      "group": "status_icons",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_split.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "status_icons.png",
+      "sourceCell": [
+        3,
+        0
+      ],
+      "sourceRect": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "alpha": true,
+      "sha256": "34886f0c5bdfc43203210c6a1248e3d6a67c671c543bd028c7b5aa2d33a89e61"
+    },
+    {
+      "id": "icon_cleanse",
+      "group": "status_icons",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_cleanse.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "status_icons.png",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceRect": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "alpha": true,
+      "sha256": "8afdda90ca87388a1870a370c895c0b7d4c359c47c24a70e3fb21d3b4485ff56"
+    },
+    {
+      "id": "icon_control_resistance",
+      "group": "status_icons",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_control_resistance.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "status_icons.png",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceRect": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "alpha": true,
+      "sha256": "e4c81759952d582d99f96f670c784e6a14ca507e23e0f2d8a0245d4b59bf0a24"
+    },
+    {
+      "id": "icon_stone_phase",
+      "group": "status_icons",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_stone_phase.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "status_icons.png",
+      "sourceCell": [
+        2,
+        1
+      ],
+      "sourceRect": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "alpha": true,
+      "sha256": "b6465a4fd10035e77d310f93ae6bbbe3f2b5aefef9d7cbf53ec61c5f73b9776c"
+    },
+    {
+      "id": "icon_rage",
+      "group": "status_icons",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_rage.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "status_icons.png",
+      "sourceCell": [
+        3,
+        1
+      ],
+      "sourceRect": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "alpha": true,
+      "sha256": "5a93cd7392dbb252a0bec4e4897a429e91d3fc4e0b64c5c415e60d656cb4f9d6"
+    },
+    {
+      "id": "icon_burn_resistance",
+      "group": "status_icons",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_burn_resistance.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "status_icons.png",
+      "sourceCell": [
+        0,
+        2
+      ],
+      "sourceRect": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "alpha": true,
+      "sha256": "362a925d7f39ce003bee0c0a7b39337898a3fd21073a64b4e05423818b7d9640"
+    },
+    {
+      "id": "icon_healer",
+      "group": "status_icons",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_healer.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "status_icons.png",
+      "sourceCell": [
+        1,
+        2
+      ],
+      "sourceRect": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "alpha": true,
+      "sha256": "742077d3dacd8769d6d7c23ce8b5992372b95d68be10a3f277c7b5fc5105d726"
+    },
+    {
+      "id": "icon_mist",
+      "group": "status_icons",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_mist.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "status_icons.png",
+      "sourceCell": [
+        2,
+        2
+      ],
+      "sourceRect": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "alpha": true,
+      "sha256": "9c830c491ee9d4853fb7e2118265f33fb2817517ecc7bb6ed3618169a3839866"
+    },
+    {
+      "id": "icon_banner",
+      "group": "status_icons",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_banner.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "status_icons.png",
+      "sourceCell": [
+        3,
+        2
+      ],
+      "sourceRect": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "sha256": "fcd70fe78f5d8a66fdd08db6b6129c3ce5ad533ad50c8b088a225301cfe64ec8"
+    },
+    {
+      "id": "icon_terrain_plain",
+      "group": "terrain_modes",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_terrain_plain.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "terrain_modes.png",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceRect": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "alpha": true,
+      "sha256": "3097a0636b563fd5323f61925d13602f3fd5b47f3b39d1c83cf7bb9b1a328a94"
+    },
+    {
+      "id": "icon_terrain_elevation",
+      "group": "terrain_modes",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_terrain_elevation.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "terrain_modes.png",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceRect": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "alpha": true,
+      "sha256": "6bd8f46dad95628bad7c2e9bf794f2ce4198f0d9f58af0f9aae75ef73f798fec"
+    },
+    {
+      "id": "icon_terrain_forest",
+      "group": "terrain_modes",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_terrain_forest.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "terrain_modes.png",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceRect": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "alpha": true,
+      "sha256": "c75619582db3a6fbffd6b98908b68ed6e4a4e04ae6ea616f289c67a6bfba2d61"
+    },
+    {
+      "id": "icon_terrain_ruin",
+      "group": "terrain_modes",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_terrain_ruin.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "terrain_modes.png",
+      "sourceCell": [
+        3,
+        0
+      ],
+      "sourceRect": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "alpha": true,
+      "sha256": "449bbe89a17f09e2820e32873de44075005f71686379a26561b18ab8d605c09e"
+    },
+    {
+      "id": "icon_terrain_bastion",
+      "group": "terrain_modes",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_terrain_bastion.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "terrain_modes.png",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceRect": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "alpha": true,
+      "sha256": "e3b3f6214c82fd0c2a365baa518e5a229adecd32b55657681856bbe13bd66ef3"
+    },
+    {
+      "id": "icon_terrain_forge",
+      "group": "terrain_modes",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_terrain_forge.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "terrain_modes.png",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceRect": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "alpha": true,
+      "sha256": "68f751056508d2ab84c2eec7748c0d3fe746665ed1452bfc7c002914d036c03b"
+    },
+    {
+      "id": "icon_miniboss",
+      "group": "terrain_modes",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_miniboss.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "terrain_modes.png",
+      "sourceCell": [
+        2,
+        1
+      ],
+      "sourceRect": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "alpha": true,
+      "sha256": "43b573929963248033d99793cc6312cb017a0f8757369b3909b3b8e3cc9114ac"
+    },
+    {
+      "id": "icon_boss",
+      "group": "terrain_modes",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_boss.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "terrain_modes.png",
+      "sourceCell": [
+        3,
+        1
+      ],
+      "sourceRect": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "alpha": true,
+      "sha256": "902675171eda8621c7c72c5504fb26e7a54961537e54e2852627dd715ce044e4"
+    },
+    {
+      "id": "icon_challenge",
+      "group": "terrain_modes",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_challenge.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "terrain_modes.png",
+      "sourceCell": [
+        0,
+        2
+      ],
+      "sourceRect": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "alpha": true,
+      "sha256": "e76a93b147b63f1d0e97b728c6c16fb4cf4befdf3a35f8b9850108110fda332c"
+    },
+    {
+      "id": "icon_endless",
+      "group": "terrain_modes",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_endless.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "terrain_modes.png",
+      "sourceCell": [
+        1,
+        2
+      ],
+      "sourceRect": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "alpha": true,
+      "sha256": "a6345219a1035a4c43122f0d5ff3c96c7c39a6d13284a6c3193ad8d1eccb84b8"
+    },
+    {
+      "id": "icon_expedition",
+      "group": "terrain_modes",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_expedition.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "terrain_modes.png",
+      "sourceCell": [
+        2,
+        2
+      ],
+      "sourceRect": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "alpha": true,
+      "sha256": "6e2aa17a844479e3c8650d90c0031b3d502b5475418d8070715519d84bea2896"
+    },
+    {
+      "id": "icon_preset",
+      "group": "terrain_modes",
+      "assetPath": "Assets/Tharvok/Art/UI/V1_1/icon_preset.png",
+      "size": [
+        192,
+        192
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "terrain_modes.png",
+      "sourceCell": [
+        3,
+        2
+      ],
+      "sourceRect": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "alpha": true,
+      "sha256": "3a07c5a24fcfcd91e647f8db4be02081fa744cb0489658641823f4949c5d0a1a"
+    },
+    {
+      "id": "rune_shield",
+      "group": "fx_overlays",
+      "assetPath": "Assets/Tharvok/Art/FX/V1_1/rune_shield.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "fx_overlays.png",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "alpha": true,
+      "sha256": "d0547591f5f5abf30a10ae77aac2cbda3f12054baf6df0078df8c092c36e71d1"
+    },
+    {
+      "id": "stealth_shimmer",
+      "group": "fx_overlays",
+      "assetPath": "Assets/Tharvok/Art/FX/V1_1/stealth_shimmer.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "fx_overlays.png",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "alpha": true,
+      "sha256": "e4bdb7ad46f8d1fad2a6dedec4bcfbd5ed43c5a7ec625ca1b93f75749e8ca07d"
+    },
+    {
+      "id": "cleanse_burst",
+      "group": "fx_overlays",
+      "assetPath": "Assets/Tharvok/Art/FX/V1_1/cleanse_burst.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "fx_overlays.png",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "alpha": true,
+      "sha256": "6dce920e4708b79dc85904ff64f2c1ebb9d6db899312dcfffeba16b21c026d67"
+    },
+    {
+      "id": "regeneration_pulse",
+      "group": "fx_overlays",
+      "assetPath": "Assets/Tharvok/Art/FX/V1_1/regeneration_pulse.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "fx_overlays.png",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "alpha": true,
+      "sha256": "9e1abc412ac427ada24c219fb9bd75ff510b30771b2fc7a9ebc080e1acbba826"
+    },
+    {
+      "id": "hatch_burst",
+      "group": "fx_overlays",
+      "assetPath": "Assets/Tharvok/Art/FX/V1_1/hatch_burst.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "fx_overlays.png",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "alpha": true,
+      "sha256": "4db762783357dc533941fb99aa22ad2268ba47ba73f8e2a9a8cb3066f72b2081"
+    },
+    {
+      "id": "boss_phase_shockwave",
+      "group": "fx_overlays",
+      "assetPath": "Assets/Tharvok/Art/FX/V1_1/boss_phase_shockwave.png",
+      "size": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pixelsPerUnit": 100,
+      "sourceAtlas": "fx_overlays.png",
+      "sourceCell": [
+        2,
+        1
+      ],
+      "sourceRect": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "alpha": true,
+      "sha256": "21218de8700829dcc1f915fd189536d800809110a40561ebb9def2e75b6d2c3b"
+    }
+  ]
+}

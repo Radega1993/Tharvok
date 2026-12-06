@@ -13,7 +13,10 @@ namespace Umbral.Presentation.Battle
         const int ProjectileCap = 128;
         readonly Dictionary<int, SpriteRenderer> _units = new Dictionary<int, SpriteRenderer>();
         readonly Dictionary<int, SpriteRenderer> _enemies = new Dictionary<int, SpriteRenderer>();
+        readonly Dictionary<int, double> _enemyDistance = new Dictionary<int, double>();
+        readonly Dictionary<int, float> _flashUntil = new Dictionary<int, float>();
         readonly Dictionary<int, SpriteRenderer> _health = new Dictionary<int, SpriteRenderer>();
+        readonly Dictionary<int, float> _facing = new Dictionary<int, float>();
         static Sprite _pixel;
         readonly List<LineRenderer> _slots = new List<LineRenderer>();
         readonly List<Projectile> _projectiles = new List<Projectile>();
@@ -24,6 +27,8 @@ namespace Umbral.Presentation.Battle
         Material _lineMaterial;
         int _projectileCount;
 
+        public bool ReduceVfx { get; set; }
+        public int ActiveProjectiles => _projectiles.Count;
         public float RangeRadius { get; private set; }
         public bool RangeVisible => _range != null && _range.enabled;
 
@@ -77,10 +82,14 @@ namespace Umbral.Presentation.Battle
                 {
                     UnitView view = units[i];
                     seen.Add(view.EntityId);
-                    SpriteRenderer renderer = Take(_units, view.EntityId, "units", view.UnitId, "Units", 20);
+                    int tier = view.Tier < 1 ? 1 : view.Tier > 3 ? 3 : view.Tier;
+                    SpriteRenderer renderer = Take(_units, view.EntityId, "units", view.UnitId + "_t" + tier, "Units", 20);
                     if (renderer == null)
                         continue;
+                    UseSprite(renderer, "units", view.UnitId + "_t" + tier, view.UnitId);
                     Place(renderer, view.WorldX, view.WorldY);
+                    renderer.sortingOrder = 80 - Mathf.RoundToInt((float)view.WorldY * 3f);
+                    renderer.transform.position += new Vector3(0f, Mathf.Sin(Time.unscaledTime * 2.1f + view.EntityId) * 0.025f, 0f);
                 }
             }
 
@@ -99,8 +108,15 @@ namespace Umbral.Presentation.Battle
                     SpriteRenderer renderer = Take(_enemies, view.EntityId, "enemies", view.EnemyId, "Units", 10);
                     if (renderer == null)
                         continue;
+                    UseSprite(renderer, "enemies", view.EnemyId, null);
+                    Face(renderer, view.EntityId, view.WorldX);
                     Place(renderer, view.WorldX, view.WorldY);
-                    renderer.color = view.Air ? new Color(0.85f, 0.9f, 1f, 1f) : Color.white;
+                    if (!ReduceVfx && _enemyDistance.TryGetValue(view.EntityId, out double previous) && view.Distance > previous + 0.0001d)
+                        renderer.transform.position += new Vector3(0f, Mathf.Sin((float)view.Distance * 4f * Mathf.PI) * 0.03f, 0f);
+                    _enemyDistance[view.EntityId] = view.Distance;
+                    if (_flashUntil.TryGetValue(view.EntityId, out float until) && Time.unscaledTime < until)
+                        renderer.color = new Color(1f, 0.86f, 0.72f, 1f);
+                    renderer.sortingOrder = 60 - Mathf.RoundToInt((float)view.WorldY * 3f);
                     UpdateHealth(view, renderer);
                 }
             }
@@ -176,6 +192,8 @@ namespace Umbral.Presentation.Battle
 
         public void PlayAttack(BattleEvent attack)
         {
+            if (ReduceVfx)
+                return;
             if (_projectileCount >= ProjectileCap && _freeProjectiles.Count == 0)
                 return;
             Projectile projectile = _freeProjectiles.Count > 0 ? _freeProjectiles.Pop() : CreateProjectile();
@@ -240,6 +258,85 @@ namespace Umbral.Presentation.Battle
             return renderer;
         }
 
+        void UseSprite(SpriteRenderer renderer, string group, string id, string fallback)
+        {
+            if (renderer == null || _catalog == null)
+                return;
+            Sprite sprite = _catalog.FindSprite(group, id);
+            if (sprite == null && !string.IsNullOrEmpty(fallback))
+                sprite = _catalog.FindSprite(group, fallback);
+            if (sprite != null)
+            {
+                renderer.sprite = sprite;
+                renderer.color = Color.white;
+                float scale = VisualScale(id);
+                renderer.transform.localScale = new Vector3(scale, scale, 1f);
+                return;
+            }
+
+            if (_pixel == null)
+            {
+                var texture = new Texture2D(4, 4, TextureFormat.RGBA32, false);
+                var fill = new Color[16];
+                for (int i = 0; i < fill.Length; i++)
+                    fill[i] = Color.white;
+                texture.SetPixels(fill);
+                texture.Apply();
+                _pixel = Sprite.Create(texture, new Rect(0f, 0f, 4f, 4f), new Vector2(0.5f, 0.5f), 4f);
+            }
+
+            renderer.sprite = _pixel;
+            renderer.color = PlaceholderTint(id);
+            renderer.transform.localScale = new Vector3(0.45f, 0.7f, 1f);
+        }
+
+        public void FlashEnemy(int entityId)
+        {
+            if (ReduceVfx || entityId <= 0)
+                return;
+            _flashUntil[entityId] = Time.unscaledTime + 0.1f;
+        }
+
+        static float VisualScale(string id)
+        {
+            if (id == "brood_spawn")
+                return 0.48f;
+            if (id == "fanal_spawn")
+                return 0.55f;
+            if (id != null && id.StartsWith("mini_", System.StringComparison.Ordinal))
+                return 0.92f;
+            if (id == "siege" || id == "siege_enraged" || id == "boss_fanal" || id == "boss_basalt" || id == "boss_basalt_air")
+                return 1.15f;
+            return 1f;
+        }
+
+        static Color PlaceholderTint(string id)
+        {
+            int hash = 0;
+            if (id != null)
+            {
+                for (int i = 0; i < id.Length; i++)
+                    hash = hash * 31 + id[i];
+            }
+
+            float hue = (hash & 255) / 255f;
+            return Color.HSVToRGB(hue, 0.45f, 0.85f);
+        }
+
+        void Face(SpriteRenderer renderer, int id, double worldX)
+        {
+            float x = (float)worldX;
+            if (_facing.TryGetValue(id, out float previous))
+            {
+                if (x < previous - 0.002f)
+                    renderer.flipX = true;
+                else if (x > previous + 0.002f)
+                    renderer.flipX = false;
+            }
+
+            _facing[id] = x;
+        }
+
         static void Place(SpriteRenderer renderer, double worldX, double worldY)
         {
             Sprite sprite = renderer.sprite;
@@ -272,9 +369,17 @@ namespace Umbral.Presentation.Battle
             var go = new GameObject("Projectile");
             go.transform.SetParent(transform, false);
             var renderer = go.AddComponent<SpriteRenderer>();
-            renderer.sprite = _catalog != null ? _catalog.FindSprite("fx", "hit") : null;
+            renderer.sprite = _catalog != null ? _catalog.FindSprite("fx", "projectile_00") : null;
+            if (renderer.sprite == null && _catalog != null)
+                renderer.sprite = _catalog.FindSprite("fx", "hit");
             if (renderer.sprite == null && _catalog != null)
                 renderer.sprite = _catalog.Placeholder;
+            if (renderer.sprite != null)
+            {
+                float width = renderer.sprite.rect.width / Mathf.Max(1f, renderer.sprite.pixelsPerUnit);
+                float scale = 0.42f / Mathf.Max(0.05f, width);
+                renderer.transform.localScale = new Vector3(scale, scale, 1f);
+            }
             renderer.sortingLayerName = "FX";
             renderer.sortingOrder = 30;
             renderer.color = new Color(0.95f, 0.86f, 0.55f, 1f);

@@ -1,0 +1,11 @@
+Suelta aquí el arte nuevo. El nombre del archivo es el identificador. No hace falta tocar código.
+
+Races/dwarf.png              cuerpo del enano. También elf, groshak, korax, lincer, goblin, draxxis, human, orc, gnoll.
+Races/dwarf_portrait.png     retrato. El mismo sufijo _portrait para las demás razas.
+Classes/assassin.png         insignia de clase o rama. El id es el de v1_classes.json (assassin_shadow, mage_archmage…).
+Items/I001.png               icono. De I001 a I100.
+Enemies/raider.png           reemplaza el enemigo pintado si el archivo existe. Igual runner, armored, wraith, harpy, chieftain, siege.
+Routes/pass.png              fondo de ruta. También forest y ridge. El camino lógico no sale del dibujo.
+Ui/                      botones o paneles con el nombre que uses.
+
+Mientras el archivo no esté, la raza usa el sprite pintado que ya hay (defensor para el enano, arquera para el elfo, y así). La clase y el objeto se leen por su nombre.

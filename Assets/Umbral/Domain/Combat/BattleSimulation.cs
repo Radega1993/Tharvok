@@ -61,13 +61,49 @@ namespace Umbral.Domain.Combat
         public BattlePhase Phase { get; private set; }
         public bool Paused { get; private set; }
         public int Speed { get; private set; } = 1;
+        public int SpeedCap { get; private set; } = 2;
+
+        public void SetSpeedCap(int cap)
+        {
+            if (cap < 1)
+                cap = 1;
+            if (cap > 4)
+                cap = 4;
+            SpeedCap = cap;
+            if (Speed > SpeedCap)
+                Speed = SpeedCap;
+        }
         public int Gold { get; private set; }
         public double GateHp { get; private set; }
         public int Kills { get; private set; }
         public int Leaks { get; private set; }
         public int WaveCount => _waves.Length;
         public int CurrentWaveNumber => _currentWave < 0 ? 0 : _waves[_currentWave].Number;
+        public int NextWaveNumber => _nextWave >= 0 && _nextWave < _waves.Length ? _waves[_nextWave].Number : 0;
         public bool CanStartWave => Phase == BattlePhase.Preparing && _nextWave < _waves.Length;
+
+        public SpawnGroupSpec[] CopyNextWave()
+        {
+            if (_nextWave < 0 || _nextWave >= _waves.Length || _waves[_nextWave] == null)
+                return new SpawnGroupSpec[0];
+            SpawnGroupSpec[] source = _waves[_nextWave].Groups ?? new SpawnGroupSpec[0];
+            var copy = new SpawnGroupSpec[source.Length];
+            for (int i = 0; i < source.Length; i++)
+            {
+                SpawnGroupSpec group = source[i];
+                if (group == null)
+                    continue;
+                copy[i] = new SpawnGroupSpec
+                {
+                    EnemyId = group.EnemyId,
+                    Count = group.Count,
+                    IntervalSeconds = group.IntervalSeconds,
+                    StartSeconds = group.StartSeconds
+                };
+            }
+
+            return copy;
+        }
 
         public int DeployedCount => _deployed.Count;
         public int AliveCount => _alive.Count;
@@ -97,22 +133,56 @@ namespace Umbral.Domain.Combat
                 return Reject(BattleReject.CannotAfford);
 
             Gold -= spec.DeployCost;
+            Place(spec, slot, unitId, spec.DeployCost, spec.DeployCost);
+            return Accept();
+        }
+
+        public CommandResult TryPlaceOwned(string unitId, string slotId, string token)
+        {
+            BeginCommand();
+            if (IsTerminal)
+                return Reject(BattleReject.Terminal);
+            if (Phase != BattlePhase.Preparing)
+                return Reject(BattleReject.NotPreparing);
+            UnitSpec spec = FindUnit(unitId);
+            if (spec == null)
+                return Reject(BattleReject.UnknownUnit);
+            if (!InRoster(unitId))
+                return Reject(BattleReject.NotInRoster);
+            if (string.IsNullOrEmpty(token))
+                token = unitId;
+            if (FindDeployed(token) != null)
+                return Reject(BattleReject.AlreadyDeployed);
+            SlotSpec slot = FindSlot(slotId);
+            if (slot == null)
+                return Reject(BattleReject.UnknownSlot);
+            if (SlotTaken(slotId))
+                return Reject(BattleReject.SlotOccupied);
+            if (_deployed.Count >= _rules.MaxDeployed)
+                return Reject(BattleReject.DeployedFull);
+            Place(spec, slot, token, 0, 0);
+            return Accept();
+        }
+
+        void Place(UnitSpec spec, SlotSpec slot, string token, int cost, int invested)
+        {
             var unit = new UnitRuntime
             {
                 Id = _nextEntity++,
                 Spec = spec,
+                Token = token,
                 SlotId = slot.Id,
                 SlotX = slot.X,
                 SlotY = slot.Y,
                 Tier = 1,
-                Rank = RankOf(unitId),
+                Rank = RankOf(spec.Id),
                 Priority = TargetPriority.First,
                 Cooldown = 0,
-                Invested = spec.DeployCost
+                Level = 1,
+                Invested = invested
             };
             _deployed.Add(unit);
-            AddEvent(BattleEventKind.UnitPlaced, unit.Id, 0, unitId, spec.DeployCost, SlotX(unit), SlotY(unit), 0d, 0d);
-            return Accept();
+            AddEvent(BattleEventKind.UnitPlaced, unit.Id, 0, spec.Id, cost, SlotX(unit), SlotY(unit), 0d, 0d);
         }
 
         public CommandResult TryUpgrade(int entityId)
@@ -206,10 +276,60 @@ namespace Umbral.Domain.Combat
             BeginCommand();
             if (IsTerminal)
                 return Reject(BattleReject.Terminal);
-            if (speed != 1 && speed != 2)
+            if (speed < 1 || speed > SpeedCap)
                 return Reject(BattleReject.BadSpeed);
             Speed = speed;
             return Accept();
+        }
+
+        public CommandResult TryMove(int entityId, string slotId)
+        {
+            BeginCommand();
+            if (IsTerminal)
+                return Reject(BattleReject.Terminal);
+            if (Phase != BattlePhase.Preparing && Phase != BattlePhase.Running)
+                return Reject(BattleReject.NotPreparing);
+            UnitRuntime unit = FindEntity(entityId);
+            if (unit == null)
+                return Reject(BattleReject.UnknownEntity);
+            SlotSpec slot = FindSlot(slotId);
+            if (slot == null)
+                return Reject(BattleReject.UnknownSlot);
+            if (unit.SlotId == slot.Id)
+                return Accept();
+            for (int i = 0; i < _deployed.Count; i++)
+            {
+                if (_deployed[i].SlotId == slot.Id)
+                    return Reject(BattleReject.SlotOccupied);
+            }
+
+            unit.SlotId = slot.Id;
+            unit.SlotX = slot.X;
+            unit.SlotY = slot.Y;
+            if (Phase == BattlePhase.Running)
+            {
+                int pause = TimeQuantizer.SecondsToTicks(0.75d);
+                if (unit.Cooldown < pause)
+                    unit.Cooldown = pause;
+            }
+
+            AddEvent(BattleEventKind.UnitMoved, unit.Id, 0, unit.Spec.Id, 0d, SlotX(unit), SlotY(unit), 0d, 0d);
+            return Accept();
+        }
+
+        public void SetLevel(string key, int level)
+        {
+            if (string.IsNullOrEmpty(key))
+                return;
+            if (level < 1)
+                level = 1;
+            for (int i = 0; i < _deployed.Count; i++)
+            {
+                UnitRuntime unit = _deployed[i];
+                bool roster = unit.Token == unit.Spec.Id && unit.Spec.Id == key;
+                if (unit.Token == key || roster)
+                    unit.Level = level;
+            }
         }
 
         public void SetRank(string unitId, int rank)
@@ -297,6 +417,8 @@ namespace Umbral.Domain.Combat
                     WorldX = SlotX(unit),
                     WorldY = SlotY(unit),
                     Invested = unit.Invested,
+                    Token = unit.Token,
+                    Level = unit.Level < 1 ? 1 : unit.Level,
                     CanUpgrade = !IsSupport(unit.Spec) && unit.Tier < _rules.MaxBattleTier
                 };
             }
@@ -382,17 +504,23 @@ namespace Umbral.Domain.Combat
                 EnemySpec spec = FindEnemy(group.EnemyId);
                 if (spec == null)
                     throw new InvalidOperationException("Wave references unknown enemy '" + group.EnemyId + "'.");
+                double speedScale = wave.SpeedMultiplier <= 0d ? 1d : wave.SpeedMultiplier;
                 for (int n = 0; n < group.Count; n++)
                 {
                     int offset = TimeQuantizer.SecondsToTicks(group.StartSeconds + n * group.IntervalSeconds);
-                    double hp = BattleMath.RoundMilli(spec.Hp * wave.HpMultiplier);
+                    double raw = spec.Hp * wave.HpMultiplier;
+                    double hp = wave.CeilHealth
+                        ? Math.Ceiling(raw - 1e-9d)
+                        : BattleMath.RoundMilli(raw);
                     _spawns.Add(new ScheduledSpawn
                     {
                         Tick = origin + 1 + offset,
                         Group = g,
                         Ordinal = n,
                         Spec = spec,
-                        Hp = hp
+                        Hp = hp,
+                        Bounty = group.BountyGold,
+                        SpeedScale = speedScale
                     });
                 }
             }
@@ -423,7 +551,9 @@ namespace Umbral.Domain.Combat
                     Spec = spawn.Spec,
                     Hp = spawn.Hp,
                     MaxHp = spawn.Hp,
-                    Distance = 0d
+                    Distance = 0d,
+                    Bounty = spawn.Bounty,
+                    SpeedScale = spawn.SpeedScale <= 0d ? 1d : spawn.SpeedScale
                 };
                 _alive.Add(enemy);
                 _path.Sample(0d, out double x, out double y);
@@ -514,13 +644,15 @@ namespace Umbral.Domain.Combat
                 return 0d;
             double tier = TierMultiplier(unit.Tier);
             double rank = 1d + _rules.PersistentDamagePerRank * (unit.Rank - 1);
+            int level = unit.Level < 1 ? 1 : unit.Level;
+            double growth = 1d + (level - 1) * _rules.PersistentDamagePerRank;
             double aura = DamageAuraFor(unit);
             double resist = unit.Spec.DamageKind == DamageKind.Magic ? enemy.Spec.MagicResist : enemy.Spec.PhysicalResist;
             if (resist < 0d)
                 resist = 0d;
             if (resist > 0.90d)
                 resist = 0.90d;
-            return BattleMath.RoundMilli(unit.Spec.Damage * tier * rank * (1d + aura) * (1d - resist));
+            return BattleMath.RoundMilli(unit.Spec.Damage * tier * rank * growth * (1d + aura) * (1d - resist));
         }
 
         double TierMultiplier(int tier)
@@ -650,10 +782,11 @@ namespace Umbral.Domain.Combat
                 if (enemy.Hp > 0d || enemy.Settled)
                     continue;
                 enemy.Settled = true;
-                Gold += enemy.Spec.GoldReward;
+                int bounty = enemy.Bounty >= 0 ? enemy.Bounty : enemy.Spec.GoldReward;
+                Gold += bounty;
                 Kills++;
                 _path.Sample(enemy.Distance, out double x, out double y);
-                AddEvent(BattleEventKind.Killed, enemy.Id, 0, enemy.Spec.Id, enemy.Spec.GoldReward, x, y, 0d, 0d);
+                AddEvent(BattleEventKind.Killed, enemy.Id, 0, enemy.Spec.Id, bounty, x, y, 0d, 0d);
                 _alive.RemoveAt(i);
             }
         }
@@ -665,7 +798,7 @@ namespace Umbral.Domain.Combat
             {
                 EnemyRuntime enemy = _alive[i];
                 double slow = enemy.SlowTicks > 0 ? enemy.SlowFraction : 0d;
-                double speed = enemy.Spec.SpeedTilesPerSecond * (1d - slow);
+                double speed = enemy.Spec.SpeedTilesPerSecond * enemy.SpeedScale * (1d - slow);
                 enemy.Distance += speed * stepScale;
                 if (enemy.SlowTicks > 0)
                     enemy.SlowTicks--;
@@ -811,7 +944,8 @@ namespace Umbral.Domain.Combat
         {
             for (int i = 0; i < _deployed.Count; i++)
             {
-                if (_deployed[i].Spec.Id == unitId)
+                string key = string.IsNullOrEmpty(_deployed[i].Token) ? _deployed[i].Spec.Id : _deployed[i].Token;
+                if (key == unitId)
                     return _deployed[i];
             }
 
@@ -850,6 +984,7 @@ namespace Umbral.Domain.Combat
         {
             public int Id;
             public UnitSpec Spec;
+            public string Token;
             public string SlotId;
             public int SlotX;
             public int SlotY;
@@ -857,6 +992,7 @@ namespace Umbral.Domain.Combat
             public int Rank;
             public TargetPriority Priority;
             public int Cooldown;
+            public int Level = 1;
             public int Invested;
         }
 
@@ -870,6 +1006,8 @@ namespace Umbral.Domain.Combat
             public int SlowTicks;
             public double SlowFraction;
             public bool Settled;
+            public int Bounty = -1;
+            public double SpeedScale = 1d;
         }
 
         struct ScheduledSpawn
@@ -879,6 +1017,8 @@ namespace Umbral.Domain.Combat
             public int Ordinal;
             public EnemySpec Spec;
             public double Hp;
+            public int Bounty;
+            public double SpeedScale;
         }
     }
 
@@ -896,6 +1036,8 @@ namespace Umbral.Domain.Combat
         public double WorldX;
         public double WorldY;
         public int Invested;
+        public string Token;
+        public int Level;
         public bool CanUpgrade;
     }
 

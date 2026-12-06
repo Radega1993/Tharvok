@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "economy": {
+    "initialGold": 10,
+    "recruitBase": 10,
+    "recruitNumerator": 3,
+    "recruitDenominator": 2,
+    "levelCap": 100,
+    "classLevel": 36,
+    "specializationLevel": 67,
+    "gateHp": 20,
+    "companySize": 6,
+    "moveAttackLockSeconds": 0.75,
+    "minCooldown": 0.35,
+    "maxCooldownReduction": 0.4,
+    "minRange": 1.0,
+    "maxRange": 6.0,
+    "resistCap": 0.85,
+    "slowCap": 0.5,
+    "bossSlowCap": 0.25,
+    "vulnerableCap": 0.25,
+    "routeGold": {
+      "pass": 1.0,
+      "forest": 1.2,
+      "ridge": 1.4
+    },
+    "unlockStars": {
+      "pass": 0,
+      "forest": 5,
+      "ridge": 10
+    }
+  }
+}

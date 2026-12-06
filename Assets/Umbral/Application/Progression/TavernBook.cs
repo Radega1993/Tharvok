@@ -1,0 +1,570 @@
+using System.Collections.Generic;
+using Umbral.Application.Content;
+using Umbral.Domain.Content;
+using Umbral.Domain.Progression;
+
+namespace Umbral.Application.Progression
+{
+    public sealed class RecruitedHero
+    {
+        public string Id;
+        public string Name = string.Empty;
+        public string RaceId;
+        public int Level = 1;
+        public int PhysicalBase;
+        public int PhysicalGrowth;
+        public int MagicBase;
+        public int MagicGrowth;
+        public string ClassId = string.Empty;
+        public string SpecializationId = string.Empty;
+        public string ItemId = string.Empty;
+        public string WeaponId = string.Empty;
+        public string ArmorId = string.Empty;
+        public string AccessoryId = string.Empty;
+        public double CooldownSeconds = 1.1d;
+        public double RangeTiles = 3d;
+    }
+
+    public sealed class OwnedItem
+    {
+        public string Id;
+        public string OfferId;
+    }
+
+    public static class TavernBook
+    {
+        public static int PhysicalOf(ProfileState profile, RecruitedHero hero)
+        {
+            if (hero == null)
+                return 0;
+            return TavernRules.Power(hero.PhysicalBase, hero.PhysicalGrowth, hero.Level) + Bonus(profile, hero, true);
+        }
+
+        public static int MagicOf(ProfileState profile, RecruitedHero hero)
+        {
+            if (hero == null)
+                return 0;
+            return TavernRules.Power(hero.MagicBase, hero.MagicGrowth, hero.Level) + Bonus(profile, hero, false);
+        }
+
+        public static bool TryRecruitHero(ProfileState profile)
+        {
+            if (profile == null)
+                return false;
+            Ensure(profile);
+            int cost = TavernRules.CharacterCost(profile.PurchaseCount);
+            if (profile.Purse < cost)
+                return false;
+            uint state = (uint)profile.TavernSeed;
+            HeroRoll roll = TavernRules.RollHero(ref state);
+            profile.TavernSeed = (int)(state & 0x7fffffffu);
+            if (profile.TavernSeed < 1)
+                profile.TavernSeed = 1;
+            profile.Purse -= cost;
+            profile.PurchaseCount++;
+            TavernRules.Pace(roll.RaceId, out double cooldown, out double range);
+            profile.Heroes.Add(new RecruitedHero
+            {
+                Id = "h" + profile.Heroes.Count.ToString(),
+                RaceId = roll.RaceId,
+                Level = 1,
+                PhysicalBase = roll.PhysicalBase,
+                PhysicalGrowth = roll.PhysicalGrowth,
+                MagicBase = roll.MagicBase,
+                MagicGrowth = roll.MagicGrowth,
+                CooldownSeconds = cooldown,
+                RangeTiles = range
+            });
+            return true;
+        }
+
+        public static bool TryRecruitDirected(ProfileState profile, string raceId)
+        {
+            if (profile == null || profile.Stars < V11Rules.DirectedStars || !TavernRules.IsRace(raceId))
+                return false;
+            Ensure(profile);
+            int cost = V1Math.DirectedRecruitCost(TavernRules.CharacterCost(profile.PurchaseCount));
+            if (profile.Purse < cost)
+                return false;
+            uint state = (uint)profile.TavernSeed;
+            TavernRules.Next(ref state);
+            HeroRoll roll = TavernRules.RollForRace(ref state, raceId);
+            profile.TavernSeed = (int)(state & 0x7fffffffu);
+            if (profile.TavernSeed < 1)
+                profile.TavernSeed = 1;
+            profile.Purse -= cost;
+            profile.PurchaseCount++;
+            TavernRules.Pace(roll.RaceId, out double cooldown, out double range);
+            profile.Heroes.Add(new RecruitedHero
+            {
+                Id = "h" + profile.Heroes.Count.ToString(),
+                RaceId = roll.RaceId,
+                Level = 1,
+                PhysicalBase = roll.PhysicalBase,
+                PhysicalGrowth = roll.PhysicalGrowth,
+                MagicBase = roll.MagicBase,
+                MagicGrowth = roll.MagicGrowth,
+                CooldownSeconds = cooldown,
+                RangeTiles = range
+            });
+            return true;
+        }
+
+        public static int TryTrainBatch(ProfileState profile, string heroId, int steps)
+        {
+            if (steps < 1)
+                return 0;
+            int done = 0;
+            for (int i = 0; i < steps; i++)
+            {
+                RecruitedHero hero = FindHero(profile, heroId);
+                if (hero == null || hero.Level >= V1Math.LevelCap)
+                    break;
+                if (hero.Level == V1Math.ClassLevel - 1 || hero.Level == V1Math.SpecializationLevel - 1)
+                    break;
+                if (profile.Purse < V1Math.TrainingCost(hero.Level))
+                    break;
+                if (!TryTrain(profile, heroId, string.Empty))
+                    break;
+                done++;
+            }
+
+            return done;
+        }
+
+        public static bool TrySavePreset(ProfileState profile, string name)
+        {
+            if (profile == null)
+                return false;
+            Ensure(profile);
+            if (profile.Presets.Count >= V11Rules.MaxPresets || profile.Heroes.Count == 0)
+                return false;
+            int count = profile.Heroes.Count > V11Rules.MaxCompany ? V11Rules.MaxCompany : profile.Heroes.Count;
+            var ids = new string[count];
+            for (int i = 0; i < count; i++)
+                ids[i] = profile.Heroes[i].Id;
+            if (!Unique(ids))
+                return false;
+            string label = string.IsNullOrEmpty(name) ? "Plantilla " + (profile.Presets.Count + 1).ToString() : name.Replace('\t', ' ');
+            profile.Presets.Add(label + "\t" + string.Join(",", ids));
+            return true;
+        }
+
+        public static bool TryRecruitItem(ProfileState profile, string offerId)
+        {
+            if (profile == null)
+                return false;
+            string modelId = ResolveOffer(offerId, out int price);
+            if (string.IsNullOrEmpty(modelId) || profile.Purse < price)
+                return false;
+            if (!V11Rules.CanBuy(modelId, profile.Stars, OwnedModels(profile), Granted(profile)))
+                return false;
+            if (OwnsModel(profile, modelId))
+                return false;
+            Ensure(profile);
+            profile.Purse -= price;
+            profile.Items.Add(new OwnedItem
+            {
+                Id = "i" + profile.Items.Count.ToString(),
+                OfferId = modelId
+            });
+            return true;
+        }
+
+        public static bool TryRename(ProfileState profile, string heroId, string name)
+        {
+            RecruitedHero hero = FindHero(profile, heroId);
+            if (hero == null)
+                return false;
+            if (string.IsNullOrEmpty(name))
+                name = string.Empty;
+            name = name.Trim().Replace('\n', ' ').Replace('\t', ' ');
+            if (name.Length > 24)
+                name = name.Substring(0, 24);
+            hero.Name = name;
+            return true;
+        }
+
+        public static bool TryEquip(ProfileState profile, string heroId, string itemId)
+        {
+            if (profile == null)
+                return false;
+            Ensure(profile);
+            RecruitedHero hero = FindHero(profile, heroId);
+            OwnedItem item = FindItem(profile, itemId);
+            if (hero == null || item == null)
+                return false;
+            string slot = SlotOf(item.OfferId);
+            for (int i = 0; i < profile.Heroes.Count; i++)
+                ClearSlot(profile.Heroes[i], itemId);
+            Assign(hero, slot, itemId);
+            return true;
+        }
+
+        public static bool TryUnequip(ProfileState profile, string heroId)
+        {
+            RecruitedHero hero = FindHero(profile, heroId);
+            if (hero == null)
+                return false;
+            ClearSlot(hero, hero.WeaponId);
+            ClearSlot(hero, hero.ArmorId);
+            ClearSlot(hero, hero.AccessoryId);
+            hero.ItemId = string.Empty;
+            hero.WeaponId = string.Empty;
+            hero.ArmorId = string.Empty;
+            hero.AccessoryId = string.Empty;
+            return true;
+        }
+
+        public static bool TryChooseClass(ProfileState profile, string heroId, string classId)
+        {
+            RecruitedHero hero = FindHero(profile, heroId);
+            if (hero == null || !TavernRules.IsClass(classId))
+                return false;
+            if (!TavernRules.CanChooseClass(hero.Level, hero.ClassId))
+                return false;
+            hero.ClassId = classId;
+            return true;
+        }
+
+        public static bool TryTrain(ProfileState profile, string heroId, string choiceId)
+        {
+            RecruitedHero hero = FindHero(profile, heroId);
+            if (hero == null || hero.Level >= V1Math.LevelCap)
+                return false;
+            int cost = V1Math.TrainingCost(hero.Level);
+            if (profile.Purse < cost)
+                return false;
+            if (hero.Level == V1Math.ClassLevel - 1)
+            {
+                if (!IsRankOne(choiceId))
+                    return false;
+                profile.Purse -= cost;
+                hero.Level = V1Math.ClassLevel;
+                hero.ClassId = choiceId;
+                return true;
+            }
+
+            if (hero.Level == V1Math.SpecializationLevel - 1)
+            {
+                if (!IsBranch(hero.ClassId, choiceId))
+                    return false;
+                profile.Purse -= cost;
+                hero.Level = V1Math.SpecializationLevel;
+                hero.SpecializationId = choiceId;
+                return true;
+            }
+
+            profile.Purse -= cost;
+            hero.Level++;
+            return true;
+        }
+
+        public static int LevelOf(ProfileState profile, string unitId)
+        {
+            UnitProgress unit = FindProgress(profile, unitId);
+            if (unit == null || unit.Level < 1)
+                return 1;
+            return unit.Level > V1Math.LevelCap ? V1Math.LevelCap : unit.Level;
+        }
+
+        public static string ClassIdOf(ProfileState profile, string unitId)
+        {
+            UnitProgress unit = FindProgress(profile, unitId);
+            return unit == null || unit.ClassId == null ? string.Empty : unit.ClassId;
+        }
+
+        public static string SpecializationIdOf(ProfileState profile, string unitId)
+        {
+            UnitProgress unit = FindProgress(profile, unitId);
+            return unit == null || unit.SpecializationId == null ? string.Empty : unit.SpecializationId;
+        }
+
+        public static bool TryTrainUnit(ProfileState profile, string unitId, string choiceId)
+        {
+            if (profile == null || string.IsNullOrEmpty(unitId))
+                return false;
+            UnitProgress unit = FindOrCreateProgress(profile, unitId);
+            int level = unit.Level < 1 ? 1 : unit.Level;
+            if (level >= V1Math.LevelCap)
+                return false;
+            int cost = V1Math.TrainingCost(level);
+            if (profile.Purse < cost)
+                return false;
+            if (level == V1Math.ClassLevel - 1)
+            {
+                if (!IsRankOne(choiceId))
+                    return false;
+                profile.Purse -= cost;
+                unit.Level = V1Math.ClassLevel;
+                unit.ClassId = choiceId;
+                return true;
+            }
+
+            if (level == V1Math.SpecializationLevel - 1)
+            {
+                if (!IsBranch(unit.ClassId, choiceId))
+                    return false;
+                profile.Purse -= cost;
+                unit.Level = V1Math.SpecializationLevel;
+                unit.SpecializationId = choiceId;
+                return true;
+            }
+
+            profile.Purse -= cost;
+            unit.Level = level + 1;
+            return true;
+        }
+
+        static UnitProgress FindProgress(ProfileState profile, string unitId)
+        {
+            if (profile == null || profile.Units == null || string.IsNullOrEmpty(unitId))
+                return null;
+            for (int i = 0; i < profile.Units.Count; i++)
+            {
+                if (profile.Units[i].Id == unitId)
+                    return profile.Units[i];
+            }
+
+            return null;
+        }
+
+        static UnitProgress FindOrCreateProgress(ProfileState profile, string unitId)
+        {
+            UnitProgress found = FindProgress(profile, unitId);
+            if (found != null)
+            {
+                if (found.Level < 1)
+                    found.Level = 1;
+                return found;
+            }
+
+            if (profile.Units == null)
+                profile.Units = new List<UnitProgress>();
+            var created = new UnitProgress { Id = unitId, Level = 1, Rank = 1 };
+            profile.Units.Add(created);
+            return created;
+        }
+
+        public static bool TryChooseSpec(ProfileState profile, string heroId, string specId)
+        {
+            RecruitedHero hero = FindHero(profile, heroId);
+            if (hero == null || hero.Level < V1Math.SpecializationLevel)
+                return false;
+            if (!string.IsNullOrEmpty(hero.SpecializationId) || !IsBranch(hero.ClassId, specId))
+                return false;
+            hero.SpecializationId = specId;
+            return true;
+        }
+
+        public static bool IsRankOne(string classId)
+        {
+            if (V1Content.IsLoaded)
+            {
+                ClassCard card = V1Content.FindClass(classId);
+                return card != null && card.Numbers.Rank == 1;
+            }
+
+            return TavernRules.IsClass(classId);
+        }
+
+        public static bool IsBranch(string classId, string specId)
+        {
+            if (!V1Content.IsLoaded || string.IsNullOrEmpty(classId))
+                return false;
+            ClassCard card = V1Content.FindClass(specId);
+            return card != null && card.Numbers.Rank == 2 && card.Numbers.ParentId == classId;
+        }
+
+        public static void OnVictory(ProfileState profile)
+        {
+            if (profile == null)
+                return;
+            Ensure(profile);
+        }
+
+        static int Bonus(ProfileState profile, RecruitedHero hero, bool physical)
+        {
+            Migrate(profile, hero);
+            return OfferBonus(FindItem(profile, hero.WeaponId), physical)
+                + OfferBonus(FindItem(profile, hero.ArmorId), physical)
+                + OfferBonus(FindItem(profile, hero.AccessoryId), physical);
+        }
+
+        static int OfferBonus(OwnedItem item, bool physical)
+        {
+            if (item == null)
+                return 0;
+            if (V1Content.IsLoaded)
+            {
+                ItemCard card = V1Content.FindItem(item.OfferId);
+                if (card != null)
+                    return physical ? card.Physical : card.Magic;
+            }
+
+            ItemOffer offer = TavernRules.FindItem(item.OfferId);
+            return physical ? offer.Physical : offer.Magic;
+        }
+
+        static string ResolveOffer(string offerId, out int price)
+        {
+            price = 0;
+            if (V1Content.IsLoaded)
+            {
+                ItemCard card = V1Content.FindItem(offerId);
+                if (card != null)
+                {
+                    price = card.Price;
+                    return card.Id;
+                }
+            }
+
+            ItemOffer offer = TavernRules.FindItem(offerId);
+            if (string.IsNullOrEmpty(offer.Id))
+                return string.Empty;
+            price = offer.Cost;
+            return offer.Id;
+        }
+
+        static string SlotOf(string offerId)
+        {
+            if (V1Content.IsLoaded)
+            {
+                ItemCard card = V1Content.FindItem(offerId);
+                if (card != null && !string.IsNullOrEmpty(card.Slot))
+                    return card.Slot;
+            }
+
+            if (offerId == "charm" || offerId == "I003")
+                return "accessory";
+            return "weapon";
+        }
+
+        static void Assign(RecruitedHero hero, string slot, string itemId)
+        {
+            if (slot == "armor")
+                hero.ArmorId = itemId;
+            else if (slot == "accessory")
+                hero.AccessoryId = itemId;
+            else
+                hero.WeaponId = itemId;
+            hero.ItemId = itemId;
+        }
+
+        static void ClearSlot(RecruitedHero hero, string itemId)
+        {
+            if (hero == null || string.IsNullOrEmpty(itemId))
+                return;
+            if (hero.WeaponId == itemId)
+                hero.WeaponId = string.Empty;
+            if (hero.ArmorId == itemId)
+                hero.ArmorId = string.Empty;
+            if (hero.AccessoryId == itemId)
+                hero.AccessoryId = string.Empty;
+            if (hero.ItemId == itemId)
+                hero.ItemId = string.Empty;
+        }
+
+        static void Migrate(ProfileState profile, RecruitedHero hero)
+        {
+            if (hero == null || string.IsNullOrEmpty(hero.ItemId))
+                return;
+            if (hero.WeaponId == hero.ItemId || hero.ArmorId == hero.ItemId || hero.AccessoryId == hero.ItemId)
+                return;
+            if (!string.IsNullOrEmpty(hero.WeaponId) || !string.IsNullOrEmpty(hero.ArmorId) || !string.IsNullOrEmpty(hero.AccessoryId))
+                return;
+            OwnedItem item = FindItem(profile, hero.ItemId);
+            if (item == null)
+                return;
+            Assign(hero, SlotOf(item.OfferId), hero.ItemId);
+        }
+
+        public static RecruitedHero FindHero(ProfileState profile, string id)
+        {
+            if (profile == null || profile.Heroes == null || string.IsNullOrEmpty(id))
+                return null;
+            for (int i = 0; i < profile.Heroes.Count; i++)
+            {
+                if (profile.Heroes[i].Id == id)
+                    return profile.Heroes[i];
+            }
+
+            return null;
+        }
+
+        public static OwnedItem FindItem(ProfileState profile, string id)
+        {
+            if (profile == null || profile.Items == null || string.IsNullOrEmpty(id))
+                return null;
+            for (int i = 0; i < profile.Items.Count; i++)
+            {
+                if (profile.Items[i].Id == id)
+                    return profile.Items[i];
+            }
+
+            return null;
+        }
+
+        public static void Ensure(ProfileState profile)
+        {
+            if (profile.Heroes == null)
+                profile.Heroes = new List<RecruitedHero>();
+            if (profile.Items == null)
+                profile.Items = new List<OwnedItem>();
+            if (profile.GrantedModels == null)
+                profile.GrantedModels = new List<string>();
+            if (profile.Presets == null)
+                profile.Presets = new List<string>();
+            if (profile.ClaimedContracts == null)
+                profile.ClaimedContracts = new List<string>();
+            if (profile.PrepSeconds < 1 || profile.PrepSeconds > 5)
+                profile.PrepSeconds = 5;
+            if (profile.TavernSeed < 1)
+                profile.TavernSeed = 1;
+        }
+
+        static bool OwnsModel(ProfileState profile, string modelId)
+        {
+            if (profile.Items == null || string.IsNullOrEmpty(modelId))
+                return false;
+            for (int i = 0; i < profile.Items.Count; i++)
+            {
+                if (profile.Items[i] != null && profile.Items[i].OfferId == modelId)
+                    return true;
+            }
+
+            return false;
+        }
+
+        static string[] OwnedModels(ProfileState profile)
+        {
+            Ensure(profile);
+            var ids = new string[profile.Items.Count];
+            for (int i = 0; i < profile.Items.Count; i++)
+                ids[i] = profile.Items[i].OfferId;
+            return ids;
+        }
+
+        static string[] Granted(ProfileState profile)
+        {
+            Ensure(profile);
+            return profile.GrantedModels.ToArray();
+        }
+
+        static bool Unique(string[] ids)
+        {
+            for (int i = 0; i < ids.Length; i++)
+            {
+                if (string.IsNullOrEmpty(ids[i]))
+                    return false;
+                for (int j = i + 1; j < ids.Length; j++)
+                {
+                    if (ids[i] == ids[j])
+                        return false;
+                }
+            }
+
+            return true;
+        }
+    }
+}

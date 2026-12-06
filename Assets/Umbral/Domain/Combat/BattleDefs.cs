@@ -45,7 +45,8 @@ namespace Umbral.Domain.Combat
         Killed,
         Leaked,
         WaveEnded,
-        RunEnded
+        RunEnded,
+        UnitMoved
     }
 
     public static class BattleReject
@@ -117,7 +118,9 @@ namespace Umbral.Domain.Combat
     public sealed class WaveSpec
     {
         public int Number;
-        public double HpMultiplier;
+        public double HpMultiplier = 1d;
+        public double SpeedMultiplier = 1d;
+        public bool CeilHealth;
         public int ClearGold;
         public SpawnGroupSpec[] Groups = new SpawnGroupSpec[0];
     }
@@ -128,6 +131,7 @@ namespace Umbral.Domain.Combat
         public int Count;
         public double IntervalSeconds;
         public double StartSeconds;
+        public int BountyGold = -1;
     }
 
     public sealed class BattleEvent

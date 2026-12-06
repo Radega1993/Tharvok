@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "THARVOK_1_1_art_001",
+  "campaignVersion": "THARVOK_1.1_campaign_001",
+  "notes": "Visual only; IDs of event/state are suggested adapters, must bind real domain events. No stats changes.",
+  "enemies": [
+    {
+      "enemyId": "raider",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/raider.png",
+      "rank": "normal",
+      "source": "V1",
+      "suggestedVisualScale": 1
+    },
+    {
+      "enemyId": "runner",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/runner.png",
+      "rank": "normal",
+      "source": "V1",
+      "suggestedVisualScale": 1
+    },
+    {
+      "enemyId": "armored",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/armored.png",
+      "rank": "normal",
+      "source": "V1",
+      "suggestedVisualScale": 1
+    },
+    {
+      "enemyId": "wraith",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/wraith.png",
+      "rank": "normal",
+      "source": "V1",
+      "suggestedVisualScale": 1
+    },
+    {
+      "enemyId": "harpy",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/harpy.png",
+      "rank": "normal",
+      "source": "V1",
+      "suggestedVisualScale": 1
+    },
+    {
+      "enemyId": "chieftain",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/chieftain.png",
+      "rank": "elite",
+      "source": "V1",
+      "suggestedVisualScale": 1.0
+    },
+    {
+      "enemyId": "stalker",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/stalker.png",
+      "rank": "normal",
+      "source": "V1.1",
+      "suggestedVisualScale": 1,
+      "statusIcon": "Assets/Tharvok/Art/UI/V1_1/icon_hidden.png"
+    },
+    {
+      "enemyId": "regenerating",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/regenerating.png",
+      "rank": "normal",
+      "source": "V1.1",
+      "suggestedVisualScale": 1,
+      "statusIcon": "Assets/Tharvok/Art/UI/V1_1/icon_regenerate.png"
+    },
+    {
+      "enemyId": "rune_bearer",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/rune_bearer.png",
+      "rank": "normal",
+      "source": "V1.1",
+      "suggestedVisualScale": 1,
+      "statusIcon": "Assets/Tharvok/Art/UI/V1_1/icon_rune_shield.png"
+    },
+    {
+      "enemyId": "brood",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/brood.png",
+      "rank": "normal",
+      "source": "V1.1",
+      "suggestedVisualScale": 1,
+      "statusIcon": "Assets/Tharvok/Art/UI/V1_1/icon_split.png"
+    },
+    {
+      "enemyId": "purifier",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/purifier.png",
+      "rank": "normal",
+      "source": "V1.1",
+      "suggestedVisualScale": 1,
+      "statusIcon": "Assets/Tharvok/Art/UI/V1_1/icon_cleanse.png"
+    },
+    {
+      "enemyId": "abyssal",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/abyssal.png",
+      "rank": "normal",
+      "source": "V1.1",
+      "suggestedVisualScale": 1,
+      "statusIcon": "Assets/Tharvok/Art/UI/V1_1/icon_control_resistance.png"
+    },
+    {
+      "enemyId": "stone_guard",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/stone_guard.png",
+      "rank": "normal",
+      "source": "V1.1",
+      "suggestedVisualScale": 1,
+      "statusIcon": "Assets/Tharvok/Art/UI/V1_1/icon_stone_phase.png"
+    },
+    {
+      "enemyId": "rage",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/rage.png",
+      "rank": "normal",
+      "source": "V1.1",
+      "suggestedVisualScale": 1,
+      "statusIcon": "Assets/Tharvok/Art/UI/V1_1/icon_rage.png"
+    },
+    {
+      "enemyId": "ash_shell",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/ash_shell.png",
+      "rank": "normal",
+      "source": "V1.1",
+      "suggestedVisualScale": 1,
+      "statusIcon": "Assets/Tharvok/Art/UI/V1_1/icon_burn_resistance.png"
+    },
+    {
+      "enemyId": "healer",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/healer.png",
+      "rank": "normal",
+      "source": "V1.1",
+      "suggestedVisualScale": 1,
+      "statusIcon": "Assets/Tharvok/Art/UI/V1_1/icon_healer.png"
+    },
+    {
+      "enemyId": "mist_beast",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/mist_beast.png",
+      "rank": "normal",
+      "source": "V1.1",
+      "suggestedVisualScale": 1,
+      "statusIcon": "Assets/Tharvok/Art/UI/V1_1/icon_mist.png"
+    },
+    {
+      "enemyId": "banner",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/banner.png",
+      "rank": "normal",
+      "source": "V1.1",
+      "suggestedVisualScale": 1,
+      "statusIcon": "Assets/Tharvok/Art/UI/V1_1/icon_banner.png"
+    },
+    {
+      "enemyId": "mini_vigilia",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/mini_vigilia.png",
+      "rank": "elite",
+      "source": "V1.1",
+      "suggestedVisualScale": 0.92,
+      "rankIcon": "Assets/Tharvok/Art/UI/V1_1/icon_miniboss.png"
+    },
+    {
+      "enemyId": "mini_fanal",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/mini_fanal.png",
+      "rank": "elite",
+      "source": "V1.1",
+      "suggestedVisualScale": 0.92,
+      "rankIcon": "Assets/Tharvok/Art/UI/V1_1/icon_miniboss.png"
+    },
+    {
+      "enemyId": "mini_basalt",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/mini_basalt.png",
+      "rank": "elite",
+      "source": "V1.1",
+      "suggestedVisualScale": 0.92,
+      "rankIcon": "Assets/Tharvok/Art/UI/V1_1/icon_miniboss.png"
+    },
+    {
+      "enemyId": "siege",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/siege.png",
+      "rank": "boss",
+      "source": "V1.1",
+      "suggestedVisualScale": 1.15,
+      "rankIcon": "Assets/Tharvok/Art/UI/V1_1/icon_boss.png",
+      "fallbackSprite": "Assets/Tharvok/Art/Enemies/Painted/siege.png",
+      "phaseSprites": [
+        {
+          "state": "enraged",
+          "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/siege_enraged.png"
+        }
+      ]
+    },
+    {
+      "enemyId": "boss_fanal",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/boss_fanal.png",
+      "rank": "boss",
+      "source": "V1.1",
+      "suggestedVisualScale": 1.15,
+      "rankIcon": "Assets/Tharvok/Art/UI/V1_1/icon_boss.png"
+    },
+    {
+      "enemyId": "boss_basalt",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/boss_basalt.png",
+      "rank": "boss",
+      "source": "V1.1",
+      "suggestedVisualScale": 1.15,
+      "rankIcon": "Assets/Tharvok/Art/UI/V1_1/icon_boss.png",
+      "phaseSprites": [
+        {
+          "state": "air",
+          "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/boss_basalt_air.png"
+        }
+      ]
+    }
+  ],
+  "summons": [
+    {
+      "parentEnemyId": "brood",
+      "visualId": "brood_spawn",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/brood_spawn.png",
+      "suggestedVisualScale": 0.48
+    },
+    {
+      "parentEnemyId": "boss_fanal",
+      "visualId": "fanal_spawn",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/fanal_spawn.png",
+      "suggestedVisualScale": 0.55
+    }
+  ],
+  "optionalAssets": [
+    {
+      "id": "siege_arcane_alt",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/siege_arcane_alt.png",
+      "note": "Visual alternate only; do not bind to Azhrak."
+    },
+    {
+      "id": "brood_husk",
+      "sprite": "Assets/Tharvok/Art/Enemies/Painted/V1_1/brood_husk.png",
+      "note": "Short hatch debris visual only; no collision/loot."
+    }
+  ],
+  "terrainIcons": {
+    "plain": "Assets/Tharvok/Art/UI/V1_1/icon_terrain_plain.png",
+    "elevation": "Assets/Tharvok/Art/UI/V1_1/icon_terrain_elevation.png",
+    "forest": "Assets/Tharvok/Art/UI/V1_1/icon_terrain_forest.png",
+    "ruin": "Assets/Tharvok/Art/UI/V1_1/icon_terrain_ruin.png",
+    "bastion": "Assets/Tharvok/Art/UI/V1_1/icon_terrain_bastion.png",
+    "forge": "Assets/Tharvok/Art/UI/V1_1/icon_terrain_forge.png"
+  },
+  "modeIcons": {
+    "challenge": "Assets/Tharvok/Art/UI/V1_1/icon_challenge.png",
+    "endless": "Assets/Tharvok/Art/UI/V1_1/icon_endless.png",
+    "expedition": "Assets/Tharvok/Art/UI/V1_1/icon_expedition.png",
+    "preset": "Assets/Tharvok/Art/UI/V1_1/icon_preset.png"
+  },
+  "eventBindings": [
+    {
+      "visualEvent": "miniboss_warning",
+      "overlay": null,
+      "audio": "Assets/Tharvok/Audio/V1_1/sfx_miniboss_warning.wav"
+    },
+    {
+      "visualEvent": "boss_warning",
+      "overlay": null,
+      "audio": "Assets/Tharvok/Audio/V1_1/sfx_boss_warning.wav"
+    },
+    {
+      "visualEvent": "boss_phase",
+      "overlay": "Assets/Tharvok/Art/FX/V1_1/boss_phase_shockwave.png",
+      "audio": "Assets/Tharvok/Audio/V1_1/sfx_boss_phase.wav"
+    },
+    {
+      "visualEvent": "shield_active",
+      "overlay": "Assets/Tharvok/Art/FX/V1_1/rune_shield.png",
+      "audio": null
+    },
+    {
+      "visualEvent": "shield_break",
+      "overlay": "Assets/Tharvok/Art/FX/V1_1/rune_shield.png",
+      "audio": "Assets/Tharvok/Audio/V1_1/sfx_shield_break.wav"
+    },
+    {
+      "visualEvent": "enemy_regenerate",
+      "overlay": "Assets/Tharvok/Art/FX/V1_1/regeneration_pulse.png",
+      "audio": "Assets/Tharvok/Audio/V1_1/sfx_enemy_regenerate.wav"
+    },
+    {
+      "visualEvent": "enemy_cleanse",
+      "overlay": "Assets/Tharvok/Art/FX/V1_1/cleanse_burst.png",
+      "audio": "Assets/Tharvok/Audio/V1_1/sfx_enemy_cleanse.wav"
+    },
+    {
+      "visualEvent": "enemy_reveal",
+      "overlay": "Assets/Tharvok/Art/FX/V1_1/stealth_shimmer.png",
+      "audio": "Assets/Tharvok/Audio/V1_1/sfx_enemy_reveal.wav"
+    },
+    {
+      "visualEvent": "enemy_hatch",
+      "overlay": "Assets/Tharvok/Art/FX/V1_1/hatch_burst.png",
+      "audio": "Assets/Tharvok/Audio/V1_1/sfx_enemy_hatch.wav"
+    },
+    {
+      "visualEvent": "enemy_banner",
+      "overlay": null,
+      "audio": "Assets/Tharvok/Audio/V1_1/sfx_enemy_banner.wav"
+    },
+    {
+      "visualEvent": "gate_leak",
+      "overlay": null,
+      "audio": "Assets/Tharvok/Audio/V1_1/sfx_gate_leak.wav"
+    },
+    {
+      "visualEvent": "challenge_complete",
+      "overlay": null,
+      "audio": "Assets/Tharvok/Audio/V1_1/sfx_challenge_complete.wav"
+    },
+    {
+      "visualEvent": "expedition_stop",
+      "overlay": null,
+      "audio": "Assets/Tharvok/Audio/V1_1/sfx_expedition_stop.wav"
+    }
+  ]
+}

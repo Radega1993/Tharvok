@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Rank1
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 21300000, guid: c427d272846a1b16e8c40902a6096bfe, type: 3}
+    - {fileID: 21300000, guid: 2c02543a4015a2f43969a7de69e7416b, type: 3}
+    - {fileID: 21300000, guid: 6ab1ddc384fc26129bb059813b6206d0, type: 3}
+    - {fileID: 21300000, guid: 29c04b9d3608b9eea8491ee5b5478b25, type: 3}
+    - {fileID: 21300000, guid: 202311b2b973bb912a5bcab406a072ad, type: 3}
+    - {fileID: 21300000, guid: 402b408707553c8bfa4eee6989888747, type: 3}
+    - {fileID: 21300000, guid: 18081b922183b7b8e8a755a645309dad, type: 3}
+    - {fileID: 21300000, guid: 60529cf7549302d25a5b26cee58c3bef, type: 3}
+    - {fileID: 21300000, guid: b932468c3c1c2a4efab809d1b31410d7, type: 3}
+    - {fileID: 21300000, guid: bfdc094937aaec666ba989ff7e417e88, type: 3}
+    - {fileID: 21300000, guid: 51fea0a9513548989b522f2bc2f52020, type: 3}
+    - {fileID: 21300000, guid: e3a6dbfc7249a0462baa6f74f166d175, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - c427d272846a1b16e8c40902a6096bfe: 21300000
+    - 18081b922183b7b8e8a755a645309dad: 21300000
+    - 202311b2b973bb912a5bcab406a072ad: 21300000
+    - 6ab1ddc384fc26129bb059813b6206d0: 21300000
+    - 402b408707553c8bfa4eee6989888747: 21300000
+    - 60529cf7549302d25a5b26cee58c3bef: 21300000
+    - bfdc094937aaec666ba989ff7e417e88: 21300000
+    - 51fea0a9513548989b522f2bc2f52020: 21300000
+    - 2c02543a4015a2f43969a7de69e7416b: 21300000
+    - b932468c3c1c2a4efab809d1b31410d7: 21300000
+    - e3a6dbfc7249a0462baa6f74f166d175: 21300000
+    - 29c04b9d3608b9eea8491ee5b5478b25: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: c427d272846a1b16e8c40902a6096bfe, type: 3}
+  - {fileID: 21300000, guid: 18081b922183b7b8e8a755a645309dad, type: 3}
+  - {fileID: 21300000, guid: 202311b2b973bb912a5bcab406a072ad, type: 3}
+  - {fileID: 21300000, guid: 6ab1ddc384fc26129bb059813b6206d0, type: 3}
+  - {fileID: 21300000, guid: 402b408707553c8bfa4eee6989888747, type: 3}
+  - {fileID: 21300000, guid: 60529cf7549302d25a5b26cee58c3bef, type: 3}
+  - {fileID: 21300000, guid: bfdc094937aaec666ba989ff7e417e88, type: 3}
+  - {fileID: 21300000, guid: 51fea0a9513548989b522f2bc2f52020, type: 3}
+  - {fileID: 21300000, guid: 2c02543a4015a2f43969a7de69e7416b, type: 3}
+  - {fileID: 21300000, guid: b932468c3c1c2a4efab809d1b31410d7, type: 3}
+  - {fileID: 21300000, guid: e3a6dbfc7249a0462baa6f74f166d175, type: 3}
+  - {fileID: 21300000, guid: 29c04b9d3608b9eea8491ee5b5478b25, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - assassin
+  - necromancer
+  - knight
+  - cleric
+  - mage
+  - paladin
+  - shaman
+  - templar
+  - berserker
+  - sentinel
+  - warlock
+  - druid
+  m_RenderDataMap: {}
+  m_Tag: Rank1
+  m_IsVariant: 0

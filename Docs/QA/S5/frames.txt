@@ -1,0 +1,5 @@
+frames=40
+p95_ms=18.385
+allocated=529013381
+projectiles=0
+desktop_budget_ms=16.7

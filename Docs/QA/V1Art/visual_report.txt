@@ -1,0 +1,12 @@
+THARVOK visual catalog
+resolved=470
+missing=0
+nullSprites=0
+duplicatePaths=0
+extraFiles=0
+groups=33
+charactersExpected=370 itemsExpected=100
+pngFiles=470
+pngBytes=58440432
+loadUnit=one base, one rank or one item slot. A race atlas is split so the base page does not include rank 1 and rank 2.
+itemSlots=v1_items.json. I003 is accessory, so it is not packed with I001-I062.

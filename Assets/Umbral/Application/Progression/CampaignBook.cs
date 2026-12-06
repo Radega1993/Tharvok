@@ -147,6 +147,8 @@ namespace Umbral.Application.Progression
             int beforeRoutes = profile.CompletedRoutes;
             if (outcome.Finish == RunFinish.Victory && outcome.RouteIndex == profile.CompletedRoutes)
                 profile.CompletedRoutes++;
+            if (outcome.Finish == RunFinish.Victory)
+                TavernBook.OnVictory(profile);
             if (outcome.Finish == RunFinish.Victory && !profile.CompletedRouteIds.Contains(outcome.RouteId))
                 profile.CompletedRouteIds.Add(outcome.RouteId);
 

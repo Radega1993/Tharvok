@@ -4,6 +4,7 @@ using System.Globalization;
 using Umbral.Application.Catalog;
 using Umbral.Application.Progression;
 using Umbral.Application.Save;
+using Umbral.Domain.Progression;
 using UnityEngine;
 
 namespace Umbral.Presentation.UI
@@ -44,6 +45,13 @@ namespace Umbral.Presentation.UI
             Profile = load.Profile;
             if (Profile != null && catalog != null)
                 CampaignBook.SanitizeRoster(Profile, catalog, 6);
+            if (Profile != null && !Profile.TavernReady && _store != null && !_store.WritesBlocked)
+            {
+                Profile.Purse += TavernRules.StartingPurse;
+                Profile.TavernReady = true;
+                Save();
+            }
+
             _booted = true;
             ApplySettings();
         }
@@ -113,7 +121,28 @@ namespace Umbral.Presentation.UI
             if (Profile == null || Profile.Settings == null)
                 return;
             Loc.SetLocale(Profile.Settings.Locale);
-            AudioListener.volume = (float)Profile.Settings.Master;
+            UiMetrics.Apply(Profile.Settings);
+        }
+
+        /// <summary>
+        /// Reads saved volume and locale for the intro. Does not create, grant, or write the profile.
+        /// </summary>
+        public static void ApplySavedAudio()
+        {
+            if (_booted)
+            {
+                ApplySettings();
+                return;
+            }
+
+            string directory = string.IsNullOrEmpty(_directory)
+                ? System.IO.Path.Combine(UnityEngine.Application.persistentDataPath, "Umbral")
+                : _directory;
+            ProfileLoad load = new ProfileStore(directory).Load();
+            if (load.Profile == null || load.Profile.Settings == null)
+                return;
+            Loc.SetLocale(load.Profile.Settings.Locale);
+            UiMetrics.Apply(load.Profile.Settings);
         }
 
         static ProfileState Create(CatalogDocument catalog)
@@ -135,7 +164,12 @@ namespace Umbral.Presentation.UI
                 CreatedUtc = now,
                 LastPlayedUtc = now,
                 Roster = starters,
-                NextSeed = 1
+                NextSeed = 1,
+                Purse = TavernRules.StartingPurse,
+                TavernSeed = 1,
+                TavernReady = true,
+                ContentVersion = Umbral.Domain.Content.V11Rules.ContentVersion,
+                PrepSeconds = 5
             };
         }
 

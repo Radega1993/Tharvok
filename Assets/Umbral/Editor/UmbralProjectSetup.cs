@@ -463,7 +463,7 @@ namespace Umbral.EditorTools
 
         static void ApplyPlayerSettings()
         {
-            PlayerSettings.productName = "Bastiones del Umbral";
+            PlayerSettings.productName = "THARVOK";
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
             PlayerSettings.allowedAutorotateToPortrait = false;
             PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;

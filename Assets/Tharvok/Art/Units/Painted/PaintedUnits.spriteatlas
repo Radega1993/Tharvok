@@ -1,0 +1,166 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PaintedUnits
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 2
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 80a4327e3abf47db8a913e95d36d8781, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - d196571099a47d6c3aa65bffd2483e05: 21300000
+    - be6e4b1001ae10d89ba78f270ce7d97d: 21300000
+    - 9f13a561ab74d70fabe42bb0d71814b0: 21300000
+    - bf73a79149adbf4878c105265660f8ae: 21300000
+    - e8c497b18074ed85e93a0c7daab58d5f: 21300000
+    - 67eeecf10094977e7a8301cd42d10b6f: 21300000
+    - 02132822e9067f873aff1aa9c3e7f880: 21300000
+    - 3a464142e21885e88ad145c5348166b6: 21300000
+    - 1e37e092ce62256538b738220f88ebb5: 21300000
+    - f69ce3c2b8c93c23289a1eb995ef830b: 21300000
+    - 095c02f28f5f69b3e87fcb81c2aa1982: 21300000
+    - a47c8f03118dbb0e9b04dea1d460bc18: 21300000
+    - 7a42c483eebf4898eaa05dc4bf865010: 21300000
+    - 6bfe97b300ea5d989b9f3e082c10ba61: 21300000
+    - c3547bb34412788f0918a4d6b9c674e1: 21300000
+    - 06d15385306c0c6ff8224a21012dcc83: 21300000
+    - 08c279a6d92ce9445bcd7a2de4a3a15a: 21300000
+    - 4ba6d6d60d33d77f9a0fe0ed15e300a2: 21300000
+    - d437e0f6455d116949e091c883e60303: 21300000
+    - 66958b17b2c6b63fd8be1f24d66f6ae7: 21300000
+    - 141fa36713f5204c0b77aa821a0f61c5: 21300000
+    - 9a34ff777166ab9419f0229361f9200e: 21300000
+    - 83bed6b71e9a63404845437693e3c6c2: 21300000
+    - cba2eed8d3d5824aca34f218ccd5d1ae: 21300000
+    - 0f27e2b91805a906ab9a47ca1deb823d: 21300000
+    - ad0e56e9f5b8973b79a43fee0133cd89: 21300000
+    - ac4585f946bc41e57b78b6765fc1d624: 21300000
+    - fd63f05ca6e2c3a1fbf2b5514010b272: 21300000
+    - 47612e8c5b122e83cb8c56b02d7c7655: 21300000
+    - 51ca35cc2b26906d793255f49e908184: 21300000
+    - 6b3e66dc504c4c563b6e4a8a45878f1e: 21300000
+    - ef85b52eb1f4ad6c88c4f695633f4871: 21300000
+    - 03ca6f5eecaf54ff790982eb1507f306: 21300000
+    - 0f850dce5b5ebc6a993188a5b4cb7710: 21300000
+    - da2347af8fc2b8688baab32defe95be9: 21300000
+    - b92b70dfdd18a2b2fb466405ea50e3bb: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: d196571099a47d6c3aa65bffd2483e05, type: 3}
+  - {fileID: 21300000, guid: be6e4b1001ae10d89ba78f270ce7d97d, type: 3}
+  - {fileID: 21300000, guid: 9f13a561ab74d70fabe42bb0d71814b0, type: 3}
+  - {fileID: 21300000, guid: bf73a79149adbf4878c105265660f8ae, type: 3}
+  - {fileID: 21300000, guid: e8c497b18074ed85e93a0c7daab58d5f, type: 3}
+  - {fileID: 21300000, guid: 67eeecf10094977e7a8301cd42d10b6f, type: 3}
+  - {fileID: 21300000, guid: 02132822e9067f873aff1aa9c3e7f880, type: 3}
+  - {fileID: 21300000, guid: 3a464142e21885e88ad145c5348166b6, type: 3}
+  - {fileID: 21300000, guid: 1e37e092ce62256538b738220f88ebb5, type: 3}
+  - {fileID: 21300000, guid: f69ce3c2b8c93c23289a1eb995ef830b, type: 3}
+  - {fileID: 21300000, guid: 095c02f28f5f69b3e87fcb81c2aa1982, type: 3}
+  - {fileID: 21300000, guid: a47c8f03118dbb0e9b04dea1d460bc18, type: 3}
+  - {fileID: 21300000, guid: 7a42c483eebf4898eaa05dc4bf865010, type: 3}
+  - {fileID: 21300000, guid: 6bfe97b300ea5d989b9f3e082c10ba61, type: 3}
+  - {fileID: 21300000, guid: c3547bb34412788f0918a4d6b9c674e1, type: 3}
+  - {fileID: 21300000, guid: 06d15385306c0c6ff8224a21012dcc83, type: 3}
+  - {fileID: 21300000, guid: 08c279a6d92ce9445bcd7a2de4a3a15a, type: 3}
+  - {fileID: 21300000, guid: 4ba6d6d60d33d77f9a0fe0ed15e300a2, type: 3}
+  - {fileID: 21300000, guid: d437e0f6455d116949e091c883e60303, type: 3}
+  - {fileID: 21300000, guid: 66958b17b2c6b63fd8be1f24d66f6ae7, type: 3}
+  - {fileID: 21300000, guid: 141fa36713f5204c0b77aa821a0f61c5, type: 3}
+  - {fileID: 21300000, guid: 9a34ff777166ab9419f0229361f9200e, type: 3}
+  - {fileID: 21300000, guid: 83bed6b71e9a63404845437693e3c6c2, type: 3}
+  - {fileID: 21300000, guid: cba2eed8d3d5824aca34f218ccd5d1ae, type: 3}
+  - {fileID: 21300000, guid: 0f27e2b91805a906ab9a47ca1deb823d, type: 3}
+  - {fileID: 21300000, guid: ad0e56e9f5b8973b79a43fee0133cd89, type: 3}
+  - {fileID: 21300000, guid: ac4585f946bc41e57b78b6765fc1d624, type: 3}
+  - {fileID: 21300000, guid: fd63f05ca6e2c3a1fbf2b5514010b272, type: 3}
+  - {fileID: 21300000, guid: 47612e8c5b122e83cb8c56b02d7c7655, type: 3}
+  - {fileID: 21300000, guid: 51ca35cc2b26906d793255f49e908184, type: 3}
+  - {fileID: 21300000, guid: 6b3e66dc504c4c563b6e4a8a45878f1e, type: 3}
+  - {fileID: 21300000, guid: ef85b52eb1f4ad6c88c4f695633f4871, type: 3}
+  - {fileID: 21300000, guid: 03ca6f5eecaf54ff790982eb1507f306, type: 3}
+  - {fileID: 21300000, guid: 0f850dce5b5ebc6a993188a5b4cb7710, type: 3}
+  - {fileID: 21300000, guid: da2347af8fc2b8688baab32defe95be9, type: 3}
+  - {fileID: 21300000, guid: b92b70dfdd18a2b2fb466405ea50e3bb, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - korax_t2
+  - necromancer_t3
+  - defender_t2
+  - gnoll_t1
+  - orc_t3
+  - groshak_t2
+  - gnoll_t2
+  - runemage_t1
+  - korax_t1
+  - archer_t2
+  - necromancer_t2
+  - alchemist_t2
+  - cleric_t1
+  - lincer_t3
+  - gnoll_t3
+  - cleric_t2
+  - archer_t3
+  - archer_t1
+  - runemage_t3
+  - orc_t1
+  - bard_t1
+  - alchemist_t3
+  - bard_t3
+  - defender_t1
+  - lincer_t2
+  - groshak_t3
+  - groshak_t1
+  - lincer_t1
+  - cleric_t3
+  - defender_t3
+  - orc_t2
+  - necromancer_t1
+  - alchemist_t1
+  - runemage_t2
+  - korax_t3
+  - bard_t2
+  m_RenderDataMap: {}
+  m_Tag: PaintedUnits
+  m_IsVariant: 0

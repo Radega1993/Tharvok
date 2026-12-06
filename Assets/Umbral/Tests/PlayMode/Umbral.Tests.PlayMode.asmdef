@@ -4,8 +4,11 @@
     "references": [
         "Umbral.Presentation",
         "Umbral.Application",
+        "Umbral.Domain",
+        "Umbral.Infrastructure",
         "UnityEngine.UI",
-        "Unity.TextMeshPro"
+        "Unity.TextMeshPro",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebc506e760eefad98b72bf0a8b45c826, type: 3}
+  m_Name: items_armor
+  m_EditorClassIdentifier: Umbral.Infrastructure::Umbral.Infrastructure.UnityAdapters.TharvokVisualSheet
+  GroupId: items_armor
+  Sprites:
+  - Id: I063
+    Sprite: {fileID: 21300000, guid: 6c8f4d612df63e29990963edf3571045, type: 3}
+  - Id: I064
+    Sprite: {fileID: 21300000, guid: 1b5a2a5e82bd6bc6fbc3e66000919995, type: 3}
+  - Id: I065
+    Sprite: {fileID: 21300000, guid: fa0b6e9a021535371b619a40d7e59659, type: 3}
+  - Id: I066
+    Sprite: {fileID: 21300000, guid: 7b7e69904fd65a0ef81f7fcaad8c2b37, type: 3}
+  - Id: I067
+    Sprite: {fileID: 21300000, guid: 44237adc9cc26a60b9edec510603fd0f, type: 3}
+  - Id: I068
+    Sprite: {fileID: 21300000, guid: d290e14030da9e333a394b05525f1e95, type: 3}
+  - Id: I069
+    Sprite: {fileID: 21300000, guid: 558c24dab49edb3d497566720c6c8717, type: 3}
+  - Id: I070
+    Sprite: {fileID: 21300000, guid: ad8a3cac877f806fa96c5c3e4e25c345, type: 3}
+  - Id: I071
+    Sprite: {fileID: 21300000, guid: 1c5ae6383e13c6232a0d05ffe561d494, type: 3}
+  - Id: I072
+    Sprite: {fileID: 21300000, guid: b12fbffbe2f2b4ce58323e591482d34b, type: 3}
+  - Id: I073
+    Sprite: {fileID: 21300000, guid: 7ff7634d00801b168b6f4cde1a4b6e0b, type: 3}
+  - Id: I074
+    Sprite: {fileID: 21300000, guid: d8ca847dc6f405e38a90de4f868eb217, type: 3}
+  - Id: I075
+    Sprite: {fileID: 21300000, guid: 40e0593e536120f54b6fc33c3de2a7de, type: 3}
+  - Id: I076
+    Sprite: {fileID: 21300000, guid: 658f4d6a701e829e085238dc5d683b1f, type: 3}
+  - Id: I077
+    Sprite: {fileID: 21300000, guid: df6c4a0f7312a2e5794a55a866e1db7e, type: 3}
+  - Id: I078
+    Sprite: {fileID: 21300000, guid: 24fb8f133d304de328b60891ab801c61, type: 3}
+  - Id: I079
+    Sprite: {fileID: 21300000, guid: f87a732e18ae36c74b047a662001d387, type: 3}
+  - Id: I080
+    Sprite: {fileID: 21300000, guid: 55bc9672bda1d34488053c8121eeee88, type: 3}
+  - Id: I081
+    Sprite: {fileID: 21300000, guid: 93fa4b1e61a93fd40b0c2bf4a2923d0b, type: 3}
+  - Id: I082
+    Sprite: {fileID: 21300000, guid: e659a54f9d288a52c9176ccf75d8575d, type: 3}

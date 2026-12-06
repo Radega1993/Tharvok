@@ -14,6 +14,7 @@ namespace Umbral.Infrastructure.UnityAdapters
         public List<SpriteRef> Fx = new List<SpriteRef>();
         public List<SpriteRef> Portraits = new List<SpriteRef>();
         public List<AudioRef> Audio = new List<AudioRef>();
+        public List<SpriteRef> Bindings = new List<SpriteRef>();
         public Sprite Placeholder;
 
         public Sprite FindSprite(string group, string id)
@@ -53,6 +54,7 @@ namespace Umbral.Infrastructure.UnityAdapters
                 case "ui": return Ui;
                 case "fx": return Fx;
                 case "portraits": return Portraits;
+                case "v1": return Bindings;
                 default: return null;
             }
         }

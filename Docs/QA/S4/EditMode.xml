@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="38" result="Passed" total="38" passed="38" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.2259992">
+  <test-suite type="TestSuite" id="1000" name="Bastiones del Umbral" fullname="Bastiones del Umbral" runstate="Runnable" testcasecount="38" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.225999" total="38" passed="38" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1046" name="Umbral.Tests.EditMode.dll" fullname="/home/raul/games/THARVOK/Library/ScriptAssemblies/Umbral.Tests.EditMode.dll" runstate="Runnable" testcasecount="38" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.219068" total="38" passed="38" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="225146" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1047" name="Umbral" fullname="Umbral" runstate="Runnable" testcasecount="38" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.218697" total="38" passed="38" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1048" name="Tests" fullname="Umbral.Tests" runstate="Runnable" testcasecount="38" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.218598" total="38" passed="38" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1049" name="EditMode" fullname="Umbral.Tests.EditMode" runstate="Runnable" testcasecount="38" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.218454" total="38" passed="38" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1003" name="Sprint0EditModeTests" fullname="Umbral.Tests.EditMode.Sprint0EditModeTests" classname="Umbral.Tests.EditMode.Sprint0EditModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.056961" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1007" name="MissingSprite_IsRejected" fullname="Umbral.Tests.EditMode.Sprint0EditModeTests.MissingSprite_IsRejected" methodname="MissingSprite_IsRejected" classname="Umbral.Tests.EditMode.Sprint0EditModeTests" runstate="Runnable" seed="4752171" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.023569" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1004" name="SecondsToTicks_UsesCeilingAt20Hz" fullname="Umbral.Tests.EditMode.Sprint0EditModeTests.SecondsToTicks_UsesCeilingAt20Hz" methodname="SecondsToTicks_UsesCeilingAt20Hz" classname="Umbral.Tests.EditMode.Sprint0EditModeTests" runstate="Runnable" seed="2129465013" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.004437" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="SeedCatalog_IsValid" fullname="Umbral.Tests.EditMode.Sprint0EditModeTests.SeedCatalog_IsValid" methodname="SeedCatalog_IsValid" classname="Umbral.Tests.EditMode.Sprint0EditModeTests" runstate="Runnable" seed="1938396512" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.008132" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="SlotOnPath_IsRejected" fullname="Umbral.Tests.EditMode.Sprint0EditModeTests.SlotOnPath_IsRejected" methodname="SlotOnPath_IsRejected" classname="Umbral.Tests.EditMode.Sprint0EditModeTests" runstate="Runnable" seed="1651838266" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.004705" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1008" name="Sprint1GoldenTests" fullname="Umbral.Tests.EditMode.Sprint1GoldenTests" classname="Umbral.Tests.EditMode.Sprint1GoldenTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.040274" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1009" name="P1_PlaceStarter_DecrementsGold" fullname="Umbral.Tests.EditMode.Sprint1GoldenTests.P1_PlaceStarter_DecrementsGold" methodname="P1_PlaceStarter_DecrementsGold" classname="Umbral.Tests.EditMode.Sprint1GoldenTests" runstate="Runnable" seed="1195199750" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.009900" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1010" name="P2_RejectedPurchase_ChangesNothing" fullname="Umbral.Tests.EditMode.Sprint1GoldenTests.P2_RejectedPurchase_ChangesNothing" methodname="P2_RejectedPurchase_ChangesNothing" classname="Umbral.Tests.EditMode.Sprint1GoldenTests" runstate="Runnable" seed="767844010" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.000689" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1011" name="P3_Kill_RewardsOnce" fullname="Umbral.Tests.EditMode.Sprint1GoldenTests.P3_Kill_RewardsOnce" methodname="P3_Kill_RewardsOnce" classname="Umbral.Tests.EditMode.Sprint1GoldenTests" runstate="Runnable" seed="1475447263" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.003000" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1012" name="P4_Leak_SubtractsOnce" fullname="Umbral.Tests.EditMode.Sprint1GoldenTests.P4_Leak_SubtractsOnce" methodname="P4_Leak_SubtractsOnce" classname="Umbral.Tests.EditMode.Sprint1GoldenTests" runstate="Runnable" seed="1542720521" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.001169" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="P5_FixtureEnd_IsVictory" fullname="Umbral.Tests.EditMode.Sprint1GoldenTests.P5_FixtureEnd_IsVictory" methodname="P5_FixtureEnd_IsVictory" classname="Umbral.Tests.EditMode.Sprint1GoldenTests" runstate="Runnable" seed="1972379063" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.010100" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1014" name="P6_GateZero_IsDefeat" fullname="Umbral.Tests.EditMode.Sprint1GoldenTests.P6_GateZero_IsDefeat" methodname="P6_GateZero_IsDefeat" classname="Umbral.Tests.EditMode.Sprint1GoldenTests" runstate="Runnable" seed="697139482" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.000327" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1015" name="P7_Speed_DoesNotChangeDigestAtTheSameTick" fullname="Umbral.Tests.EditMode.Sprint1GoldenTests.P7_Speed_DoesNotChangeDigestAtTheSameTick" methodname="P7_Speed_DoesNotChangeDigestAtTheSameTick" classname="Umbral.Tests.EditMode.Sprint1GoldenTests" runstate="Runnable" seed="1273376870" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.009923" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1016" name="P8_Pause_FreezesTick" fullname="Umbral.Tests.EditMode.Sprint1GoldenTests.P8_Pause_FreezesTick" methodname="P8_Pause_FreezesTick" classname="Umbral.Tests.EditMode.Sprint1GoldenTests" runstate="Runnable" seed="54336735" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.002361" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1017" name="Sprint2CatalogTests" fullname="Umbral.Tests.EditMode.Sprint2CatalogTests" classname="Umbral.Tests.EditMode.Sprint2CatalogTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.094653" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1027" name="AntiAir_GroundUnitMissesHarpy_ArcherDoesNot" fullname="Umbral.Tests.EditMode.Sprint2CatalogTests.AntiAir_GroundUnitMissesHarpy_ArcherDoesNot" methodname="AntiAir_GroundUnitMissesHarpy_ArcherDoesNot" classname="Umbral.Tests.EditMode.Sprint2CatalogTests" runstate="Runnable" seed="118035835" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.004766" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1026" name="Auras_HastenAndEmpower_WithoutStackingPastTheCap" fullname="Umbral.Tests.EditMode.Sprint2CatalogTests.Auras_HastenAndEmpower_WithoutStackingPastTheCap" methodname="Auras_HastenAndEmpower_WithoutStackingPastTheCap" classname="Umbral.Tests.EditMode.Sprint2CatalogTests" runstate="Runnable" seed="1625820825" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.007989" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1028" name="Boss_LeakDamageEndsTheGate" fullname="Umbral.Tests.EditMode.Sprint2CatalogTests.Boss_LeakDamageEndsTheGate" methodname="Boss_LeakDamageEndsTheGate" classname="Umbral.Tests.EditMode.Sprint2CatalogTests" runstate="Runnable" seed="2109320678" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.002359" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1018" name="Catalog_ProfilesRoutesAndSprites_Resolve" fullname="Umbral.Tests.EditMode.Sprint2CatalogTests.Catalog_ProfilesRoutesAndSprites_Resolve" methodname="Catalog_ProfilesRoutesAndSprites_Resolve" classname="Umbral.Tests.EditMode.Sprint2CatalogTests" runstate="Runnable" seed="1215802123" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.004621" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1022" name="Cooldown_WaitsTheInterval_AndDoesNotBank" fullname="Umbral.Tests.EditMode.Sprint2CatalogTests.Cooldown_WaitsTheInterval_AndDoesNotBank" methodname="Cooldown_WaitsTheInterval_AndDoesNotBank" classname="Umbral.Tests.EditMode.Sprint2CatalogTests" runstate="Runnable" seed="812166863" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.004064" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1021" name="Damage_AppliesTierRankAndResist" fullname="Umbral.Tests.EditMode.Sprint2CatalogTests.Damage_AppliesTierRankAndResist" methodname="Damage_AppliesTierRankAndResist" classname="Umbral.Tests.EditMode.Sprint2CatalogTests" runstate="Runnable" seed="1047550813" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.007997" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1020" name="EveryProfile_Places_AndSupportsDoNotUpgrade" fullname="Umbral.Tests.EditMode.Sprint2CatalogTests.EveryProfile_Places_AndSupportsDoNotUpgrade" methodname="EveryProfile_Places_AndSupportsDoNotUpgrade" classname="Umbral.Tests.EditMode.Sprint2CatalogTests" runstate="Runnable" seed="445080160" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.002249" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1019" name="LockedProfile_OpensOnlyAfterItsRoute" fullname="Umbral.Tests.EditMode.Sprint2CatalogTests.LockedProfile_OpensOnlyAfterItsRoute" methodname="LockedProfile_OpensOnlyAfterItsRoute" classname="Umbral.Tests.EditMode.Sprint2CatalogTests" runstate="Runnable" seed="38016222" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.002929" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1029" name="Pass_Rank1Starters_CanWin" fullname="Umbral.Tests.EditMode.Sprint2CatalogTests.Pass_Rank1Starters_CanWin" methodname="Pass_Rank1Starters_CanWin" classname="Umbral.Tests.EditMode.Sprint2CatalogTests" runstate="Runnable" seed="1235029550" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.045151" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1023" name="Priority_ChoosesFirstLastStrongestNearest_AndLowestId" fullname="Umbral.Tests.EditMode.Sprint2CatalogTests.Priority_ChoosesFirstLastStrongestNearest_AndLowestId" methodname="Priority_ChoosesFirstLastStrongestNearest_AndLowestId" classname="Umbral.Tests.EditMode.Sprint2CatalogTests" runstate="Runnable" seed="210906041" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.001542" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1025" name="Slow_KeepsTheStrongerFraction_AndCaps" fullname="Umbral.Tests.EditMode.Sprint2CatalogTests.Slow_KeepsTheStrongerFraction_AndCaps" methodname="Slow_KeepsTheStrongerFraction_AndCaps" classname="Umbral.Tests.EditMode.Sprint2CatalogTests" runstate="Runnable" seed="1765517947" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.004470" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1024" name="Splash_HitsTheNeighbor_Once_AndNotTheFarEnemy" fullname="Umbral.Tests.EditMode.Sprint2CatalogTests.Splash_HitsTheNeighbor_Once_AndNotTheFarEnemy" methodname="Splash_HitsTheNeighbor_Once_AndNotTheFarEnemy" classname="Umbral.Tests.EditMode.Sprint2CatalogTests" runstate="Runnable" seed="61996889" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.003516" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1030" name="Sprint3SaveTests" fullname="Umbral.Tests.EditMode.Sprint3SaveTests" classname="Umbral.Tests.EditMode.Sprint3SaveTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.018488" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1035" name="Abandon_CountsOnlyClosedWaves" fullname="Umbral.Tests.EditMode.Sprint3SaveTests.Abandon_CountsOnlyClosedWaves" methodname="Abandon_CountsOnlyClosedWaves" classname="Umbral.Tests.EditMode.Sprint3SaveTests" runstate="Runnable" seed="2121055241" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.002247" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1040" name="BothCopiesCorrupt_StayOnDisk_UntilAConfirmedReplacement" fullname="Umbral.Tests.EditMode.Sprint3SaveTests.BothCopiesCorrupt_StayOnDisk_UntilAConfirmedReplacement" methodname="BothCopiesCorrupt_StayOnDisk_UntilAConfirmedReplacement" classname="Umbral.Tests.EditMode.Sprint3SaveTests" runstate="Runnable" seed="29565159" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.003358" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1033" name="Defeat_GivesXpForFinishedWaves_AndDoesNotUnlock" fullname="Umbral.Tests.EditMode.Sprint3SaveTests.Defeat_GivesXpForFinishedWaves_AndDoesNotUnlock" methodname="Defeat_GivesXpForFinishedWaves_AndDoesNotUnlock" classname="Umbral.Tests.EditMode.Sprint3SaveTests" runstate="Runnable" seed="868989688" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.000393" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1038" name="InterruptedRun_SurvivesRestart_WithoutXp" fullname="Umbral.Tests.EditMode.Sprint3SaveTests.InterruptedRun_SurvivesRestart_WithoutXp" methodname="InterruptedRun_SurvivesRestart_WithoutXp" classname="Umbral.Tests.EditMode.Sprint3SaveTests" runstate="Runnable" seed="635082028" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.003923" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1032" name="Medals_UseFinalGate_AndNeverOnDefeat" fullname="Umbral.Tests.EditMode.Sprint3SaveTests.Medals_UseFinalGate_AndNeverOnDefeat" methodname="Medals_UseFinalGate_AndNeverOnDefeat" classname="Umbral.Tests.EditMode.Sprint3SaveTests" runstate="Runnable" seed="1168991959" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.000231" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1041" name="NewerSchema_IsNotOverwritten" fullname="Umbral.Tests.EditMode.Sprint3SaveTests.NewerSchema_IsNotOverwritten" methodname="NewerSchema_IsNotOverwritten" classname="Umbral.Tests.EditMode.Sprint3SaveTests" runstate="Runnable" seed="62449781" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.000718" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1031" name="Rank_CarriesRemainder_AndCapDropsExtra" fullname="Umbral.Tests.EditMode.Sprint3SaveTests.Rank_CarriesRemainder_AndCapDropsExtra" methodname="Rank_CarriesRemainder_AndCapDropsExtra" classname="Umbral.Tests.EditMode.Sprint3SaveTests" runstate="Runnable" seed="348563709" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.000256" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1042" name="Roster_DropsLockedIds_AndKeepsAtLeastOneStarter" fullname="Umbral.Tests.EditMode.Sprint3SaveTests.Roster_DropsLockedIds_AndKeepsAtLeastOneStarter" methodname="Roster_DropsLockedIds_AndKeepsAtLeastOneStarter" classname="Umbral.Tests.EditMode.Sprint3SaveTests" runstate="Runnable" seed="1075375265" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.001689" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1036" name="SameRun_IsIgnoredTheSecondTime" fullname="Umbral.Tests.EditMode.Sprint3SaveTests.SameRun_IsIgnoredTheSecondTime" methodname="SameRun_IsIgnoredTheSecondTime" classname="Umbral.Tests.EditMode.Sprint3SaveTests" runstate="Runnable" seed="86534680" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.000491" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1037" name="Save_Roundtrip_CloseAndReopen" fullname="Umbral.Tests.EditMode.Sprint3SaveTests.Save_Roundtrip_CloseAndReopen" methodname="Save_Roundtrip_CloseAndReopen" classname="Umbral.Tests.EditMode.Sprint3SaveTests" runstate="Runnable" seed="1621227489" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.000682" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1039" name="TruncatedPrimary_RestoresBackup_AndDoesNotInventAProfile" fullname="Umbral.Tests.EditMode.Sprint3SaveTests.TruncatedPrimary_RestoresBackup_AndDoesNotInventAProfile" methodname="TruncatedPrimary_RestoresBackup_AndDoesNotInventAProfile" classname="Umbral.Tests.EditMode.Sprint3SaveTests" runstate="Runnable" seed="508574118" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.001363" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1034" name="Victory_UnlocksTheNextRoute_RepeatDoesNot" fullname="Umbral.Tests.EditMode.Sprint3SaveTests.Victory_UnlocksTheNextRoute_RepeatDoesNot" methodname="Victory_UnlocksTheNextRoute_RepeatDoesNot" classname="Umbral.Tests.EditMode.Sprint3SaveTests" runstate="Runnable" seed="824963863" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.000693" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1043" name="Sprint4LayoutTests" fullname="Umbral.Tests.EditMode.Sprint4LayoutTests" classname="Umbral.Tests.EditMode.Sprint4LayoutTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.005949" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1045" name="Pass_FirstWave_PreviewsThreeRaiders" fullname="Umbral.Tests.EditMode.Sprint4LayoutTests.Pass_FirstWave_PreviewsThreeRaiders" methodname="Pass_FirstWave_PreviewsThreeRaiders" classname="Umbral.Tests.EditMode.Sprint4LayoutTests" runstate="Runnable" seed="1556374371" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.004046" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1044" name="Settings_ClampTextVolumeAndQuality" fullname="Umbral.Tests.EditMode.Sprint4LayoutTests.Settings_ClampTextVolumeAndQuality" methodname="Settings_ClampTextVolumeAndQuality" classname="Umbral.Tests.EditMode.Sprint4LayoutTests" runstate="Runnable" seed="618424941" result="Passed" start-time="2026-12-06 10:05:26Z" end-time="2026-12-06 10:05:26Z" duration="0.000357" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: /home/raul/.config/unity3d/DefaultCompany/Bastiones del Umbral/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

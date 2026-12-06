@@ -100,7 +100,8 @@ namespace Umbral.Application.BattleSession
             IDictionary<string, int> ranks,
             int seed,
             string runId,
-            int completedRoutes = 0)
+            int completedRoutes = 0,
+            IList<EnemyDefinition> extraEnemies = null)
         {
             if (catalog == null)
                 throw new ArgumentNullException(nameof(catalog));
@@ -138,9 +139,36 @@ namespace Umbral.Application.BattleSession
                 specs.Add(ToUnit(unit));
             }
 
-            var enemies = new EnemySpec[catalog.Enemies.Count];
+            var enemyDefs = new List<EnemyDefinition>();
             for (int i = 0; i < catalog.Enemies.Count; i++)
-                enemies[i] = ToEnemy(catalog.Enemies[i]);
+                enemyDefs.Add(catalog.Enemies[i]);
+            if (extraEnemies != null)
+            {
+                for (int i = 0; i < extraEnemies.Count; i++)
+                {
+                    EnemyDefinition extra = extraEnemies[i];
+                    if (extra == null || string.IsNullOrEmpty(extra.Id))
+                        continue;
+                    int found = -1;
+                    for (int e = 0; e < enemyDefs.Count; e++)
+                    {
+                        if (enemyDefs[e].Id == extra.Id)
+                        {
+                            found = e;
+                            break;
+                        }
+                    }
+
+                    if (found >= 0)
+                        enemyDefs[found] = extra;
+                    else
+                        enemyDefs.Add(extra);
+                }
+            }
+
+            var enemies = new EnemySpec[enemyDefs.Count];
+            for (int i = 0; i < enemyDefs.Count; i++)
+                enemies[i] = ToEnemy(enemyDefs[i]);
 
             var slots = new SlotSpec[route.Slots.Count];
             for (int i = 0; i < route.Slots.Count; i++)
@@ -250,7 +278,8 @@ namespace Umbral.Application.BattleSession
                     EnemyId = wave.Groups[i].EnemyId,
                     Count = wave.Groups[i].Count,
                     IntervalSeconds = wave.Groups[i].IntervalSeconds,
-                    StartSeconds = wave.Groups[i].StartSeconds
+                    StartSeconds = wave.Groups[i].StartSeconds,
+                    BountyGold = wave.Groups[i].BountyGold
                 };
             }
 
@@ -258,6 +287,8 @@ namespace Umbral.Application.BattleSession
             {
                 Number = wave.Number,
                 HpMultiplier = wave.HpMultiplier,
+                SpeedMultiplier = wave.SpeedMultiplier <= 0d ? 1d : wave.SpeedMultiplier,
+                CeilHealth = wave.CeilHealth,
                 ClearGold = BattleMath.Whole(wave.ClearGold, "clear gold"),
                 Groups = groups
             };

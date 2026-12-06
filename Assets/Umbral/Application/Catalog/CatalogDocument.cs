@@ -100,7 +100,9 @@ namespace Umbral.Application.Catalog
     public sealed class WaveDefinition
     {
         public int Number;
-        public double HpMultiplier;
+        public double HpMultiplier = 1d;
+        public double SpeedMultiplier = 1d;
+        public bool CeilHealth;
         public double ClearGold;
         public List<WaveGroupDefinition> Groups = new List<WaveGroupDefinition>();
     }
@@ -111,6 +113,7 @@ namespace Umbral.Application.Catalog
         public int Count;
         public double IntervalSeconds;
         public double StartSeconds;
+        public int BountyGold = -1;
     }
 
     public sealed class AssetPresence

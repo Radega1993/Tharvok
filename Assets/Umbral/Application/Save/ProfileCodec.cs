@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Text;
 using Umbral.Application.Catalog;
 using Umbral.Application.Progression;
+using Umbral.Domain.Content;
 
 namespace Umbral.Application.Save
 {
@@ -42,6 +43,12 @@ namespace Umbral.Application.Save
                 text.Append("{\"id\":").Append(Quote(unit.Id));
                 text.Append(",\"xp\":").Append(unit.Xp.ToString(CultureInfo.InvariantCulture));
                 text.Append(",\"rank\":").Append(unit.Rank.ToString(CultureInfo.InvariantCulture));
+                if (unit.Level > 1)
+                    text.Append(",\"level\":").Append(unit.Level.ToString(CultureInfo.InvariantCulture));
+                if (!string.IsNullOrEmpty(unit.ClassId))
+                    text.Append(",\"classId\":").Append(Quote(unit.ClassId));
+                if (!string.IsNullOrEmpty(unit.SpecializationId))
+                    text.Append(",\"specializationId\":").Append(Quote(unit.SpecializationId));
                 text.Append('}');
             }
 
@@ -60,6 +67,15 @@ namespace Umbral.Application.Save
             text.Append("],\n");
             text.Append("  \"processedRunIds\": [");
             WriteStrings(text, profile.ProcessedRunIds);
+            text.Append("]\n");
+            Number(text, "purse", profile.Purse);
+            Number(text, "tavernSeed", profile.TavernSeed < 1 ? 1 : profile.TavernSeed);
+            text.Append(",\n  \"tavernReady\": ").Append(profile.TavernReady ? "true" : "false");
+            text.Append(",\n  \"heroes\": [");
+            WriteHeroes(text, profile.Heroes);
+            text.Append("],\n");
+            text.Append("  \"items\": [");
+            WriteItems(text, profile.Items);
             text.Append("],\n");
             text.Append("  \"settings\": {");
             text.Append("\"locale\":").Append(Quote(profile.Settings.Locale));
@@ -70,7 +86,21 @@ namespace Umbral.Application.Save
             text.Append(",\"reduceVfx\":").Append(profile.Settings.ReduceVfx ? "true" : "false");
             text.Append(",\"vibration\":").Append(profile.Settings.Vibration ? "true" : "false");
             text.Append(",\"quality\":").Append(profile.Settings.Quality.ToString(CultureInfo.InvariantCulture));
-            text.Append("}\n}");
+            text.Append("}");
+            Number(text, "contentVersion", profile.ContentVersion < 1 ? V11Rules.ContentVersion : profile.ContentVersion);
+            Number(text, "purchaseCount", profile.PurchaseCount < 0 ? 0 : profile.PurchaseCount);
+            Number(text, "stars", profile.Stars < 0 ? 0 : profile.Stars);
+            Number(text, "prepSeconds", profile.PrepSeconds < 1 ? 5 : profile.PrepSeconds);
+            text.Append(",\n  \"autoAdvance\": ").Append(profile.AutoAdvance ? "true" : "false");
+            text.Append(",\n  \"grantedModels\": [");
+            WriteStrings(text, profile.GrantedModels);
+            text.Append("],\n  \"presets\": [");
+            WriteStrings(text, profile.Presets);
+            text.Append("],\n  \"claimedContracts\": [");
+            WriteStrings(text, profile.ClaimedContracts);
+            text.Append("],\n  \"campaignClears\": [");
+            WriteStrings(text, profile.CampaignClears);
+            text.Append("]\n}");
             return text.ToString();
         }
 
@@ -132,6 +162,9 @@ namespace Umbral.Application.Save
                 CompletedRoutes = Int(root, "completedRoutes"),
                 NextSeed = Math.Max(1, Int(root, "nextSeed", 1)),
                 OpenRunId = Text(root, "openRunId"),
+                Purse = Int(root, "purse"),
+                TavernSeed = Math.Max(1, Int(root, "tavernSeed", 1)),
+                TavernReady = Bool(root, "tavernReady"),
                 Roster = Strings(root, "roster"),
                 CompletedRouteIds = Strings(root, "completedRouteIds"),
                 ProcessedRunIds = Strings(root, "processedRunIds"),
@@ -139,6 +172,29 @@ namespace Umbral.Application.Save
             };
             ReadUnits(root.Get("units"), profile);
             ReadMedals(root.Get("medals"), profile);
+            ReadHeroes(root.Get("heroes"), profile);
+            ReadItems(root.Get("items"), profile);
+            profile.ContentVersion = Int(root, "contentVersion");
+            profile.PurchaseCount = Int(root, "purchaseCount", profile.ContentVersion < 1 ? profile.Heroes.Count : 0);
+            profile.Stars = Int(root, "stars");
+            profile.PrepSeconds = Int(root, "prepSeconds", 5);
+            if (profile.PrepSeconds < 1 || profile.PrepSeconds > 5)
+                profile.PrepSeconds = 5;
+            profile.AutoAdvance = Bool(root, "autoAdvance");
+            profile.GrantedModels = Strings(root, "grantedModels");
+            profile.Presets = Strings(root, "presets");
+            profile.ClaimedContracts = Strings(root, "claimedContracts");
+            profile.CampaignClears = Strings(root, "campaignClears");
+            if (profile.ContentVersion < 1)
+            {
+                profile.ContentVersion = V11Rules.ContentVersion;
+                for (int i = 0; i < profile.Items.Count; i++)
+                {
+                    string owned = profile.Items[i].OfferId;
+                    if (!string.IsNullOrEmpty(owned) && !profile.GrantedModels.Contains(owned))
+                        profile.GrantedModels.Add(owned);
+                }
+            }
             if (string.IsNullOrEmpty(profile.ProfileId))
             {
                 profile = null;
@@ -162,11 +218,19 @@ namespace Umbral.Application.Save
                 string id = Text(item, "id");
                 if (string.IsNullOrEmpty(id))
                     continue;
+                int level = Int(item, "level", 1);
+                if (level < 1)
+                    level = 1;
+                if (level > V1Math.LevelCap)
+                    level = V1Math.LevelCap;
                 profile.Units.Add(new UnitProgress
                 {
                     Id = id,
                     Xp = Int(item, "xp"),
-                    Rank = Math.Max(1, Int(item, "rank", 1))
+                    Rank = Math.Max(1, Int(item, "rank", 1)),
+                    Level = level,
+                    ClassId = Text(item, "classId") ?? string.Empty,
+                    SpecializationId = Text(item, "specializationId") ?? string.Empty
                 });
             }
         }
@@ -184,6 +248,100 @@ namespace Umbral.Application.Save
                 if (string.IsNullOrEmpty(id))
                     continue;
                 profile.Medals.Add(new RouteMedal { RouteId = id, Medal = Int(item, "medal") });
+            }
+        }
+
+        static void WriteHeroes(StringBuilder text, List<RecruitedHero> heroes)
+        {
+            if (heroes == null)
+                return;
+            for (int i = 0; i < heroes.Count; i++)
+            {
+                if (i > 0)
+                    text.Append(',');
+                RecruitedHero hero = heroes[i];
+                text.Append("{\"id\":").Append(Quote(hero.Id));
+                text.Append(",\"name\":").Append(Quote(hero.Name));
+                text.Append(",\"raceId\":").Append(Quote(hero.RaceId));
+                text.Append(",\"level\":").Append(hero.Level.ToString(CultureInfo.InvariantCulture));
+                text.Append(",\"physicalBase\":").Append(hero.PhysicalBase.ToString(CultureInfo.InvariantCulture));
+                text.Append(",\"physicalGrowth\":").Append(hero.PhysicalGrowth.ToString(CultureInfo.InvariantCulture));
+                text.Append(",\"magicBase\":").Append(hero.MagicBase.ToString(CultureInfo.InvariantCulture));
+                text.Append(",\"magicGrowth\":").Append(hero.MagicGrowth.ToString(CultureInfo.InvariantCulture));
+                text.Append(",\"classId\":").Append(Quote(hero.ClassId));
+                text.Append(",\"specializationId\":").Append(Quote(hero.SpecializationId));
+                text.Append(",\"itemId\":").Append(Quote(hero.ItemId));
+                text.Append(",\"weaponId\":").Append(Quote(hero.WeaponId));
+                text.Append(",\"armorId\":").Append(Quote(hero.ArmorId));
+                text.Append(",\"accessoryId\":").Append(Quote(hero.AccessoryId));
+                text.Append(",\"cooldown\":").Append(hero.CooldownSeconds.ToString("0.###", CultureInfo.InvariantCulture));
+                text.Append(",\"range\":").Append(hero.RangeTiles.ToString("0.###", CultureInfo.InvariantCulture));
+                text.Append('}');
+            }
+        }
+
+        static void WriteItems(StringBuilder text, List<OwnedItem> items)
+        {
+            if (items == null)
+                return;
+            for (int i = 0; i < items.Count; i++)
+            {
+                if (i > 0)
+                    text.Append(',');
+                OwnedItem item = items[i];
+                text.Append("{\"id\":").Append(Quote(item.Id));
+                text.Append(",\"offerId\":").Append(Quote(item.OfferId));
+                text.Append('}');
+            }
+        }
+
+        static void ReadHeroes(JsonNode node, ProfileState profile)
+        {
+            if (node == null || node.Kind != JsonKind.Array || node.Array == null)
+                return;
+            for (int i = 0; i < node.Array.Count; i++)
+            {
+                JsonNode item = node.Array[i];
+                if (item == null || item.Kind != JsonKind.Object)
+                    continue;
+                string id = Text(item, "id");
+                if (string.IsNullOrEmpty(id))
+                    continue;
+                profile.Heroes.Add(new RecruitedHero
+                {
+                    Id = id,
+                    Name = Text(item, "name"),
+                    RaceId = Text(item, "raceId"),
+                    Level = Math.Max(1, Int(item, "level", 1)),
+                    PhysicalBase = Int(item, "physicalBase"),
+                    PhysicalGrowth = Int(item, "physicalGrowth"),
+                    MagicBase = Int(item, "magicBase"),
+                    MagicGrowth = Int(item, "magicGrowth"),
+                    ClassId = Text(item, "classId"),
+                    SpecializationId = Text(item, "specializationId"),
+                    ItemId = Text(item, "itemId"),
+                    WeaponId = Text(item, "weaponId"),
+                    ArmorId = Text(item, "armorId"),
+                    AccessoryId = Text(item, "accessoryId"),
+                    CooldownSeconds = Double(item, "cooldown", 1.1d),
+                    RangeTiles = Double(item, "range", 3d)
+                });
+            }
+        }
+
+        static void ReadItems(JsonNode node, ProfileState profile)
+        {
+            if (node == null || node.Kind != JsonKind.Array || node.Array == null)
+                return;
+            for (int i = 0; i < node.Array.Count; i++)
+            {
+                JsonNode item = node.Array[i];
+                if (item == null || item.Kind != JsonKind.Object)
+                    continue;
+                string id = Text(item, "id");
+                if (string.IsNullOrEmpty(id))
+                    continue;
+                profile.Items.Add(new OwnedItem { Id = id, OfferId = Text(item, "offerId") });
             }
         }
 

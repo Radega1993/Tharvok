@@ -1,0 +1,1 @@
+PASS: PNG RGBA transparencia logo, 13 iconos RGB dimensiones, MP4 1080p/720p H264/AAC 30fps 6.4s, decodificación íntegra ffmpeg, fotograma central revisado visualmente. Unity NOT RUN.

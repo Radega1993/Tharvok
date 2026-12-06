@@ -7,11 +7,12 @@ namespace Umbral.EditorTools
 {
     public static class UmbralLinuxBuild
     {
-        public const string OutputPath = "Builds/Linux/BastionesDelUmbral.x86_64";
+        public const string OutputPath = "Builds/Linux/THARVOK.x86_64";
 
         [MenuItem("Umbral/Build/Linux x64")]
         public static void Build()
         {
+            BrandingSetup.Apply();
             string[] scenes = EditorBuildSettings.scenes
                 .Where(scene => scene.enabled)
                 .Select(scene => scene.path)

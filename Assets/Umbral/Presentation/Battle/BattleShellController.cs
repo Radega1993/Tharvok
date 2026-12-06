@@ -3,8 +3,11 @@ using System.Collections.Generic;
 using System.Globalization;
 using TMPro;
 using Umbral.Application.BattleSession;
+using Umbral.Application.Content;
+using Umbral.Domain.Content;
 using Umbral.Application.Catalog;
 using Umbral.Application.Progression;
+using Umbral.Domain.Progression;
 using Umbral.Domain.Combat;
 using Umbral.Infrastructure.UnityAdapters;
 using Umbral.Presentation.UI;
@@ -37,6 +40,7 @@ namespace Umbral.Presentation.Battle
         RectTransform _mapWindow;
         int _framedWidth;
         int _framedHeight;
+        Rect _framedSafe;
         TMP_Text _gold;
         TMP_Text _gate;
         TMP_Text _wave;
@@ -45,9 +49,24 @@ namespace Umbral.Presentation.Battle
         TMP_Text _upgradeLabel;
         TMP_Text _sellLabel;
         TMP_Text _priorityLabel;
+        TMP_Text _info;
+        TMP_Text _levelLabel;
+        Button _levelButton;
+        TMP_Text _startLabel;
         Button _startButton;
+        TMP_Text _autoLabel;
+        float _autoLeft;
+        bool _autoArmed;
+        bool _dragging;
+        bool _choosing;
+        int _dragEntity = -1;
+        Vector2 _dragOrigin;
+        int _pendingKillGold;
+        readonly Dictionary<string, float> _cueAt = new Dictionary<string, float>();
         AudioSource _audio;
         string _selectedUnit;
+        string _placeToken;
+        string _selectedHero;
         int _selectedEntity = -1;
         int _lastPointerFrame = -1;
         Vector2 _lastPointer;
@@ -72,11 +91,24 @@ namespace Umbral.Presentation.Battle
         void Start()
         {
             if (backLabel != null)
+            {
+                backLabel.font = ArtSkin.BodyFont(backLabel.font);
                 backLabel.text = Loc.Get("ui.battle.back");
+            }
+
+            GameObject backButtonObject = GameObject.Find("BackButton");
+            if (backButtonObject != null)
+            {
+                ArtSkin.ButtonFace(backButtonObject.GetComponent<Image>(), backButtonObject.GetComponent<Button>());
+                Button backButton = backButtonObject.GetComponent<Button>();
+                if (backButton != null)
+                    backButton.onClick.AddListener(ArtAudio.Click);
+            }
             if (assets == null)
                 assets = Resources.Load<UmbralAssetCatalog>("Umbral/UmbralAssetCatalog");
             _audio = gameObject.AddComponent<AudioSource>();
             _audio.playOnAwake = false;
+            _audio.volume = UiMetrics.Sfx;
 
             if (!CatalogLoader.TryLoad(new ResourcesContentSource(), out CatalogDocument document, out string error))
             {
@@ -92,6 +124,10 @@ namespace Umbral.Presentation.Battle
                 return;
             }
 
+            V1Content.TryLoad(new ResourcesContentSource(), out _);
+            var waveSource = new ResourcesContentSource();
+            if (!CampaignPlan.IsLoaded && waveSource.TryRead("v1_waves", out string waveJson, out _))
+                CampaignPlan.TryLoad(waveJson, out _);
             routeId = string.IsNullOrEmpty(GameLaunch.RouteId) ? "pass" : GameLaunch.RouteId;
             ProfileService.Boot(document);
             if (ProfileService.Kind == Umbral.Application.Save.ProfileLoadKind.Corrupt
@@ -135,6 +171,8 @@ namespace Umbral.Presentation.Battle
             _rosterIds.Clear();
             for (int i = 0; i < profile.Roster.Count && _rosterIds.Count < route.MaxRoster; i++)
                 _rosterIds.Add(profile.Roster[i]);
+            for (int i = 0; i < _rosterIds.Count; i++)
+                _costs[_rosterIds[i]] = 0;
 
             var ranks = new Dictionary<string, int>();
             for (int i = 0; i < _rosterIds.Count; i++)
@@ -142,19 +180,32 @@ namespace Umbral.Presentation.Battle
             if (string.IsNullOrEmpty(GameLaunch.RunId))
                 GameLaunch.Prepare(profile, route.Id);
 
+            IList<WaveDefinition> waves = route.Waves;
+            IList<EnemyDefinition> foes = null;
+            if (CampaignPlan.IsLoaded && CampaignPlan.Waves(route.Id) != null)
+            {
+                waves = CampaignPlan.Waves(route.Id);
+                foes = CampaignPlan.Enemies();
+            }
+
             _simulation = BattleCatalog.Create(
                 document,
                 route.Id,
-                route.Waves,
+                waves,
                 _rosterIds,
                 ranks,
                 GameLaunch.Seed,
                 GameLaunch.RunId,
-                profile.CompletedRoutes);
+                profile.CompletedRoutes,
+                foes);
             ProfileService.BeginRun(GameLaunch.RunId, GameLaunch.Seed);
+            _simulation.SetSpeedCap(Umbral.Domain.Content.V11Rules.SpeedCap(profile.Stars));
             _clock = new BattleClock();
             if (title != null)
+            {
+                title.font = ArtSkin.TitleFont(title.font);
                 title.text = route.Name;
+            }
             if (cameraFit != null)
                 cameraFit.SetMap(route.Width, route.Height);
             if (map != null)
@@ -163,19 +214,23 @@ namespace Umbral.Presentation.Battle
             var worldObject = new GameObject("BattleWorld");
             _world = worldObject.AddComponent<BattleWorldView>();
             _world.Bind(assets);
+            _world.ReduceVfx = UiMetrics.ReduceVfx;
             BuildHud(document);
             FrameMap();
             Apply(null);
+            ArtAudio.StartMusic();
         }
 
         void Update()
         {
             if (_simulation == null)
                 return;
-            if (Screen.width != _framedWidth || Screen.height != _framedHeight)
+            if (Screen.width != _framedWidth || Screen.height != _framedHeight || _framedSafe != Screen.safeArea)
                 FrameMap();
+            ReadKeys();
             ReadPointers();
-            _clock.Advance(_simulation, Time.unscaledDeltaTime, 8);
+            _clock.Advance(_simulation, Time.unscaledDeltaTime, 16);
+            AdvanceAuto();
             BattleEvent[] events = _simulation.ConsumeEvents();
             for (int i = 0; i < events.Length; i++)
                 PresentEvent(events[i]);
@@ -195,6 +250,7 @@ namespace Umbral.Presentation.Battle
 
         public void ConfirmAbandon()
         {
+            _pendingKillGold = 0;
             Settle(RunFinish.Abandon);
         }
 
@@ -219,9 +275,24 @@ namespace Umbral.Presentation.Battle
         public void SelectRoster(string unitId)
         {
             _selectedUnit = unitId;
+            _placeToken = unitId;
+            _selectedHero = string.Empty;
             _selectedEntity = -1;
             if (status != null)
                 status.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.selected"), NameOf(unitId));
+            Refresh();
+        }
+
+        public void SelectHero(string heroId)
+        {
+            ProfileState profile = ProfileService.Profile;
+            RecruitedHero hero = TavernBook.FindHero(profile, heroId);
+            _selectedHero = heroId;
+            _selectedUnit = BodyFor(hero);
+            _placeToken = "hero:" + heroId;
+            _selectedEntity = -1;
+            if (status != null)
+                status.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.selected"), HeroLabel(hero));
             Refresh();
         }
 
@@ -229,7 +300,55 @@ namespace Umbral.Presentation.Battle
         {
             if (_simulation == null || string.IsNullOrEmpty(_selectedUnit))
                 return;
-            ShowCommand(_simulation.TryPlace(_selectedUnit, slotId));
+            ShowCommand(_simulation.TryPlaceOwned(_selectedUnit, slotId, _placeToken));
+        }
+
+        public void LevelSelected()
+        {
+            if (_simulation == null || _simulation.Phase != BattlePhase.Preparing)
+            {
+                SetStatus(Loc.Get("ui.battle.level_wait"));
+                return;
+            }
+
+            ProfileState profile = ProfileService.Profile;
+            if (profile == null)
+                return;
+            string heroId = SelectedHeroId();
+            string unitId = SelectedUnitId();
+            RecruitedHero hero = TavernBook.FindHero(profile, heroId);
+            if (hero == null && string.IsNullOrEmpty(unitId))
+            {
+                SetStatus(Loc.Get("ui.battle.level_place"));
+                return;
+            }
+
+            int level = hero != null ? hero.Level : TavernBook.LevelOf(profile, unitId);
+            if (level >= V1Math.LevelCap)
+            {
+                SetStatus(Loc.Get("ui.battle.level_max"));
+                return;
+            }
+
+            bool spec = level == V1Math.SpecializationLevel - 1 && (hero != null ? !string.IsNullOrEmpty(hero.ClassId) : !string.IsNullOrEmpty(TavernBook.ClassIdOf(profile, unitId)));
+            if (level == V1Math.ClassLevel - 1 || spec)
+            {
+                OpenChoice(heroId, unitId, spec);
+                return;
+            }
+
+            bool trained = hero != null
+                ? TavernBook.TryTrain(profile, hero.Id, string.Empty)
+                : TavernBook.TryTrainUnit(profile, unitId, string.Empty);
+            if (!trained)
+            {
+                SetStatus(Loc.Get("ui.tavern.poor"));
+                return;
+            }
+
+            ProfileService.Save();
+            ApplyLevel(heroId, unitId);
+            Refresh();
         }
 
         public void PointerDown(Vector2 screen, int pointerId)
@@ -292,11 +411,24 @@ namespace Umbral.Presentation.Battle
             ShowCommand(_simulation.TryTogglePause());
         }
 
+        public void ToggleAuto()
+        {
+            if (ProfileService.Profile == null)
+                return;
+            ProfileService.Profile.AutoAdvance = !ProfileService.Profile.AutoAdvance;
+            if (!ProfileService.Profile.AutoAdvance)
+                _autoLeft = 0f;
+            ProfileService.Save();
+            if (_autoLabel != null)
+                _autoLabel.text = Loc.Get(ProfileService.Profile.AutoAdvance ? "ui.battle.stop" : "ui.battle.auto");
+        }
+
         public void ToggleSpeed()
         {
             if (_simulation == null)
                 return;
-            int next = _simulation.Speed == 1 ? 2 : 1;
+            int cap = _simulation.SpeedCap < 1 ? 1 : _simulation.SpeedCap;
+            int next = _simulation.Speed >= cap ? 1 : _simulation.Speed + 1;
             ShowCommand(_simulation.TrySetSpeed(next));
         }
 
@@ -342,40 +474,145 @@ namespace Umbral.Presentation.Battle
             if (!result.Accepted)
                 SetStatus(Reason(result.Reason));
             else if (result.Events.Length > 0 && result.Events[0].Kind == BattleEventKind.UnitPlaced)
-                SetStatus(string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.placed"), _simulation.Gold));
+                SetStatus(string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.placed"), ProfileService.Profile == null ? 0 : ProfileService.Profile.Purse));
             Refresh();
         }
 
         void PresentEvent(BattleEvent battleEvent)
         {
-            if (battleEvent.Kind == BattleEventKind.Attacked && _world != null)
+            if (battleEvent.Kind == BattleEventKind.Killed)
+                NoteKill(battleEvent.Amount);
+            if (battleEvent.Kind == BattleEventKind.WaveEnded)
+            {
+                CreditWave(battleEvent.Token, battleEvent.Amount);
+            }
+
+            if (battleEvent.Kind == BattleEventKind.RunEnded && battleEvent.Token == BattlePhase.Defeat.ToString())
+                CreditDefeat();
+            if (battleEvent.Kind == BattleEventKind.Attacked && _world != null && !UiMetrics.ReduceVfx)
                 _world.PlayAttack(battleEvent);
+            if (battleEvent.Kind == BattleEventKind.Damaged && _world != null)
+                _world.FlashEnemy(battleEvent.EntityId);
+#if UNITY_ANDROID || UNITY_IOS
+            if (battleEvent.Kind == BattleEventKind.UnitPlaced && UiMetrics.Vibration)
+                Handheld.Vibrate();
+#endif
             if (_audio == null || assets == null)
                 return;
             string cue = null;
             if (battleEvent.Kind == BattleEventKind.UnitPlaced)
                 cue = "place";
+            else if (battleEvent.Kind == BattleEventKind.UnitUpgraded)
+                cue = "upgrade";
             else if (battleEvent.Kind == BattleEventKind.Attacked)
                 cue = "hit";
             else if (battleEvent.Kind == BattleEventKind.Killed)
                 cue = "kill";
+            else if (battleEvent.Kind == BattleEventKind.Leaked)
+                cue = "sfx_gate_leak";
             else if (battleEvent.Kind == BattleEventKind.WaveStarted)
-                cue = "wave";
+                cue = WaveCue(battleEvent.Token);
             else if (battleEvent.Kind == BattleEventKind.RunEnded)
                 cue = battleEvent.Token == BattlePhase.Victory.ToString() ? "victory" : "defeat";
-            if (cue == null)
+            if (cue == null || !CueAllowed(cue))
                 return;
             AudioClip clip = assets.FindAudio(cue);
+            if (clip == null && (cue == "sfx_boss_warning" || cue == "sfx_miniboss_warning"))
+                clip = assets.FindAudio("wave");
             if (clip != null)
+            {
+                _audio.volume = UiMetrics.Sfx;
                 _audio.PlayOneShot(clip);
+            }
+        }
+
+        string WaveCue(string token)
+        {
+            if (!int.TryParse(token, NumberStyles.Integer, CultureInfo.InvariantCulture, out int wave))
+                return "wave";
+            string threat = CampaignPlan.Threat(routeId, wave);
+            if (threat == "boss")
+                return "sfx_boss_warning";
+            if (threat == "mini")
+                return "sfx_miniboss_warning";
+            return "wave";
+        }
+
+        bool CueAllowed(string cue)
+        {
+            if (string.IsNullOrEmpty(cue) || !cue.StartsWith("sfx_", System.StringComparison.Ordinal))
+                return true;
+            float gap = UiMetrics.ReduceVfx ? 1f : 0.2f;
+            float now = Time.unscaledTime;
+            if (_cueAt.TryGetValue(cue, out float last) && now - last < gap)
+                return false;
+            _cueAt[cue] = now;
+            return true;
+        }
+
+        void NoteKill(double amount)
+        {
+            if (amount <= 0d)
+                return;
+            _pendingKillGold += (int)Math.Round(amount, MidpointRounding.AwayFromZero);
+        }
+
+        void CreditWave(string token, double clearGold)
+        {
+            if (ProfileService.Profile == null || !int.TryParse(token, NumberStyles.Integer, CultureInfo.InvariantCulture, out int wave))
+                return;
+            int clear = (int)Math.Round(clearGold, MidpointRounding.AwayFromZero);
+            if (clear < 0)
+                clear = 0;
+            ProfileService.Profile.Purse += _pendingKillGold + clear;
+            _pendingKillGold = 0;
+            string key = routeId + ":" + wave.ToString(CultureInfo.InvariantCulture);
+            if (CampaignPlan.GrantsStar(routeId, wave))
+            {
+                if (ProfileService.Profile.CampaignClears == null)
+                    ProfileService.Profile.CampaignClears = new List<string>();
+                if (!ProfileService.Profile.CampaignClears.Contains(key))
+                {
+                    ProfileService.Profile.CampaignClears.Add(key);
+                    ProfileService.Profile.Stars++;
+                }
+            }
+            else if (CampaignPlan.IsCheckpoint(routeId, wave))
+            {
+                if (ProfileService.Profile.CampaignClears == null)
+                    ProfileService.Profile.CampaignClears = new List<string>();
+                if (!ProfileService.Profile.CampaignClears.Contains(key))
+                    ProfileService.Profile.CampaignClears.Add(key);
+            }
+
+            ProfileService.Save();
+        }
+
+        void CreditDefeat()
+        {
+            if (ProfileService.Profile == null || _pendingKillGold <= 0)
+                return;
+            ProfileService.Profile.Purse += _pendingKillGold;
+            _pendingKillGold = 0;
+            ProfileService.Save();
         }
 
         void Refresh()
         {
             if (_simulation == null)
                 return;
+            int purse = ProfileService.Profile == null ? 0 : ProfileService.Profile.Purse;
             if (_gold != null)
-                _gold.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.gold"), _simulation.Gold);
+                _gold.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.gold"), purse);
+            SyncLevels();
+            RefreshTeamLabels();
+            if (_autoLabel != null)
+            {
+                bool counting = ProfileService.Profile != null && ProfileService.Profile.AutoAdvance && _autoLeft > 0f && _simulation.CanStartWave;
+                _autoLabel.text = counting
+                    ? string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.auto_in"), Mathf.CeilToInt(_autoLeft))
+                    : Loc.Get(ProfileService.Profile != null && ProfileService.Profile.AutoAdvance ? "ui.battle.stop" : "ui.battle.auto");
+            }
             if (_gate != null)
                 _gate.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.gate"), Whole(_simulation.GateHp));
             if (_wave != null)
@@ -390,6 +627,8 @@ namespace Umbral.Presentation.Battle
                 _speedLabel.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.speed"), _simulation.Speed);
             if (_startButton != null)
                 _startButton.interactable = _simulation.CanStartWave;
+            if (_startLabel != null)
+                _startLabel.text = WavePreview();
 
             UnitView[] units = _simulation.CopyUnits();
             EnemyView[] enemies = _simulation.CopyEnemies();
@@ -580,6 +819,47 @@ namespace Umbral.Presentation.Battle
 
             if (_priorityLabel != null)
                 _priorityLabel.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.priority"), Loc.Get("ui.battle.priority." + (found ? selected.Priority.ToString().ToLowerInvariant() : "first")));
+            WriteInfo();
+        }
+
+        void WriteInfo()
+        {
+            if (_info == null)
+                return;
+            ProfileState profile = ProfileService.Profile;
+            RecruitedHero hero = TavernBook.FindHero(profile, _selectedHero);
+            if (hero != null)
+            {
+                _info.text = HeroLabel(hero) + "\n"
+                    + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.tavern.hero"), RaceName(hero.RaceId), hero.Level, TavernBook.PhysicalOf(profile, hero), TavernBook.MagicOf(profile, hero), ClassName(hero), GearName(profile, hero))
+                    + "\n" + Loc.Get("ui.battle.free");
+                if (_levelLabel != null)
+                    _levelLabel.text = hero.Level >= V1Math.LevelCap
+                        ? Loc.Get("ui.battle.level_max")
+                        : string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.level"), hero.Level + 1, V1Math.TrainingCost(hero.Level));
+                return;
+            }
+
+            string unitId = SelectedUnitId();
+            if (!string.IsNullOrEmpty(unitId) || _selectedEntity >= 0)
+            {
+                int level = string.IsNullOrEmpty(unitId) ? 1 : TavernBook.LevelOf(profile, unitId);
+                string name = !string.IsNullOrEmpty(unitId) ? NameOf(unitId) : string.Empty;
+                string chosen = string.IsNullOrEmpty(unitId) ? string.Empty : ProgressClass(profile, unitId);
+                _info.text = name + "\n"
+                    + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.company.level"), level) + "\n"
+                    + chosen + "\n"
+                    + Loc.Get("ui.battle.free");
+                if (_levelLabel != null)
+                    _levelLabel.text = level >= V1Math.LevelCap
+                        ? Loc.Get("ui.battle.level_max")
+                        : string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.level"), level + 1, V1Math.TrainingCost(level));
+                return;
+            }
+
+            _info.text = Loc.Get("ui.battle.info_empty");
+            if (_levelLabel != null)
+                _levelLabel.text = Loc.Get("ui.battle.level_need");
         }
 
         bool CanAfford(string unitId)
@@ -609,17 +889,367 @@ namespace Umbral.Presentation.Battle
         void ReadPointers()
         {
             Mouse mouse = Mouse.current;
-            if (mouse != null && mouse.leftButton.wasPressedThisFrame)
-                PointerDown(mouse.position.ReadValue(), -1);
+            if (mouse != null)
+            {
+                Vector2 position = mouse.position.ReadValue();
+                if (mouse.leftButton.wasPressedThisFrame)
+                    BeginPointer(position);
+                else if (_dragEntity >= 0 && mouse.leftButton.isPressed && (position - _dragOrigin).sqrMagnitude > 144f)
+                    _dragging = true;
+                else if (mouse.leftButton.wasReleasedThisFrame)
+                    EndPointer(position);
+            }
+
             Touchscreen touch = Touchscreen.current;
             if (touch == null)
                 return;
             for (int i = 0; i < touch.touches.Count; i++)
             {
                 UnityEngine.InputSystem.Controls.TouchControl press = touch.touches[i];
+                Vector2 position = press.position.ReadValue();
                 if (press.press.wasPressedThisFrame)
-                    PointerDown(press.position.ReadValue(), press.touchId.ReadValue());
+                    BeginPointer(position);
+                else if (_dragEntity >= 0 && press.press.isPressed && (position - _dragOrigin).sqrMagnitude > 144f)
+                    _dragging = true;
+                else if (press.press.wasReleasedThisFrame)
+                    EndPointer(position);
             }
+        }
+
+        void BeginPointer(Vector2 screen)
+        {
+            if (_simulation == null || cameraFit == null || IsOverUi(screen))
+                return;
+            int entity = HitUnit(screen);
+            if (entity >= 0)
+            {
+                _dragEntity = entity;
+                _dragOrigin = screen;
+                _dragging = false;
+                _selectedEntity = entity;
+                _selectedUnit = null;
+                _selectedHero = SelectedHeroId();
+                Refresh();
+                return;
+            }
+
+            _dragEntity = -1;
+            PointerDown(screen, -1);
+        }
+
+        void EndPointer(Vector2 screen)
+        {
+            if (_dragEntity < 0)
+                return;
+            int entity = _dragEntity;
+            bool dragged = _dragging;
+            _dragEntity = -1;
+            _dragging = false;
+            if (!dragged || _simulation == null)
+                return;
+            string slot = HitSlot(screen);
+            if (string.IsNullOrEmpty(slot))
+            {
+                SetStatus(Loc.Get("ui.battle.reason.unknown_slot"));
+                return;
+            }
+
+            ShowCommand(_simulation.TryMove(entity, slot));
+        }
+
+        int HitUnit(Vector2 screen)
+        {
+            Camera camera = cameraFit.GetComponent<Camera>();
+            Vector3 world = camera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, 10f));
+            UnitView[] units = _simulation.CopyUnits();
+            for (int i = 0; i < units.Length; i++)
+            {
+                float dx = (float)units[i].WorldX - world.x;
+                float dy = (float)units[i].WorldY - world.y;
+                if (dx * dx + dy * dy <= 0.45f)
+                    return units[i].EntityId;
+            }
+
+            return -1;
+        }
+
+        string HitSlot(Vector2 screen)
+        {
+            if (IsOverUi(screen))
+                return null;
+            Camera camera = cameraFit.GetComponent<Camera>();
+            Vector3 world = camera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, 10f));
+            SlotSpec[] slots = _simulation.Slots;
+            string best = null;
+            float bestDistance = 0.7f;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                float dx = slots[i].X + 0.5f - world.x;
+                float dy = slots[i].Y + 0.5f - world.y;
+                float distance = Mathf.Sqrt(dx * dx + dy * dy);
+                if (distance < bestDistance)
+                {
+                    bestDistance = distance;
+                    best = slots[i].Id;
+                }
+            }
+
+            return best;
+        }
+
+        void AdvanceAuto()
+        {
+            ProfileState profile = ProfileService.Profile;
+            bool hold = _dragging || _choosing || _simulation.Paused;
+            if (profile != null && profile.AutoAdvance && _simulation.CanStartWave && !hold)
+            {
+                if (!_autoArmed)
+                {
+                    _autoArmed = true;
+                    _autoLeft = profile.PrepSeconds < 1 ? 5f : profile.PrepSeconds;
+                }
+
+                _autoLeft -= Time.unscaledDeltaTime;
+                if (_autoLeft <= 0f)
+                {
+                    _autoArmed = false;
+                    _autoLeft = 0f;
+                    ShowCommand(_simulation.TryStartWave());
+                }
+
+                return;
+            }
+
+            if (!hold)
+            {
+                _autoArmed = false;
+                _autoLeft = 0f;
+            }
+        }
+
+        string SelectedHeroId()
+        {
+            if (TryView(out UnitView view) && view.Token != null && view.Token.StartsWith("hero:", System.StringComparison.Ordinal))
+                return view.Token.Substring(5);
+            if (_selectedEntity >= 0)
+                return string.Empty;
+            return _selectedHero ?? string.Empty;
+        }
+
+        string SelectedUnitId()
+        {
+            if (TryView(out UnitView view))
+            {
+                if (view.Token != null && view.Token.StartsWith("hero:", System.StringComparison.Ordinal))
+                    return string.Empty;
+                if (!string.IsNullOrEmpty(view.Token))
+                    return view.Token;
+                return view.UnitId;
+            }
+
+            if (!string.IsNullOrEmpty(_selectedHero))
+                return string.Empty;
+            return _selectedUnit;
+        }
+
+        bool TryView(out UnitView view)
+        {
+            view = default;
+            if (_simulation == null || _selectedEntity < 0)
+                return false;
+            UnitView[] units = _simulation.CopyUnits();
+            for (int i = 0; i < units.Length; i++)
+            {
+                if (units[i].EntityId == _selectedEntity)
+                {
+                    view = units[i];
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        void ApplyLevel(string heroId, string unitId)
+        {
+            ProfileState profile = ProfileService.Profile;
+            if (profile == null || _simulation == null)
+                return;
+            if (!string.IsNullOrEmpty(heroId))
+            {
+                RecruitedHero hero = TavernBook.FindHero(profile, heroId);
+                if (hero != null)
+                    _simulation.SetLevel("hero:" + heroId, hero.Level);
+            }
+
+            if (!string.IsNullOrEmpty(unitId))
+                _simulation.SetLevel(unitId, TavernBook.LevelOf(profile, unitId));
+        }
+
+        void SyncLevels()
+        {
+            ProfileState profile = ProfileService.Profile;
+            if (profile == null || _simulation == null)
+                return;
+            for (int i = 0; i < _rosterIds.Count; i++)
+                _simulation.SetLevel(_rosterIds[i], TavernBook.LevelOf(profile, _rosterIds[i]));
+            if (profile.Heroes == null)
+                return;
+            for (int i = 0; i < profile.Heroes.Count; i++)
+                _simulation.SetLevel("hero:" + profile.Heroes[i].Id, profile.Heroes[i].Level);
+        }
+
+        void RefreshTeamLabels()
+        {
+            ProfileState profile = ProfileService.Profile;
+            if (profile == null)
+                return;
+            for (int i = 0; i < _rosterIds.Count; i++)
+            {
+                string id = _rosterIds[i];
+                GameObject button = GameObject.Find("Roster_" + id);
+                if (button == null)
+                    continue;
+                TMP_Text label = button.GetComponentInChildren<TMP_Text>();
+                if (label == null)
+                    continue;
+                label.text = NameOf(id) + "\n"
+                    + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.company.level"), TavernBook.LevelOf(profile, id)) + "\n"
+                    + ProgressClass(profile, id);
+            }
+        }
+
+        string ProgressClass(ProfileState profile, string unitId)
+        {
+            if (profile == null)
+                return ClassOf(unitId);
+            string spec = TavernBook.SpecializationIdOf(profile, unitId);
+            string classId = TavernBook.ClassIdOf(profile, unitId);
+            if (V1Content.IsLoaded && !string.IsNullOrEmpty(spec))
+            {
+                ClassCard card = V1Content.FindClass(spec);
+                if (card != null && !string.IsNullOrEmpty(card.Name))
+                    return card.Name;
+            }
+
+            if (V1Content.IsLoaded && !string.IsNullOrEmpty(classId))
+            {
+                ClassCard card = V1Content.FindClass(classId);
+                if (card != null && !string.IsNullOrEmpty(card.Name))
+                    return card.Name;
+            }
+
+            return ClassOf(unitId);
+        }
+
+        void OpenChoice(string heroId, string unitId, bool spec)
+        {
+            CloseChoice();
+            _choosing = true;
+            Canvas canvas = FindAnyObjectByType<Canvas>();
+            if (canvas == null)
+                return;
+            TMP_FontAsset font = UiFactory.FindFont();
+            var root = new GameObject("BattleChoice", typeof(RectTransform));
+            root.transform.SetParent(canvas.transform, false);
+            var rect = root.GetComponent<RectTransform>();
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+            var dim = root.AddComponent<Image>();
+            dim.color = new Color(0.02f, 0.02f, 0.02f, 0.78f);
+            var panelObject = new GameObject("Panel", typeof(RectTransform));
+            panelObject.transform.SetParent(root.transform, false);
+            var panel = panelObject.GetComponent<RectTransform>();
+            panel.anchorMin = new Vector2(0.5f, 0.5f);
+            panel.anchorMax = new Vector2(0.5f, 0.5f);
+            panel.sizeDelta = new Vector2(820f, 700f);
+            var face = panelObject.AddComponent<Image>();
+            face.color = new Color(0.08f, 0.07f, 0.05f, 0.98f);
+            ArtSkin.Panel(face);
+            var layout = panelObject.AddComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(24, 24, 16, 16);
+            layout.spacing = 8f;
+            layout.childAlignment = TextAnchor.UpperCenter;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+            UiFactory.Label("BattleChoiceTitle", panelObject.transform, font, Loc.Get(spec ? "ui.tavern.spec_title" : "ui.tavern.class_title"));
+            var picks = new List<string>();
+            var names = new List<string>();
+            ProfileState profile = ProfileService.Profile;
+            if (spec)
+            {
+                string parent = !string.IsNullOrEmpty(heroId)
+                    ? TavernBook.FindHero(profile, heroId)?.ClassId
+                    : TavernBook.ClassIdOf(profile, unitId);
+                var branches = new List<ClassCard>();
+                if (V1Content.IsLoaded)
+                    V1Content.CopyBranches(parent, branches);
+                for (int i = 0; i < branches.Count; i++)
+                {
+                    picks.Add(branches[i].Id);
+                    names.Add(branches[i].Name);
+                }
+            }
+            else if (V1Content.IsLoaded)
+            {
+                var rank = new List<ClassCard>();
+                V1Content.CopyRank(1, rank);
+                for (int i = 0; i < rank.Count; i++)
+                {
+                    picks.Add(rank[i].Id);
+                    names.Add(rank[i].Name);
+                }
+            }
+            else
+            {
+                for (int i = 0; i < TavernRules.Classes.Length; i++)
+                {
+                    picks.Add(TavernRules.Classes[i]);
+                    names.Add(Loc.Get("ui.class." + TavernRules.Classes[i]));
+                }
+            }
+
+            for (int i = 0; i < picks.Count; i++)
+            {
+                string choice = picks[i];
+                string hero = heroId;
+                string unit = unitId;
+                UiFactory.Button("BattlePick_" + choice, panelObject.transform, font, names[i], () => ConfirmChoice(hero, unit, choice));
+            }
+
+            UiFactory.Button("BattleChoiceCancel", panelObject.transform, font, Loc.Get("ui.common.cancel"), CloseChoice);
+        }
+
+        void ConfirmChoice(string heroId, string unitId, string choiceId)
+        {
+            ProfileState profile = ProfileService.Profile;
+            bool trained = profile != null && !string.IsNullOrEmpty(heroId)
+                ? TavernBook.TryTrain(profile, heroId, choiceId)
+                : TavernBook.TryTrainUnit(profile, unitId, choiceId);
+            CloseChoice();
+            if (!trained)
+            {
+                SetStatus(Loc.Get("ui.tavern.poor"));
+                return;
+            }
+
+            ProfileService.Save();
+            ApplyLevel(heroId, unitId);
+            Refresh();
+        }
+
+        void CloseChoice()
+        {
+            _choosing = false;
+            GameObject existing = GameObject.Find("BattleChoice");
+            if (existing == null)
+                return;
+            existing.SetActive(false);
+            Destroy(existing);
         }
 
         static bool IsOverUi(Vector2 screen)
@@ -640,43 +1270,364 @@ namespace Umbral.Presentation.Battle
                 return;
             TMP_FontAsset font = FindFont();
             Transform parent = safe.transform;
-
-            var metrics = Edge("MetricsBar", parent, true, 128f, 64f);
-            Transform metricsTop = Row("MetricsReadout", metrics, 48f);
-            _gold = Label("GoldLabel", metricsTop, font, 28, 48f);
-            _gate = Label("GateLabel", metricsTop, font, 28, 48f);
-            _wave = Label("WaveLabel", metricsTop, font, 28, 48f);
-
-            Transform commands = Column("CommandBar", parent, false);
-            _pauseLabel = ButtonLabel("PauseButton", commands, font, TogglePause, out _);
-            _speedLabel = ButtonLabel("SpeedButton", commands, font, ToggleSpeed, out _);
-            ButtonLabel("StartWaveButton", commands, font, StartWave, out _startButton).text = Loc.Get("ui.battle.start_wave");
-            _upgradeLabel = ButtonLabel("UpgradeButton", commands, font, UpgradeSelected, out _);
-            _sellLabel = ButtonLabel("SellButton", commands, font, SellSelected, out _);
-            _priorityLabel = ButtonLabel("PriorityButton", commands, font, CyclePriority, out _);
-
-            Transform roster = Column("RosterBar", parent, true);
-            for (int i = 0; i < _rosterIds.Count; i++)
-                CreateRosterButton(roster, font, document, _rosterIds[i]);
+            float left = 360f;
+            float right = 460f;
+            float bottom = HudFrame.StatusBand;
+            float top = HudFrame.TitleBand;
+            Transform team = Dock("TeamDock", parent, true, left, bottom, top);
+            Transform info = Dock("InfoDock", parent, false, right, bottom, top);
+            var stack = info.gameObject.AddComponent<VerticalLayoutGroup>();
+            stack.padding = new RectOffset(12, 12, 12, 12);
+            stack.spacing = 8f;
+            stack.childAlignment = TextAnchor.UpperCenter;
+            stack.childControlWidth = true;
+            stack.childControlHeight = true;
+            stack.childForceExpandWidth = true;
+            stack.childForceExpandHeight = false;
+            FillTeam(team, font);
+            Transform metrics = Row("MetricsActions", info, 80f);
+            _gold = Label("GoldLabel", metrics, font, 24, 80f);
+            _gate = Label("GateLabel", metrics, font, 24, 80f);
+            _wave = Label("WaveLabel", metrics, font, 24, 80f);
+            _info = DockLabel("InfoBody", info, font);
+            _info.alignment = TextAlignmentOptions.TopLeft;
+            LayoutElement infoLayout = _info.gameObject.AddComponent<LayoutElement>();
+            infoLayout.minHeight = 160f;
+            infoLayout.flexibleHeight = 1f;
+            _levelLabel = ButtonLabel("LevelButton", info, font, LevelSelected, out _levelButton);
+            Transform controls = Row("BattleControls", info, UiMetrics.ButtonHeight);
+            _pauseLabel = ButtonLabel("PauseButton", controls, font, TogglePause, out _);
+            _speedLabel = ButtonLabel("SpeedButton", controls, font, ToggleSpeed, out _);
+            Transform waveRow = Row("WaveControls", info, UiMetrics.ButtonHeight);
+            _startLabel = ButtonLabel("StartWaveButton", waveRow, font, StartWave, out _startButton);
+            _startLabel.text = Loc.Get("ui.battle.start_wave");
+            _autoLabel = ButtonLabel("AutoWaveButton", waveRow, font, ToggleAuto, out _);
+            _autoLabel.text = Loc.Get("ui.battle.auto");
 
             var window = new GameObject("MapWindow", typeof(RectTransform));
             window.transform.SetParent(parent, false);
             _mapWindow = window.GetComponent<RectTransform>();
             _mapWindow.anchorMin = Vector2.zero;
             _mapWindow.anchorMax = Vector2.one;
-            _mapWindow.offsetMin = new Vector2(ColumnWidth, BottomReserve);
-            _mapWindow.offsetMax = new Vector2(-ColumnWidth, -(TopReserve + ReadoutHeight));
+            _mapWindow.offsetMin = new Vector2(left, bottom);
+            _mapWindow.offsetMax = new Vector2(-right, -top);
         }
 
-        const float ColumnWidth = 320f;
-        const float TopReserve = 128f;
-        const float ReadoutHeight = 64f;
-        const float BottomReserve = 148f;
+        static Transform Dock(string name, Transform parent, bool left, float width, float bottom, float top)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var rect = go.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(left ? 0f : 1f, 0f);
+            rect.anchorMax = new Vector2(left ? 0f : 1f, 1f);
+            rect.pivot = new Vector2(left ? 0f : 1f, 0.5f);
+            rect.sizeDelta = new Vector2(width, 0f);
+            rect.offsetMin = new Vector2(left ? 0f : -width, bottom);
+            rect.offsetMax = new Vector2(left ? width : 0f, -top);
+            var image = go.AddComponent<Image>();
+            image.color = new Color(0.08f, 0.07f, 0.06f, 0.94f);
+            ArtSkin.Panel(image);
+            return go.transform;
+        }
+
+        void FillTeam(Transform dock, TMP_FontAsset font)
+        {
+            ProfileState profile = ProfileService.Profile;
+            bool heroes = profile != null && profile.Heroes.Count > 0;
+            int shown = 0;
+            if (heroes)
+            {
+                int count = profile.Heroes.Count > 6 ? 6 : profile.Heroes.Count;
+                for (int i = 0; i < count; i++)
+                {
+                    RecruitedHero hero = profile.Heroes[i];
+                    string heroId = hero.Id;
+                    string caption = HeroLabel(hero) + "\n"
+                        + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.company.level"), hero.Level) + "\n"
+                        + ClassName(hero);
+                    TMP_Text label = ButtonLabel("Team_" + hero.Id, dock, font, () => SelectHero(heroId), out Button button);
+                    label.text = caption;
+                    Seat(button, shown);
+                    shown++;
+                }
+            }
+            else
+            {
+                for (int i = 0; i < _rosterIds.Count && shown < 6; i++)
+                {
+                    string id = _rosterIds[i];
+                    TMP_Text label = ButtonLabel("Roster_" + id, dock, font, () => SelectRoster(id), out Button button);
+                    int level = profile == null ? 1 : TavernBook.LevelOf(profile, id);
+                    label.text = NameOf(id) + "\n"
+                        + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.company.level"), level) + "\n"
+                        + ProgressClass(profile, id);
+                    Seat(button, shown);
+                    shown++;
+                }
+            }
+
+            while (shown < 6)
+            {
+                TMP_Text label = ButtonLabel("TeamEmpty_" + shown.ToString(CultureInfo.InvariantCulture), dock, font, () => { }, out Button button);
+                label.text = Loc.Get("ui.battle.empty_slot");
+                button.interactable = false;
+                Seat(button, shown);
+                shown++;
+            }
+        }
+
+        static void Seat(Button button, int index)
+        {
+            var rect = button.GetComponent<RectTransform>();
+            float height = 1f / 6f;
+            rect.anchorMin = new Vector2(0f, 1f - (index + 1) * height);
+            rect.anchorMax = new Vector2(1f, 1f - index * height);
+            rect.offsetMin = new Vector2(8f, 8f);
+            rect.offsetMax = new Vector2(-8f, -8f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            LayoutElement layout = button.GetComponent<LayoutElement>();
+            if (layout != null)
+            {
+                layout.minHeight = 112f;
+                layout.preferredHeight = 112f;
+                layout.minWidth = 148f;
+            }
+        }
+
+        static TMP_Text DockLabel(string name, Transform parent, TMP_FontAsset font)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var rect = go.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(0f, 0.28f);
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(16f, 8f);
+            rect.offsetMax = new Vector2(-16f, -12f);
+            var text = go.AddComponent<TextMeshProUGUI>();
+            text.font = font;
+            text.fontSize = 24f;
+            text.enableAutoSizing = true;
+            text.fontSizeMin = 16f;
+            text.fontSizeMax = 28f;
+            text.color = new Color(0.91f, 0.84f, 0.68f, 1f);
+            text.alignment = TextAlignmentOptions.TopLeft;
+            text.enableWordWrapping = true;
+            text.raycastTarget = false;
+            return text;
+        }
+
+        string ClassOf(string unitId)
+        {
+            if (_catalog == null)
+                return string.Empty;
+            for (int i = 0; i < _catalog.Units.Count; i++)
+            {
+                if (_catalog.Units[i].Id == unitId)
+                    return _catalog.Units[i].ClassName ?? string.Empty;
+            }
+
+            return string.Empty;
+        }
+
+        string BodyFor(RecruitedHero hero)
+        {
+            if (hero != null && hero.MagicBase > hero.PhysicalBase && _rosterIds.Contains("runemaster"))
+                return "runemaster";
+            if (hero != null && hero.RangeTiles >= 4d && _rosterIds.Contains("archer"))
+                return "archer";
+            return _rosterIds.Count > 0 ? _rosterIds[0] : "defender";
+        }
+
+        static string HeroLabel(RecruitedHero hero)
+        {
+            if (hero == null)
+                return string.Empty;
+            if (!string.IsNullOrEmpty(hero.Name))
+                return hero.Name;
+            return RaceName(hero.RaceId);
+        }
+
+        static string RaceName(string raceId)
+        {
+            string key = "ui.race." + raceId;
+            string text = Loc.Get(key);
+            return text == key ? raceId : text;
+        }
+
+        static string ClassName(RecruitedHero hero)
+        {
+            if (hero == null || string.IsNullOrEmpty(hero.ClassId))
+                return Loc.Get("ui.tavern.noclass");
+            string key = "ui.class." + hero.ClassId;
+            string text = Loc.Get(key);
+            return text == key ? hero.ClassId : text;
+        }
+
+        static string GearName(ProfileState profile, RecruitedHero hero)
+        {
+            if (profile == null || hero == null)
+                return Loc.Get("ui.battle.no_gear");
+            string weapon = OfferName(profile, hero.WeaponId);
+            string armor = OfferName(profile, hero.ArmorId);
+            string accessory = OfferName(profile, hero.AccessoryId);
+            if (weapon == null && armor == null && accessory == null)
+                return Loc.Get("ui.battle.no_gear");
+            return (weapon ?? "—") + " / " + (armor ?? "—") + " / " + (accessory ?? "—");
+        }
+
+        static string OfferName(ProfileState profile, string itemId)
+        {
+            OwnedItem item = TavernBook.FindItem(profile, itemId);
+            if (item == null)
+                return null;
+            ItemCard card = V1Content.FindItem(item.OfferId);
+            return card != null && !string.IsNullOrEmpty(card.Name) ? card.Name : item.OfferId;
+        }
+
+        void ReadKeys()
+        {
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard == null || _settled)
+                return;
+            if (GameObject.Find("ResultOverlay") != null)
+                return;
+            if (keyboard.escapeKey.wasPressedThisFrame)
+            {
+                if (GameObject.Find("AbandonOverlay") != null)
+                    DestroyOverlay("AbandonOverlay");
+                else
+                    BackToMenu();
+                return;
+            }
+
+            if (GameObject.Find("AbandonOverlay") != null)
+                return;
+            if (keyboard.spaceKey.wasPressedThisFrame)
+                Shortcut("pause");
+            else if (keyboard.digit1Key.wasPressedThisFrame || keyboard.numpad1Key.wasPressedThisFrame)
+                Shortcut("speed1");
+            else if (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame)
+                Shortcut("speed2");
+            else if (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame)
+                Shortcut("wave");
+        }
+
+        public void Shortcut(string name)
+        {
+            if (_simulation == null || _settled || GameObject.Find("ResultOverlay") != null)
+                return;
+            if (name == "back")
+            {
+                if (GameObject.Find("AbandonOverlay") != null)
+                    DestroyOverlay("AbandonOverlay");
+                else
+                    BackToMenu();
+                return;
+            }
+
+            if (GameObject.Find("AbandonOverlay") != null)
+                return;
+            if (name == "pause")
+                TogglePause();
+            else if (name == "speed1")
+                ShowCommand(_simulation.TrySetSpeed(1));
+            else if (name == "speed2")
+                ShowCommand(_simulation.TrySetSpeed(2));
+            else if (name == "wave")
+                StartWave();
+        }
+
+        static string NamedDebut(string debut)
+        {
+            if (string.IsNullOrEmpty(debut) || !CampaignPlan.IsLoaded)
+                return string.Empty;
+            string[] ids = debut.Split(',');
+            var names = new List<string>();
+            IList<EnemyDefinition> foes = CampaignPlan.Enemies();
+            for (int i = 0; i < ids.Length; i++)
+            {
+                string name = ids[i];
+                for (int enemy = 0; enemy < foes.Count; enemy++)
+                {
+                    if (foes[enemy].Id == ids[i])
+                    {
+                        name = foes[enemy].Name;
+                        break;
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(name))
+                    names.Add(name);
+            }
+
+            return string.Join(", ", names);
+        }
+
+        string WavePreview()
+        {
+            SpawnGroupSpec[] groups = _simulation.CopyNextWave();
+            if (groups == null || groups.Length == 0 || !_simulation.CanStartWave)
+                return Loc.Get("ui.battle.start_wave");
+            var ids = new List<string>();
+            var counts = new List<int>();
+            for (int i = 0; i < groups.Length; i++)
+            {
+                SpawnGroupSpec group = groups[i];
+                if (group == null || group.Count <= 0 || string.IsNullOrEmpty(group.EnemyId))
+                    continue;
+                int found = ids.IndexOf(group.EnemyId);
+                if (found < 0)
+                {
+                    ids.Add(group.EnemyId);
+                    counts.Add(group.Count);
+                }
+                else
+                    counts[found] += group.Count;
+            }
+
+            var parts = new List<string>();
+            IList<EnemyDefinition> named = CampaignPlan.IsLoaded ? CampaignPlan.Enemies() : null;
+            for (int i = 0; i < ids.Count; i++)
+            {
+                string name = ids[i];
+                EnemyDefinition sheet = null;
+                if (named != null)
+                {
+                    for (int enemy = 0; enemy < named.Count; enemy++)
+                    {
+                        if (named[enemy].Id == ids[i])
+                        {
+                            sheet = named[enemy];
+                            name = sheet.Name;
+                            break;
+                        }
+                    }
+                }
+
+                if (sheet != null && (sheet.PhysicalResist > 0d || sheet.MagicResist > 0d))
+                {
+                    int physical = (int)Math.Round(sheet.PhysicalResist * 100d, MidpointRounding.AwayFromZero);
+                    int magic = (int)Math.Round(sheet.MagicResist * 100d, MidpointRounding.AwayFromZero);
+                    name = name + " " + physical.ToString(CultureInfo.InvariantCulture) + "/" + magic.ToString(CultureInfo.InvariantCulture);
+                }
+
+                parts.Add(string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.preview"), name, counts[i]));
+            }
+
+            string debut = NamedDebut(CampaignPlan.Debut(routeId, _simulation.NextWaveNumber));
+            if (!string.IsNullOrEmpty(debut))
+                parts.Add(string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.debut"), debut));
+
+            if (parts.Count == 0)
+                return Loc.Get("ui.battle.start_wave");
+            return Loc.Get("ui.battle.start_wave") + "\n" + string.Join("  ", parts);
+        }
 
         void FrameMap()
         {
             _framedWidth = Screen.width;
             _framedHeight = Screen.height;
+            _framedSafe = Screen.safeArea;
             if (_mapWindow == null || cameraFit == null)
                 return;
             Canvas.ForceUpdateCanvases();
@@ -708,6 +1659,58 @@ namespace Umbral.Presentation.Battle
             string caption = unit == null ? id : unit.Name + "\n" + Whole(unit == null ? 0d : unit.DeployCost);
             TMP_Text label = ButtonLabel("Roster_" + id, parent, font, () => SelectRoster(id), out _);
             label.text = caption;
+            LayoutElement layout = label.transform.parent.GetComponent<LayoutElement>();
+            if (layout != null)
+            {
+                layout.minWidth = 240f;
+                layout.preferredWidth = 280f;
+            }
+        }
+
+        static Transform HorizontalScroll(string name, Transform parent)
+        {
+            var host = new GameObject(name, typeof(RectTransform));
+            host.transform.SetParent(parent, false);
+            var hostRect = host.GetComponent<RectTransform>();
+            hostRect.anchorMin = Vector2.zero;
+            hostRect.anchorMax = Vector2.one;
+            var hostLayout = host.AddComponent<LayoutElement>();
+            hostLayout.flexibleWidth = 1f;
+            hostLayout.minWidth = 280f;
+            hostLayout.minHeight = UiMetrics.ButtonHeight;
+            var scroll = host.AddComponent<ScrollRect>();
+            scroll.horizontal = true;
+            scroll.vertical = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            var viewport = new GameObject("Viewport", typeof(RectTransform));
+            viewport.transform.SetParent(host.transform, false);
+            var viewRect = viewport.GetComponent<RectTransform>();
+            viewRect.anchorMin = Vector2.zero;
+            viewRect.anchorMax = Vector2.one;
+            viewRect.offsetMin = Vector2.zero;
+            viewRect.offsetMax = Vector2.zero;
+            viewport.AddComponent<RectMask2D>();
+            viewport.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.01f);
+            var content = new GameObject("Content", typeof(RectTransform));
+            content.transform.SetParent(viewport.transform, false);
+            var contentRect = content.GetComponent<RectTransform>();
+            contentRect.anchorMin = new Vector2(0f, 0f);
+            contentRect.anchorMax = new Vector2(0f, 1f);
+            contentRect.pivot = new Vector2(0f, 0.5f);
+            contentRect.sizeDelta = new Vector2(0f, 0f);
+            var layout = content.AddComponent<HorizontalLayoutGroup>();
+            layout.spacing = 8f;
+            layout.padding = new RectOffset(4, 4, 0, 0);
+            layout.childAlignment = TextAnchor.MiddleLeft;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = false;
+            layout.childForceExpandHeight = true;
+            var fitter = content.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+            scroll.viewport = viewRect;
+            scroll.content = contentRect;
+            return content.transform;
         }
 
         static Transform Edge(string name, Transform parent, bool underTop, float lift, float height)
@@ -715,33 +1718,9 @@ namespace Umbral.Presentation.Battle
             Transform bar = Bar(name, parent, underTop, lift, height);
             var image = bar.gameObject.AddComponent<Image>();
             image.color = new Color(0.08f, 0.07f, 0.06f, 0.94f);
-            image.raycastTarget = false;
+            image.raycastTarget = true;
+            ArtSkin.Panel(image);
             return bar;
-        }
-
-        static Transform Column(string name, Transform parent, bool left)
-        {
-            var go = new GameObject(name, typeof(RectTransform));
-            go.transform.SetParent(parent, false);
-            var rect = go.GetComponent<RectTransform>();
-            rect.anchorMin = new Vector2(left ? 0f : 1f, 0f);
-            rect.anchorMax = new Vector2(left ? 0f : 1f, 1f);
-            rect.pivot = new Vector2(left ? 0f : 1f, 0.5f);
-            float inset = (BottomReserve - (TopReserve + ReadoutHeight)) * 0.5f;
-            rect.anchoredPosition = new Vector2(0f, inset);
-            rect.sizeDelta = new Vector2(ColumnWidth, -(TopReserve + ReadoutHeight + BottomReserve));
-            var image = go.AddComponent<Image>();
-            image.color = new Color(0.08f, 0.07f, 0.06f, 0.94f);
-            image.raycastTarget = false;
-            var layout = go.AddComponent<VerticalLayoutGroup>();
-            layout.padding = new RectOffset(8, 8, 8, 8);
-            layout.spacing = 8f;
-            layout.childAlignment = TextAnchor.UpperCenter;
-            layout.childControlWidth = true;
-            layout.childControlHeight = true;
-            layout.childForceExpandWidth = true;
-            layout.childForceExpandHeight = false;
-            return go.transform;
         }
 
         static Transform Bar(string name, Transform parent, bool underTop, float lift, float height)
@@ -832,10 +1811,12 @@ namespace Umbral.Presentation.Battle
             colors.pressedColor = new Color(0.42f, 0.32f, 0.18f, 1f);
             colors.selectedColor = colors.highlightedColor;
             button.colors = colors;
+            ArtSkin.ButtonFace(image, button);
+            button.onClick.AddListener(ArtAudio.Click);
             button.onClick.AddListener(action);
             var layout = go.AddComponent<LayoutElement>();
-            layout.minHeight = 112f;
-            layout.preferredHeight = 112f;
+            layout.minHeight = UiMetrics.ButtonHeight;
+            layout.preferredHeight = UiMetrics.ButtonHeight;
             layout.minWidth = 148f;
             layout.flexibleWidth = 0f;
             var labelObject = new GameObject("Label", typeof(RectTransform));
@@ -861,9 +1842,7 @@ namespace Umbral.Presentation.Battle
 
         static TMP_FontAsset FindFont()
         {
-            if (TMP_Settings.defaultFontAsset != null)
-                return TMP_Settings.defaultFontAsset;
-            return Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
+            return UiFactory.FindFont();
         }
 
         static string Whole(double value)

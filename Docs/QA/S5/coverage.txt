@@ -1,0 +1,9 @@
+simulated=true playtest=false seed=1
+units=12 enemies=7 waves=45
+route=pass policy=upgrade-first phase=Victory wave=15 leaks=13 kills=181 gate=4 by=harpy=7,wraith=3,armored=3
+route=pass policy=hold-rank1 phase=Defeat wave=11 leaks=14 kills=95 gate=0 by=harpy=9,wraith=2,armored=2,chieftain=1
+route=forest policy=upgrade-first phase=Defeat wave=10 leaks=18 kills=168 gate=0 by=harpy=12,wraith=4,armored=2
+route=forest policy=hold-rank1 phase=Defeat wave=7 leaks=15 kills=89 gate=0 by=raider=6,armored=6,harpy=3
+route=ridge policy=upgrade-first phase=Defeat wave=9 leaks=19 kills=168 gate=0 by=harpy=11,wraith=5,raider=1,armored=2
+route=ridge policy=hold-rank1 phase=Defeat wave=6 leaks=16 kills=69 gate=0 by=raider=12,armored=4
+note=Las tasas son de esta política automática. No son un playtest.
