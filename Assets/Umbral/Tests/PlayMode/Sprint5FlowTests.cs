@@ -50,13 +50,12 @@ namespace Umbral.Tests.PlayMode
             Assert.Greater(battle.TickCount, frozen, "Resume advances the tick. paused=" + battle.Paused);
 
             battle.SendMessage("OnApplicationFocus", false);
-            Assert.IsTrue(battle.Paused, "Losing focus pauses.");
+            Assert.IsFalse(battle.Paused, "Losing focus keeps the run going.");
             int background = battle.TickCount;
-            yield return null;
-            yield return null;
-            Assert.AreEqual(background, battle.TickCount, "Background holds the tick.");
-            battle.Shortcut("pause");
-            Assert.IsFalse(battle.Paused, "The pause control resumes after background.");
+            float farming = Time.realtimeSinceStartup + 0.4f;
+            while (battle.TickCount == background && Time.realtimeSinceStartup < farming)
+                yield return null;
+            Assert.Greater(battle.TickCount, background, "Background keeps farming.");
 
             Screen.SetResolution(1366, 768, false);
             yield return null;

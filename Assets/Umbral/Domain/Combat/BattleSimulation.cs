@@ -164,6 +164,42 @@ namespace Umbral.Domain.Combat
             return Accept();
         }
 
+        public CommandResult TryPlaceHero(UnitSpec spec, string slotId, string token)
+        {
+            BeginCommand();
+            if (IsTerminal)
+                return Reject(BattleReject.Terminal);
+            if (Phase != BattlePhase.Preparing)
+                return Reject(BattleReject.NotPreparing);
+            if (spec == null || string.IsNullOrEmpty(token))
+                return Reject(BattleReject.UnknownUnit);
+            if (FindDeployed(token) != null)
+                return Reject(BattleReject.AlreadyDeployed);
+            SlotSpec slot = FindSlot(slotId);
+            if (slot == null)
+                return Reject(BattleReject.UnknownSlot);
+            if (SlotTaken(slotId))
+                return Reject(BattleReject.SlotOccupied);
+            if (_deployed.Count >= _rules.MaxDeployed)
+                return Reject(BattleReject.DeployedFull);
+            spec.PreparedStrike = true;
+            Place(spec, slot, token, 0, 0);
+            return Accept();
+        }
+
+        public void RetuneHero(string token, UnitSpec source)
+        {
+            UnitRuntime unit = FindDeployed(token);
+            if (unit == null || source == null || unit.Spec == null || !unit.Spec.PreparedStrike)
+                return;
+            unit.Spec.Damage = source.Damage;
+            unit.Spec.MagicDamage = source.MagicDamage;
+            unit.Spec.RangeTiles = source.RangeTiles;
+            unit.Spec.IntervalSeconds = source.IntervalSeconds;
+            unit.Spec.DamageKind = source.DamageKind;
+            unit.Spec.PreparedStrike = true;
+        }
+
         void Place(UnitSpec spec, SlotSpec slot, string token, int cost, int invested)
         {
             var unit = new UnitRuntime
@@ -573,7 +609,7 @@ namespace Umbral.Domain.Combat
                 UnitRuntime unit = _deployed[order[i]];
                 if (unit.Cooldown > 0)
                     unit.Cooldown--;
-                if (IsAura(unit.Spec))
+                if (IsAura(unit.Spec) || (unit.Spec.PreparedStrike && unit.Spec.DamageKind == DamageKind.None))
                     continue;
                 EnemyRuntime target = SelectTarget(unit);
                 if (target == null || unit.Cooldown > 0)
@@ -642,6 +678,24 @@ namespace Umbral.Domain.Combat
         {
             if (unit.Spec.DamageKind == DamageKind.None)
                 return 0d;
+            if (unit.Spec.PreparedStrike)
+            {
+                double auraOnly = 1d + DamageAuraFor(unit);
+                double physicalResist = enemy.Spec.PhysicalResist;
+                double magicResist = enemy.Spec.MagicResist;
+                if (physicalResist < 0d)
+                    physicalResist = 0d;
+                if (magicResist < 0d)
+                    magicResist = 0d;
+                if (physicalResist > 0.90d)
+                    physicalResist = 0.90d;
+                if (magicResist > 0.90d)
+                    magicResist = 0.90d;
+                double physical = unit.Spec.Damage * (1d - physicalResist);
+                double magic = unit.Spec.MagicDamage * (1d - magicResist);
+                return BattleMath.RoundMilli((physical + magic) * auraOnly);
+            }
+
             double tier = TierMultiplier(unit.Tier);
             double rank = 1d + _rules.PersistentDamagePerRank * (unit.Rank - 1);
             int level = unit.Level < 1 ? 1 : unit.Level;

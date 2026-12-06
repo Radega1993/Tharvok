@@ -1,6 +1,8 @@
 using System.IO;
 using NUnit.Framework;
 using Umbral.Application.Content;
+using Umbral.Application.Progression;
+using Umbral.Domain.Combat;
 using Umbral.Domain.Content;
 
 namespace Umbral.Tests.EditMode
@@ -37,10 +39,10 @@ namespace Umbral.Tests.EditMode
             Assert.AreEqual(23, V1Math.RecruitCost(2));
             Assert.AreEqual(34, V1Math.RecruitCost(3));
             Assert.AreEqual(225, V1Math.RecruitCost(11));
-            Assert.AreEqual(2, V1Math.TrainingCost(1));
-            Assert.AreEqual(8, V1Math.TrainingCost(35));
-            Assert.AreEqual(18, V1Math.TrainingCost(66));
-            Assert.AreEqual(33, V1Math.TrainingCost(99));
+            Assert.AreEqual(16, V1Math.TrainingCost(1));
+            Assert.AreEqual(64, V1Math.TrainingCost(35));
+            Assert.AreEqual(144, V1Math.TrainingCost(66));
+            Assert.AreEqual(264, V1Math.TrainingCost(99));
             Assert.AreEqual(7, V1Math.WaveGold(1, 1d));
         }
 
@@ -65,6 +67,29 @@ namespace Umbral.Tests.EditMode
             Assert.IsTrue(low.Execute);
             Assert.IsFalse(boss.Execute);
             Assert.IsFalse(V1Content.FindClass("cleric").Numbers.Attacks);
+        }
+
+        [Test]
+        public void UnarmedGnoll_KeepsRacialReach_AndSplitsPower()
+        {
+            var hero = new RecruitedHero
+            {
+                Id = "h0",
+                RaceId = "gnoll",
+                Level = 13,
+                PhysicalBase = 10,
+                PhysicalGrowth = 2,
+                MagicBase = 7,
+                MagicGrowth = 1,
+                CooldownSeconds = 0.85d,
+                RangeTiles = 2.8d
+            };
+            UnitSpec strike = TavernBook.BattleSpec(new ProfileState(), hero);
+            Assert.AreEqual(2.8d, strike.RangeTiles, 0.001d);
+            Assert.AreEqual(0.85d, strike.IntervalSeconds, 0.001d);
+            Assert.AreEqual(17d, strike.Damage, 0.001d);
+            Assert.AreEqual(9.5d, strike.MagicDamage, 0.001d);
+            Assert.AreEqual(24, V1Math.TrainingCost(13));
         }
     }
 }

@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using Umbral.Application.Progression;
 using Umbral.Domain.Combat;
 using Umbral.Infrastructure.UnityAdapters;
+using Umbral.Presentation.UI;
 using UnityEngine;
 
 namespace Umbral.Presentation.Battle
@@ -86,7 +88,11 @@ namespace Umbral.Presentation.Battle
                     SpriteRenderer renderer = Take(_units, view.EntityId, "units", view.UnitId + "_t" + tier, "Units", 20);
                     if (renderer == null)
                         continue;
-                    UseSprite(renderer, "units", view.UnitId + "_t" + tier, view.UnitId);
+                    Sprite hero = HeroBody(view);
+                    if (hero != null)
+                        FitHero(renderer, hero);
+                    else
+                        UseSprite(renderer, "units", view.UnitId + "_t" + tier, view.UnitId);
                     Place(renderer, view.WorldX, view.WorldY);
                     renderer.sortingOrder = 80 - Mathf.RoundToInt((float)view.WorldY * 3f);
                     renderer.transform.position += new Vector3(0f, Mathf.Sin(Time.unscaledTime * 2.1f + view.EntityId) * 0.025f, 0f);
@@ -194,6 +200,13 @@ namespace Umbral.Presentation.Battle
         {
             if (ReduceVfx)
                 return;
+            float dx = (float)(attack.OtherX - attack.X);
+            float dy = (float)(attack.OtherY - attack.Y);
+            if (dx * dx + dy * dy <= 1.75f * 1.75f)
+            {
+                FlashEnemy(attack.OtherId);
+                return;
+            }
             if (_projectileCount >= ProjectileCap && _freeProjectiles.Count == 0)
                 return;
             Projectile projectile = _freeProjectiles.Count > 0 ? _freeProjectiles.Pop() : CreateProjectile();
@@ -295,6 +308,25 @@ namespace Umbral.Presentation.Battle
             if (ReduceVfx || entityId <= 0)
                 return;
             _flashUntil[entityId] = Time.unscaledTime + 0.1f;
+        }
+
+        static Sprite HeroBody(UnitView view)
+        {
+            if (string.IsNullOrEmpty(view.Token) || !view.Token.StartsWith("hero:", System.StringComparison.Ordinal))
+                return null;
+            RecruitedHero hero = TavernBook.FindHero(ProfileService.Profile, view.Token.Substring(5));
+            if (hero == null)
+                return null;
+            return ArtBindings.Character(hero.RaceId, hero.Level, hero.ClassId, hero.SpecializationId);
+        }
+
+        static void FitHero(SpriteRenderer renderer, Sprite sprite)
+        {
+            renderer.sprite = sprite;
+            renderer.color = Color.white;
+            float height = sprite.rect.height / Mathf.Max(1f, sprite.pixelsPerUnit);
+            float scale = height > 0.01f ? 1.45f / height : 1f;
+            renderer.transform.localScale = new Vector3(scale, scale, 1f);
         }
 
         static float VisualScale(string id)

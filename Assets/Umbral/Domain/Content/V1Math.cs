@@ -53,7 +53,8 @@ namespace Umbral.Domain.Content
             if (level < 1)
                 level = 1;
             int step = level - 1;
-            return 2 + step / 8 + (step * step) / 500;
+            int curve = 2 + step / 8 + (step * step) / 500;
+            return curve * 8;
         }
 
         public static int ScheduledEnemies(int wave)

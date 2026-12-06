@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Umbral.Application.Content;
+using Umbral.Domain.Combat;
 using Umbral.Domain.Content;
 using Umbral.Domain.Progression;
 
@@ -543,6 +544,106 @@ namespace Umbral.Application.Progression
             for (int i = 0; i < profile.Items.Count; i++)
                 ids[i] = profile.Items[i].OfferId;
             return ids;
+        }
+
+        public static UnitSpec BattleSpec(ProfileState profile, RecruitedHero hero)
+        {
+            var spec = new UnitSpec
+            {
+                Id = hero == null ? "hero" : "hero:" + hero.Id,
+                Effect = UnitEffect.None,
+                TargetsAir = true,
+                PreparedStrike = true,
+                DamageKind = DamageKind.None
+            };
+            if (hero == null)
+                return spec;
+
+            ClassCard kit = null;
+            if (V1Content.IsLoaded)
+            {
+                if (!string.IsNullOrEmpty(hero.SpecializationId))
+                    kit = V1Content.FindClass(hero.SpecializationId);
+                if (kit == null && !string.IsNullOrEmpty(hero.ClassId))
+                    kit = V1Content.FindClass(hero.ClassId);
+            }
+
+            bool attacks = kit == null || kit.Numbers.Attacks;
+            string attack = kit == null ? "split" : kit.Numbers.Attack;
+            int physical = PhysicalOf(profile, hero);
+            int magic = MagicOf(profile, hero);
+            double physicalHit = 0d;
+            double magicHit = 0d;
+            if (attacks && attack == "physical")
+                physicalHit = physical;
+            else if (attacks && attack == "magic")
+                magicHit = magic;
+            else if (attacks)
+            {
+                physicalHit = physical * 0.5d;
+                magicHit = magic * 0.5d;
+            }
+
+            if (kit != null && kit.Numbers.DamageBonus > 0d)
+            {
+                physicalHit *= 1d + kit.Numbers.DamageBonus;
+                magicHit *= 1d + kit.Numbers.DamageBonus;
+            }
+
+            double range = hero.RangeTiles + GearRange(profile, hero);
+            if (kit != null)
+                range += kit.Numbers.RangeBonus;
+            if (range < 1d)
+                range = 1d;
+            if (range > 6d)
+                range = 6d;
+            double cut = GearCooldown(profile, hero);
+            if (kit != null)
+                cut += kit.Numbers.CooldownReduction;
+            if (cut < 0d)
+                cut = 0d;
+            if (cut > 0.40d)
+                cut = 0.40d;
+            double interval = hero.CooldownSeconds * (1d - cut);
+            if (interval < 0.35d)
+                interval = 0.35d;
+
+            spec.Damage = physicalHit;
+            spec.MagicDamage = magicHit;
+            spec.RangeTiles = range;
+            spec.IntervalSeconds = interval;
+            spec.DamageKind = attacks ? DamageKind.Physical : DamageKind.None;
+            return spec;
+        }
+
+        static double GearRange(ProfileState profile, RecruitedHero hero)
+        {
+            return OfferRange(FindItem(profile, hero.WeaponId))
+                + OfferRange(FindItem(profile, hero.ArmorId))
+                + OfferRange(FindItem(profile, hero.AccessoryId));
+        }
+
+        static double GearCooldown(ProfileState profile, RecruitedHero hero)
+        {
+            return OfferCooldown(FindItem(profile, hero.WeaponId))
+                + OfferCooldown(FindItem(profile, hero.ArmorId))
+                + OfferCooldown(FindItem(profile, hero.AccessoryId));
+        }
+
+        static double OfferRange(OwnedItem item)
+        {
+            if (item == null || !V1Content.IsLoaded)
+                return 0d;
+            ItemCard card = V1Content.FindItem(item.OfferId);
+            return card == null ? 0d : card.Range;
+        }
+
+        static double OfferCooldown(OwnedItem item)
+        {
+            if (item == null || !V1Content.IsLoaded)
+                return 0d;
+            ItemCard card = V1Content.FindItem(item.OfferId);
+            return card == null ? 0d : card.CooldownReduction;
         }
 
         static string[] Granted(ProfileState profile)

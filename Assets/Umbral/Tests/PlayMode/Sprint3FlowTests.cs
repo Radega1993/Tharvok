@@ -20,7 +20,8 @@ namespace Umbral.Tests.PlayMode
             yield return OpenMenu();
             GameObject.Find("CompanyButton").GetComponent<Button>().onClick.Invoke();
             yield return null;
-            Assert.IsNotNull(GameObject.Find("Company_defender"));
+            Assert.IsNotNull(GameObject.Find("CompanyBack"));
+            Assert.IsNull(GameObject.Find("Company_defender"));
             GameObject.Find("CompanyBack").GetComponent<Button>().onClick.Invoke();
             yield return null;
 

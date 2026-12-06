@@ -90,6 +90,8 @@ namespace Umbral.Domain.Combat
         public double IntervalSeconds;
         public double RangeTiles;
         public DamageKind DamageKind;
+        public double MagicDamage;
+        public bool PreparedStrike;
         public bool TargetsAir;
         public UnitEffect Effect;
         public double EffectMagnitude;

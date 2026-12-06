@@ -16,6 +16,7 @@ namespace Umbral.Presentation.Bootstrap
 
         void Awake()
         {
+            UnityEngine.Application.runInBackground = true;
             var existing = FindObjectsByType<AppBootstrap>(FindObjectsSortMode.None);
             if (existing.Length > 1)
             {

@@ -255,12 +255,15 @@ namespace Umbral.Presentation.UI
             }
 
             Transform grid = CharacterGrid(list);
+            bool knownHero = false;
             if (profile.Heroes != null)
             {
                 for (int i = 0; i < profile.Heroes.Count; i++)
                 {
                     RecruitedHero hero = profile.Heroes[i];
                     string heroId = hero.Id;
+                    if (_companySelection == "hero:" + heroId)
+                        knownHero = true;
                     string caption = HeroName(hero) + "\n"
                         + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.company.level"), hero.Level) + "\n"
                         + ClassLabel(hero);
@@ -272,30 +275,13 @@ namespace Umbral.Presentation.UI
                 }
             }
 
-            for (int i = 0; i < catalog.Units.Count; i++)
+            if (profile.Heroes == null || profile.Heroes.Count == 0)
             {
-                UnitDefinition unit = catalog.Units[i];
-                if (!string.IsNullOrEmpty(_companyFilter) && unit.Race != _companyFilter)
-                    continue;
-                int rank = CampaignBook.RankOf(profile, unit.Id);
-                string id = unit.Id;
-                string caption = unit.Name + "\n"
-                    + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.company.level"), rank) + "\n"
-                    + unit.ClassName;
-                UiFactory.Card("Company_" + unit.Id, grid, font, caption, PortraitOf(unit), () =>
-                {
-                    _companySelection = "unit:" + id;
-                    Company(catalog, status);
-                });
+                _companySelection = string.Empty;
+                UiFactory.Label("CompanyEmpty", grid, font, Loc.Get("ui.company.empty"));
             }
-
-            if (string.IsNullOrEmpty(_companySelection))
-            {
-                if (profile.Heroes != null && profile.Heroes.Count > 0)
-                    _companySelection = "hero:" + profile.Heroes[0].Id;
-                else if (catalog.Units.Count > 0)
-                    _companySelection = "unit:" + catalog.Units[0].Id;
-            }
+            else if (!knownHero)
+                _companySelection = "hero:" + profile.Heroes[0].Id;
 
             CompanyDetail(detail, font, catalog, status, profile);
             UiFactory.Button("CompanyBack", detail, font, Loc.Get("ui.common.back"), Close);

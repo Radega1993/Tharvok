@@ -62,6 +62,8 @@ namespace Umbral.Presentation.Battle
         int _dragEntity = -1;
         Vector2 _dragOrigin;
         int _pendingKillGold;
+        int _earnedGold;
+        int _starsEarned;
         readonly Dictionary<string, float> _cueAt = new Dictionary<string, float>();
         AudioSource _audio;
         string _selectedUnit;
@@ -90,6 +92,7 @@ namespace Umbral.Presentation.Battle
 
         void Start()
         {
+            UnityEngine.Application.runInBackground = true;
             if (backLabel != null)
             {
                 backLabel.font = ArtSkin.BodyFont(backLabel.font);
@@ -188,6 +191,8 @@ namespace Umbral.Presentation.Battle
                 foes = CampaignPlan.Enemies();
             }
 
+            _earnedGold = 0;
+            _starsEarned = 0;
             _simulation = BattleCatalog.Create(
                 document,
                 route.Id,
@@ -288,7 +293,7 @@ namespace Umbral.Presentation.Battle
             ProfileState profile = ProfileService.Profile;
             RecruitedHero hero = TavernBook.FindHero(profile, heroId);
             _selectedHero = heroId;
-            _selectedUnit = BodyFor(hero);
+            _selectedUnit = string.Empty;
             _placeToken = "hero:" + heroId;
             _selectedEntity = -1;
             if (status != null)
@@ -298,7 +303,19 @@ namespace Umbral.Presentation.Battle
 
         public void ActivateSlot(string slotId)
         {
-            if (_simulation == null || string.IsNullOrEmpty(_selectedUnit))
+            if (_simulation == null)
+                return;
+            if (!string.IsNullOrEmpty(_selectedHero))
+            {
+                ProfileState profile = ProfileService.Profile;
+                RecruitedHero hero = TavernBook.FindHero(profile, _selectedHero);
+                if (hero == null)
+                    return;
+                ShowCommand(_simulation.TryPlaceHero(TavernBook.BattleSpec(profile, hero), slotId, "hero:" + _selectedHero));
+                return;
+            }
+
+            if (string.IsNullOrEmpty(_selectedUnit))
                 return;
             ShowCommand(_simulation.TryPlaceOwned(_selectedUnit, slotId, _placeToken));
         }
@@ -564,7 +581,9 @@ namespace Umbral.Presentation.Battle
             int clear = (int)Math.Round(clearGold, MidpointRounding.AwayFromZero);
             if (clear < 0)
                 clear = 0;
-            ProfileService.Profile.Purse += _pendingKillGold + clear;
+            int paid = _pendingKillGold + clear;
+            ProfileService.Profile.Purse += paid;
+            _earnedGold += paid;
             _pendingKillGold = 0;
             string key = routeId + ":" + wave.ToString(CultureInfo.InvariantCulture);
             if (CampaignPlan.GrantsStar(routeId, wave))
@@ -575,6 +594,7 @@ namespace Umbral.Presentation.Battle
                 {
                     ProfileService.Profile.CampaignClears.Add(key);
                     ProfileService.Profile.Stars++;
+                    _starsEarned++;
                 }
             }
             else if (CampaignPlan.IsCheckpoint(routeId, wave))
@@ -593,6 +613,7 @@ namespace Umbral.Presentation.Battle
             if (ProfileService.Profile == null || _pendingKillGold <= 0)
                 return;
             ProfileService.Profile.Purse += _pendingKillGold;
+            _earnedGold += _pendingKillGold;
             _pendingKillGold = 0;
             ProfileService.Save();
         }
@@ -656,10 +677,6 @@ namespace Umbral.Presentation.Battle
         {
             if (hasFocus || _simulation == null || _settled)
                 return;
-            if (_simulation.Phase == BattlePhase.Victory || _simulation.Phase == BattlePhase.Defeat)
-                return;
-            if (!_simulation.Paused)
-                _simulation.TryTogglePause();
             ProfileService.Save();
         }
 
@@ -715,26 +732,28 @@ namespace Umbral.Presentation.Battle
             string title = outcome.Finish == RunFinish.Victory
                 ? Loc.Get("ui.result.victory")
                 : outcome.Finish == RunFinish.Defeat ? Loc.Get("ui.result.defeat") : Loc.Get("ui.result.abandon");
+            Image plate = column.parent.GetComponent<Image>();
+            if (plate != null)
+            {
+                plate.sprite = null;
+                plate.color = new Color(0.05f, 0.045f, 0.035f, 1f);
+            }
+
             UiFactory.Label("ResultTitle", column, font, title);
             UiFactory.Label("ResultSummary", column, font, string.Format(
                 CultureInfo.InvariantCulture,
                 Loc.Get("ui.result.summary"),
-                outcome.WaveReached,
+                outcome.CompletedWaves,
                 outcome.Kills,
                 outcome.Leaks,
                 Whole(outcome.GateHp)));
+            int purse = ProfileService.Profile == null ? 0 : ProfileService.Profile.Purse;
+            int stars = ProfileService.Profile == null ? 0 : ProfileService.Profile.Stars;
+            UiFactory.Label("ResultGold", column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.result.gold"), _earnedGold));
+            UiFactory.Label("ResultPurse", column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.result.purse"), purse));
+            UiFactory.Label("ResultStars", column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.result.stars"), _starsEarned, stars));
             if (report != null && report.Duplicate)
                 UiFactory.Label("ResultDuplicate", column, font, Loc.Get("ui.result.duplicate"));
-            int xp = report == null ? 0 : report.XpEach;
-            UiFactory.Label("ResultXp", column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.result.xp"), xp));
-            int medal = report == null ? 0 : report.Medal;
-            UiFactory.Label("ResultMedal", column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.result.medal"), medal));
-            string ranks = report == null || report.RankChanges.Count == 0 ? "—" : string.Join(", ", report.RankChanges);
-            UiFactory.Label("ResultRanks", column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.result.rank"), ranks));
-            string unlocks = "—";
-            if (report != null && (report.UnlockedUnits.Count > 0 || report.UnlockedRoutes.Count > 0))
-                unlocks = string.Join(", ", report.UnlockedUnits) + " " + string.Join(", ", report.UnlockedRoutes);
-            UiFactory.Label("ResultUnlocks", column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.result.unlock"), unlocks));
             UiFactory.Button("ResultRepeat", column, font, Loc.Get("ui.result.repeat"), () =>
             {
                 GameLaunch.Prepare(ProfileService.Profile, routeId);
@@ -764,7 +783,9 @@ namespace Umbral.Presentation.Battle
         {
             _openSlots.Clear();
             SlotSpec[] slots = _simulation.Slots;
-            if (!string.IsNullOrEmpty(_selectedUnit) && _simulation.Phase == BattlePhase.Preparing && CanAfford(_selectedUnit))
+            bool placingHero = !string.IsNullOrEmpty(_selectedHero);
+            bool placingUnit = !string.IsNullOrEmpty(_selectedUnit) && CanAfford(_selectedUnit);
+            if (_selectedEntity < 0 && _simulation.Phase == BattlePhase.Preparing && (placingHero || placingUnit))
             {
                 for (int i = 0; i < slots.Length; i++)
                 {
@@ -775,7 +796,9 @@ namespace Umbral.Presentation.Battle
                 _world.SetSlotHighlights(_openSlots.ToArray(), true);
                 if (_openSlots.Count > 0)
                 {
-                    UnitSpecRange(out double range);
+                    double range = placingHero ? HeroRange() : 0d;
+                    if (!placingHero)
+                        UnitSpecRange(out range);
                     _world.ShowRange(_openSlots[0].X + 0.5d, _openSlots[0].Y + 0.5d, range);
                 }
                 else
@@ -830,8 +853,11 @@ namespace Umbral.Presentation.Battle
             RecruitedHero hero = TavernBook.FindHero(profile, _selectedHero);
             if (hero != null)
             {
+                UnitSpec strike = TavernBook.BattleSpec(profile, hero);
                 _info.text = HeroLabel(hero) + "\n"
                     + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.tavern.hero"), RaceName(hero.RaceId), hero.Level, TavernBook.PhysicalOf(profile, hero), TavernBook.MagicOf(profile, hero), ClassName(hero), GearName(profile, hero))
+                    + "\n" + strike.IntervalSeconds.ToString("0.##", CultureInfo.InvariantCulture) + " s · "
+                    + strike.RangeTiles.ToString("0.#", CultureInfo.InvariantCulture)
                     + "\n" + Loc.Get("ui.battle.free");
                 if (_levelLabel != null)
                     _levelLabel.text = hero.Level >= V1Math.LevelCap
@@ -1096,7 +1122,11 @@ namespace Umbral.Presentation.Battle
             if (profile.Heroes == null)
                 return;
             for (int i = 0; i < profile.Heroes.Count; i++)
-                _simulation.SetLevel("hero:" + profile.Heroes[i].Id, profile.Heroes[i].Level);
+            {
+                RecruitedHero hero = profile.Heroes[i];
+                _simulation.SetLevel("hero:" + hero.Id, hero.Level);
+                _simulation.RetuneHero("hero:" + hero.Id, TavernBook.BattleSpec(profile, hero));
+            }
         }
 
         void RefreshTeamLabels()
@@ -1429,13 +1459,13 @@ namespace Umbral.Presentation.Battle
             return string.Empty;
         }
 
-        string BodyFor(RecruitedHero hero)
+        double HeroRange()
         {
-            if (hero != null && hero.MagicBase > hero.PhysicalBase && _rosterIds.Contains("runemaster"))
-                return "runemaster";
-            if (hero != null && hero.RangeTiles >= 4d && _rosterIds.Contains("archer"))
-                return "archer";
-            return _rosterIds.Count > 0 ? _rosterIds[0] : "defender";
+            ProfileState profile = ProfileService.Profile;
+            RecruitedHero hero = TavernBook.FindHero(profile, _selectedHero);
+            if (hero == null)
+                return 0d;
+            return TavernBook.BattleSpec(profile, hero).RangeTiles;
         }
 
         static string HeroLabel(RecruitedHero hero)
