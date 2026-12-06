@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-06 08:14:43Z" end-time="2026-12-06 08:14:43Z" duration="0.062969">
+  <test-suite type="TestSuite" id="1000" name="Bastiones del Umbral" fullname="Bastiones del Umbral" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-06 08:14:43Z" end-time="2026-12-06 08:14:43Z" duration="0.062969" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1008" name="Umbral.Tests.EditMode.dll" fullname="/home/raul/games/THARVOK/Library/ScriptAssemblies/Umbral.Tests.EditMode.dll" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-06 08:14:43Z" end-time="2026-12-06 08:14:43Z" duration="0.055260" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="64204" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1009" name="Umbral" fullname="Umbral" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-06 08:14:43Z" end-time="2026-12-06 08:14:43Z" duration="0.054834" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1010" name="Tests" fullname="Umbral.Tests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-06 08:14:43Z" end-time="2026-12-06 08:14:43Z" duration="0.054734" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1011" name="EditMode" fullname="Umbral.Tests.EditMode" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-06 08:14:43Z" end-time="2026-12-06 08:14:43Z" duration="0.054588" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1003" name="Sprint0EditModeTests" fullname="Umbral.Tests.EditMode.Sprint0EditModeTests" classname="Umbral.Tests.EditMode.Sprint0EditModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-06 08:14:43Z" end-time="2026-12-06 08:14:43Z" duration="0.053567" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1007" name="MissingSprite_IsRejected" fullname="Umbral.Tests.EditMode.Sprint0EditModeTests.MissingSprite_IsRejected" methodname="MissingSprite_IsRejected" classname="Umbral.Tests.EditMode.Sprint0EditModeTests" runstate="Runnable" seed="1894785571" result="Passed" start-time="2026-12-06 08:14:43Z" end-time="2026-12-06 08:14:43Z" duration="0.025193" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1004" name="SecondsToTicks_UsesCeilingAt20Hz" fullname="Umbral.Tests.EditMode.Sprint0EditModeTests.SecondsToTicks_UsesCeilingAt20Hz" methodname="SecondsToTicks_UsesCeilingAt20Hz" classname="Umbral.Tests.EditMode.Sprint0EditModeTests" runstate="Runnable" seed="1908666679" result="Passed" start-time="2026-12-06 08:14:43Z" end-time="2026-12-06 08:14:43Z" duration="0.003266" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="SeedCatalog_IsValid" fullname="Umbral.Tests.EditMode.Sprint0EditModeTests.SeedCatalog_IsValid" methodname="SeedCatalog_IsValid" classname="Umbral.Tests.EditMode.Sprint0EditModeTests" runstate="Runnable" seed="553653776" result="Passed" start-time="2026-12-06 08:14:43Z" end-time="2026-12-06 08:14:43Z" duration="0.008674" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="SlotOnPath_IsRejected" fullname="Umbral.Tests.EditMode.Sprint0EditModeTests.SlotOnPath_IsRejected" methodname="SlotOnPath_IsRejected" classname="Umbral.Tests.EditMode.Sprint0EditModeTests" runstate="Runnable" seed="1847602705" result="Passed" start-time="2026-12-06 08:14:43Z" end-time="2026-12-06 08:14:43Z" duration="0.004224" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: /home/raul/.config/unity3d/DefaultCompany/Bastiones del Umbral/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

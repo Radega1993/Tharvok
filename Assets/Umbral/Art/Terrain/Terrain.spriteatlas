@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Terrain
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 2
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: f857a71b6b100572ab96f3379c154c79, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - bbcda1a1a21a78642812001aa5d2cc4b: 5634026908348037240
+    - deb2f5c1345a0ec58a0c093f37a06a1a: 5725184139431673129
+    - 41f5f4e1d7c349f18aad1e065b030605: -6265054668056534801
+    - ba3bf20375acdae268185d3099870a15: 5251734906795025119
+    - 25273b43d67da7a80986024e9b90495b: -1163504838602118676
+    - 8f6c6914d42fe7070b55da729dcf93f4: -5113850848988359095
+    - 9ed53444f9220dd1d8034386a6a5059f: -8667466294985060184
+    - c70cff878b0ba030aa982a3a936c1d67: 1921053324792869636
+    - cbcf2a7ad06fafb37a91382f79e8b798: 8509550459451208454
+    - 0c25f68ba13340f3f93eb427b760412f: -2182124076254010665
+    - fb41ba0f265f276af95d8211d893039e: 7932798033344189819
+    - 3b89075fa1a6a82588fa47ad657eb8f6: 1722161700555090276
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 5634026908348037240, guid: bbcda1a1a21a78642812001aa5d2cc4b, type: 3}
+  - {fileID: 5725184139431673129, guid: deb2f5c1345a0ec58a0c093f37a06a1a, type: 3}
+  - {fileID: -6265054668056534801, guid: 41f5f4e1d7c349f18aad1e065b030605, type: 3}
+  - {fileID: 5251734906795025119, guid: ba3bf20375acdae268185d3099870a15, type: 3}
+  - {fileID: -1163504838602118676, guid: 25273b43d67da7a80986024e9b90495b, type: 3}
+  - {fileID: -5113850848988359095, guid: 8f6c6914d42fe7070b55da729dcf93f4, type: 3}
+  - {fileID: -8667466294985060184, guid: 9ed53444f9220dd1d8034386a6a5059f, type: 3}
+  - {fileID: 1921053324792869636, guid: c70cff878b0ba030aa982a3a936c1d67, type: 3}
+  - {fileID: 8509550459451208454, guid: cbcf2a7ad06fafb37a91382f79e8b798, type: 3}
+  - {fileID: -2182124076254010665, guid: 0c25f68ba13340f3f93eb427b760412f, type: 3}
+  - {fileID: 7932798033344189819, guid: fb41ba0f265f276af95d8211d893039e, type: 3}
+  - {fileID: 1722161700555090276, guid: 3b89075fa1a6a82588fa47ad657eb8f6, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - dirt_0
+  - stone_0
+  - bridge_0
+  - snow_0
+  - crate_0
+  - platform_0
+  - tree_0
+  - gate_0
+  - water_0
+  - rock_0
+  - grass_0
+  - ash_0
+  m_RenderDataMap: {}
+  m_Tag: Terrain
+  m_IsVariant: 0

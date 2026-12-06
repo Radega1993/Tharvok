@@ -1,0 +1,24 @@
+{
+    "name": "Umbral.Tests.EditMode",
+    "rootNamespace": "Umbral.Tests.EditMode",
+    "references": [
+        "Umbral.Domain",
+        "Umbral.Application"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "noEngineReferences": false
+}

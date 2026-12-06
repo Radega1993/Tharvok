@@ -1,0 +1,170 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af39d26f9062663a7b508889ad30666b, type: 3}
+  m_Name: UmbralAssetCatalog
+  m_EditorClassIdentifier: Umbral.Infrastructure::Umbral.Infrastructure.UnityAdapters.UmbralAssetCatalog
+  Units:
+  - Id: alchemist
+    Sprite: {fileID: -6804017256180395445, guid: 0a074e5798fca44548b463d2aace22d9, type: 3}
+  - Id: archer
+    Sprite: {fileID: 5731584507761909605, guid: edee51bc2b64129c9b852d65579af1cd, type: 3}
+  - Id: bard
+    Sprite: {fileID: 4506250295028507687, guid: 63fc818b15a1fcb71829c1fb690d96e9, type: 3}
+  - Id: cleric
+    Sprite: {fileID: -4249693664008208716, guid: 21dd670efde4863e9a44fb8b8ced2886, type: 3}
+  - Id: defender
+    Sprite: {fileID: 5584429289272126256, guid: 7800a4e372fa5ff9cbe292ddf0fd323a, type: 3}
+  - Id: gnoll
+    Sprite: {fileID: 7729220042509911474, guid: 4ddb30dc4cfbdbff180377b67c14116d, type: 3}
+  - Id: groshak
+    Sprite: {fileID: -1939902212351353435, guid: ccbac2602577d7414aab856c194cb1a9, type: 3}
+  - Id: korax
+    Sprite: {fileID: 6896976805999716970, guid: 5de6a09f141523609b44eb5039735c14, type: 3}
+  - Id: lincer
+    Sprite: {fileID: 6827626006604759460, guid: 8b5831be2c97f3f709361588664a040e, type: 3}
+  - Id: necromancer
+    Sprite: {fileID: -4412621582066746438, guid: 393c90799d94c731583e43011f612b5f, type: 3}
+  - Id: orc
+    Sprite: {fileID: 6362832775884612094, guid: f864e7c2850fdbdd1ac062a6a0a964f0, type: 3}
+  - Id: runemage
+    Sprite: {fileID: -459674218929885400, guid: 35fe2d1d10affd3ef95a2c9b7aeef628, type: 3}
+  Enemies:
+  - Id: armored
+    Sprite: {fileID: 8700386441075560287, guid: 21ff158063f1baeaca8c9159587ebc96, type: 3}
+  - Id: chieftain
+    Sprite: {fileID: -4820681734253145387, guid: 1cc25eee48cc148188b36434aab07857, type: 3}
+  - Id: harpy
+    Sprite: {fileID: -9169546244495886031, guid: ff2a3c2bfcd70f4a2a88816d0931f8b9, type: 3}
+  - Id: raider
+    Sprite: {fileID: -4452720083817423774, guid: 44e84f430139dc3139452810064d272e, type: 3}
+  - Id: runner
+    Sprite: {fileID: -8140262817803833006, guid: 4c0e4627b88ae4d0db54d7e16c348da6, type: 3}
+  - Id: siege
+    Sprite: {fileID: 6142054865101618618, guid: 99cefef3f111d974cb4e933be27475b1, type: 3}
+  - Id: wraith
+    Sprite: {fileID: -4296232503009417066, guid: 9fbec9b5c7c1624f088144881105b892, type: 3}
+  Terrain:
+  - Id: ash
+    Sprite: {fileID: 1722161700555090276, guid: 3b89075fa1a6a82588fa47ad657eb8f6, type: 3}
+  - Id: bridge
+    Sprite: {fileID: -6265054668056534801, guid: 41f5f4e1d7c349f18aad1e065b030605, type: 3}
+  - Id: crate
+    Sprite: {fileID: -1163504838602118676, guid: 25273b43d67da7a80986024e9b90495b, type: 3}
+  - Id: dirt
+    Sprite: {fileID: 5634026908348037240, guid: bbcda1a1a21a78642812001aa5d2cc4b, type: 3}
+  - Id: gate
+    Sprite: {fileID: 1921053324792869636, guid: c70cff878b0ba030aa982a3a936c1d67, type: 3}
+  - Id: grass
+    Sprite: {fileID: 7932798033344189819, guid: fb41ba0f265f276af95d8211d893039e, type: 3}
+  - Id: platform
+    Sprite: {fileID: -5113850848988359095, guid: 8f6c6914d42fe7070b55da729dcf93f4, type: 3}
+  - Id: rock
+    Sprite: {fileID: -2182124076254010665, guid: 0c25f68ba13340f3f93eb427b760412f, type: 3}
+  - Id: snow
+    Sprite: {fileID: 5251734906795025119, guid: ba3bf20375acdae268185d3099870a15, type: 3}
+  - Id: stone
+    Sprite: {fileID: 5725184139431673129, guid: deb2f5c1345a0ec58a0c093f37a06a1a, type: 3}
+  - Id: tree
+    Sprite: {fileID: -8667466294985060184, guid: 9ed53444f9220dd1d8034386a6a5059f, type: 3}
+  - Id: water
+    Sprite: {fileID: 8509550459451208454, guid: cbcf2a7ad06fafb37a91382f79e8b798, type: 3}
+  Ui:
+  - Id: _panel
+    Sprite: {fileID: 3231871937188145674, guid: 90e9a87d66118083193f87314066c7ee, type: 3}
+  - Id: air
+    Sprite: {fileID: 4311277859609562655, guid: f89f725365fa530b3a983ecf220b9143, type: 3}
+  - Id: armor
+    Sprite: {fileID: -1128947775675819744, guid: facd8fe393b8aa32eb6b2e3c046938a3, type: 3}
+  - Id: attack
+    Sprite: {fileID: 827538889749247048, guid: b182662cd2082e5b9a7836363dc24754, type: 3}
+  - Id: back
+    Sprite: {fileID: -4571828015118065507, guid: 692f1a6b78fe3e71d9a74c862a1d23c8, type: 3}
+  - Id: check
+    Sprite: {fileID: 5371412345509669250, guid: 0f7beb53719f92d3dbe7076705e05dc6, type: 3}
+  - Id: double
+    Sprite: {fileID: 2866908807950053937, guid: d05341ca9d0878ed2aa85fb22c6a69fe, type: 3}
+  - Id: gold
+    Sprite: {fileID: -6301429047446442448, guid: 06a5722e5bf84400583b5678dd5bf9dd, type: 3}
+  - Id: health
+    Sprite: {fileID: -5185649437945853404, guid: 45003b5007e1ea12b9e7bfb84630aeba, type: 3}
+  - Id: lock
+    Sprite: {fileID: -7670485267309540912, guid: de706c63bd2cac76f9765973aa3bf9cc, type: 3}
+  - Id: magic
+    Sprite: {fileID: -2256524004051076624, guid: bbc306ac633ed8bf78eccb769732f865, type: 3}
+  - Id: pause
+    Sprite: {fileID: -8878088185706026076, guid: 7f841cd9a2c91c903a1aa8880afc137a, type: 3}
+  - Id: play
+    Sprite: {fileID: 3794550611322748858, guid: 14da02033a74505399b7b58edf5ee31c, type: 3}
+  - Id: range
+    Sprite: {fileID: -360538525503843100, guid: e321144fa4b666bec8242d8d6e545fee, type: 3}
+  - Id: sell
+    Sprite: {fileID: -8459898597398048846, guid: 4ea69d21ecf6d3ac7a695b082292b24c, type: 3}
+  - Id: settings
+    Sprite: {fileID: -3358933203163112000, guid: 905fc7d177aae1c3db3023010ea5dcd8, type: 3}
+  - Id: shield
+    Sprite: {fileID: 2389193319765324094, guid: de223e77473776ebea2aace3dc5e739d, type: 3}
+  - Id: slow
+    Sprite: {fileID: 736825603353018495, guid: c404da7be1974d238b27069545def1f3, type: 3}
+  - Id: speed
+    Sprite: {fileID: -9083362998159298969, guid: bd56d62e10ce0e377b1ab4927cc9ef9e, type: 3}
+  - Id: star
+    Sprite: {fileID: 4815476061570213978, guid: e9f74306d7710c41b8840f06678f5fd7, type: 3}
+  - Id: upgrade
+    Sprite: {fileID: 6187921338879160427, guid: 9d0befeb483219aad8693c84be1e72a9, type: 3}
+  Fx:
+  - Id: aura
+    Sprite: {fileID: 8101814991177344531, guid: bdbeacab8f1443744afcb9673640e92f, type: 3}
+  - Id: impact
+    Sprite: {fileID: 3439832132484978033, guid: 8ddb7ef1d54093af1901572502bbac05, type: 3}
+  - Id: projectile
+    Sprite: {fileID: 105169053199506356, guid: c95c1e2717c38c041a957cab226e1dfb, type: 3}
+  - Id: target
+    Sprite: {fileID: -3561148701943319872, guid: 1691063c8ce9a42c1bfd2c24db1c2127, type: 3}
+  Portraits:
+  - Id: 01-k-rax
+    Sprite: {fileID: 317925164826186513, guid: 7daadebc60d6c773598801794ff517f9, type: 3}
+  - Id: 02-lincer
+    Sprite: {fileID: -7546687892987295388, guid: fd5ec6939abacade9a6cfeefff8a47be, type: 3}
+  - Id: 03-enano
+    Sprite: {fileID: 1351640892877643356, guid: 35ae865b4bee11d31b9bf4db7bdc233f, type: 3}
+  - Id: 04-gnoll
+    Sprite: {fileID: 5441879403901522379, guid: 0fb9af10531bc23b0941e637f7034561, type: 3}
+  - Id: 05-draxxis
+    Sprite: {fileID: -1871781191351492774, guid: e5c04a3c608a7d518b6fc161c8bec71a, type: 3}
+  - Id: 07-elfo
+    Sprite: {fileID: -4269257969079060881, guid: 105c95244d2c66ae6924c3b163aea5d5, type: 3}
+  - Id: 08-groshak
+    Sprite: {fileID: 3748175421755167561, guid: 15d57a1d3d55b0d06988cd4f127cd5e7, type: 3}
+  - Id: 09-orco
+    Sprite: {fileID: 9186178572548569697, guid: e605bf59fca2902c0a09382ded127724, type: 3}
+  - Id: 10-goblin
+    Sprite: {fileID: 8455897285950231174, guid: ed1704d0bed7496898dfa584dcc58d3b, type: 3}
+  - Id: 11-humano
+    Sprite: {fileID: 6232360450947758532, guid: 9e5081db48c464890be5d6704e452267, type: 3}
+  Audio:
+  - Id: click
+    Clip: {fileID: 8300000, guid: fe7637440647a8a0e847ecdc9f609b9c, type: 3}
+  - Id: defeat
+    Clip: {fileID: 8300000, guid: e3c4a261fe31a5f4e807a81f80e2500f, type: 3}
+  - Id: hit
+    Clip: {fileID: 8300000, guid: a87ca04bf8f705b2ba078f982ba74505, type: 3}
+  - Id: kill
+    Clip: {fileID: 8300000, guid: 5a1d082bd7c648a1ea831b050a953c3a, type: 3}
+  - Id: place
+    Clip: {fileID: 8300000, guid: 489ba771298d4ae20a3eb07f8faacbe4, type: 3}
+  - Id: upgrade
+    Clip: {fileID: 8300000, guid: 23c88cc8175b0a486a25c1c27f6dc578, type: 3}
+  - Id: victory
+    Clip: {fileID: 8300000, guid: 2337d3f499c47becb8cb2f00c4938716, type: 3}
+  - Id: wave
+    Clip: {fileID: 8300000, guid: 2b27875c00d3fd1b49bde542a843c448, type: 3}
+  Placeholder: {fileID: 3231871937188145674, guid: 90e9a87d66118083193f87314066c7ee, type: 3}

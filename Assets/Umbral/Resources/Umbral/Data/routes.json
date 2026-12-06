@@ -1,0 +1,1651 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "pass",
+      "name": "Paso de la Vigilia",
+      "routeIndex": 0,
+      "width": 20,
+      "height": 12,
+      "terrain": "grass",
+      "path": [
+        {
+          "x": 0,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 8
+        },
+        {
+          "x": 12,
+          "y": 8
+        },
+        {
+          "x": 12,
+          "y": 4
+        },
+        {
+          "x": 19,
+          "y": 4
+        }
+      ],
+      "slots": [
+        {
+          "x": 2,
+          "y": 2,
+          "id": "p01"
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "id": "p02"
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "id": "p03"
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "id": "p04"
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "id": "p05"
+        },
+        {
+          "x": 13,
+          "y": 7,
+          "id": "p06"
+        },
+        {
+          "x": 14,
+          "y": 3,
+          "id": "p07"
+        },
+        {
+          "x": 17,
+          "y": 5,
+          "id": "p08"
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "id": "p09"
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "id": "p10"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "hpMultiplier": 1.0,
+          "clearGold": 17,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 3,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "hpMultiplier": 1.012,
+          "clearGold": 19,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 4,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "hpMultiplier": 1.024,
+          "clearGold": 21,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 4,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "hpMultiplier": 1.036,
+          "clearGold": 23,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 5,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "hpMultiplier": 1.048,
+          "clearGold": 25,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 5,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 1,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "hpMultiplier": 1.06,
+          "clearGold": 27,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 6,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 1,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "hpMultiplier": 1.072,
+          "clearGold": 29,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 6,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 1,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 2,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "hpMultiplier": 1.084,
+          "clearGold": 31,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 7,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 2,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 1,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 2,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "hpMultiplier": 1.096,
+          "clearGold": 33,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 7,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 1,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 2,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 2,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "hpMultiplier": 0.58,
+          "clearGold": 35,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 8,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 2,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 2,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 2,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            },
+            {
+              "enemyId": "chieftain",
+              "count": 1,
+              "intervalSeconds": 1,
+              "startSeconds": 12
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "hpMultiplier": 1.12,
+          "clearGold": 37,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 8,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 2,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 2,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 2,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            }
+          ]
+        },
+        {
+          "number": 12,
+          "hpMultiplier": 1.132,
+          "clearGold": 39,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 9,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 2,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 3,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 3,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            }
+          ]
+        },
+        {
+          "number": 13,
+          "hpMultiplier": 1.144,
+          "clearGold": 41,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 9,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 2,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 3,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 3,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            }
+          ]
+        },
+        {
+          "number": 14,
+          "hpMultiplier": 1.156,
+          "clearGold": 43,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 10,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 2,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 3,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 3,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            }
+          ]
+        },
+        {
+          "number": 15,
+          "hpMultiplier": 0.68,
+          "clearGold": 45,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 10,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 2,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 3,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 3,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            },
+            {
+              "enemyId": "chieftain",
+              "count": 1,
+              "intervalSeconds": 1,
+              "startSeconds": 12
+            }
+          ]
+        }
+      ],
+      "startingGold": 220,
+      "baseHp": 20,
+      "maxDeployed": 8,
+      "maxRoster": 6,
+      "unlockAfterRoute": 0
+    },
+    {
+      "id": "forest",
+      "name": "Bosque del Fanal",
+      "routeIndex": 1,
+      "width": 20,
+      "height": 12,
+      "terrain": "grass",
+      "path": [
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 4,
+          "y": 8
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 9,
+          "y": 2
+        },
+        {
+          "x": 9,
+          "y": 9
+        },
+        {
+          "x": 15,
+          "y": 9
+        },
+        {
+          "x": 15,
+          "y": 5
+        },
+        {
+          "x": 19,
+          "y": 5
+        }
+      ],
+      "slots": [
+        {
+          "x": 2,
+          "y": 7,
+          "id": "p01"
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "id": "p02"
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "id": "p03"
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "id": "p04"
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "id": "p05"
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "id": "p06"
+        },
+        {
+          "x": 12,
+          "y": 8,
+          "id": "p07"
+        },
+        {
+          "x": 14,
+          "y": 7,
+          "id": "p08"
+        },
+        {
+          "x": 16,
+          "y": 4,
+          "id": "p09"
+        },
+        {
+          "x": 18,
+          "y": 6,
+          "id": "p10"
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "id": "p11"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "hpMultiplier": 1.12,
+          "clearGold": 17,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 8,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "hpMultiplier": 1.155,
+          "clearGold": 19,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 9,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "hpMultiplier": 1.19,
+          "clearGold": 21,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 10,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "hpMultiplier": 1.225,
+          "clearGold": 23,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 11,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "hpMultiplier": 1.26,
+          "clearGold": 25,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 12,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 3,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "hpMultiplier": 1.295,
+          "clearGold": 27,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 13,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 3,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "hpMultiplier": 1.33,
+          "clearGold": 29,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 14,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 3,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 3,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "hpMultiplier": 1.365,
+          "clearGold": 31,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 15,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 3,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 4,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "hpMultiplier": 1.4,
+          "clearGold": 33,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 16,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 5,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 3,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 4,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 5,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "hpMultiplier": 1.435,
+          "clearGold": 35,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 17,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 5,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 4,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 4,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 5,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            },
+            {
+              "enemyId": "chieftain",
+              "count": 1,
+              "intervalSeconds": 1,
+              "startSeconds": 12
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "hpMultiplier": 1.47,
+          "clearGold": 37,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 18,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 5,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 4,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 4,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 5,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            }
+          ]
+        },
+        {
+          "number": 12,
+          "hpMultiplier": 1.505,
+          "clearGold": 39,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 19,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 6,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 4,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 5,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 6,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            }
+          ]
+        },
+        {
+          "number": 13,
+          "hpMultiplier": 1.54,
+          "clearGold": 41,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 20,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 6,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 4,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 5,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 6,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            }
+          ]
+        },
+        {
+          "number": 14,
+          "hpMultiplier": 1.575,
+          "clearGold": 43,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 21,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 6,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 4,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 5,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 6,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            }
+          ]
+        },
+        {
+          "number": 15,
+          "hpMultiplier": 1.61,
+          "clearGold": 45,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 22,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 7,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 5,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 5,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 6,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            },
+            {
+              "enemyId": "chieftain",
+              "count": 1,
+              "intervalSeconds": 1,
+              "startSeconds": 12
+            }
+          ]
+        }
+      ],
+      "startingGold": 240,
+      "baseHp": 20,
+      "maxDeployed": 8,
+      "maxRoster": 6,
+      "unlockAfterRoute": 1
+    },
+    {
+      "id": "ridge",
+      "name": "Cornisa de Basalto",
+      "routeIndex": 2,
+      "width": 20,
+      "height": 12,
+      "terrain": "ash",
+      "path": [
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 7,
+          "y": 2
+        },
+        {
+          "x": 7,
+          "y": 9
+        },
+        {
+          "x": 11,
+          "y": 9
+        },
+        {
+          "x": 11,
+          "y": 2
+        },
+        {
+          "x": 16,
+          "y": 2
+        },
+        {
+          "x": 16,
+          "y": 7
+        },
+        {
+          "x": 19,
+          "y": 7
+        }
+      ],
+      "slots": [
+        {
+          "x": 3,
+          "y": 3,
+          "id": "p01"
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "id": "p02"
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "id": "p03"
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "id": "p04"
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "id": "p05"
+        },
+        {
+          "x": 10,
+          "y": 5,
+          "id": "p06"
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "id": "p07"
+        },
+        {
+          "x": 14,
+          "y": 3,
+          "id": "p08"
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "id": "p09"
+        },
+        {
+          "x": 18,
+          "y": 6,
+          "id": "p10"
+        },
+        {
+          "x": 13,
+          "y": 8,
+          "id": "p11"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "hpMultiplier": 1.24,
+          "clearGold": 17,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 10,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "hpMultiplier": 1.275,
+          "clearGold": 19,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 11,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "hpMultiplier": 1.31,
+          "clearGold": 21,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 12,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "hpMultiplier": 1.345,
+          "clearGold": 23,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 13,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "hpMultiplier": 1.38,
+          "clearGold": 25,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 14,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 3,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 4,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "hpMultiplier": 1.415,
+          "clearGold": 27,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 15,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 4,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "hpMultiplier": 1.45,
+          "clearGold": 29,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 16,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 4,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 3,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "hpMultiplier": 1.485,
+          "clearGold": 31,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 17,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 4,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 4,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 4,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "hpMultiplier": 1.52,
+          "clearGold": 33,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 18,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 5,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 4,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 4,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 6,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "hpMultiplier": 1.555,
+          "clearGold": 35,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 19,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 5,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 5,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 4,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 6,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            },
+            {
+              "enemyId": "chieftain",
+              "count": 1,
+              "intervalSeconds": 1,
+              "startSeconds": 12
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "hpMultiplier": 1.59,
+          "clearGold": 37,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 20,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 5,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 5,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 4,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 6,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            }
+          ]
+        },
+        {
+          "number": 12,
+          "hpMultiplier": 1.625,
+          "clearGold": 39,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 21,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 6,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 5,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 5,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 7,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            }
+          ]
+        },
+        {
+          "number": 13,
+          "hpMultiplier": 1.66,
+          "clearGold": 41,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 22,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 6,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 5,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 5,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 7,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            }
+          ]
+        },
+        {
+          "number": 14,
+          "hpMultiplier": 1.695,
+          "clearGold": 43,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 23,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 6,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 5,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 5,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 7,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            }
+          ]
+        },
+        {
+          "number": 15,
+          "hpMultiplier": 1.73,
+          "clearGold": 45,
+          "groups": [
+            {
+              "enemyId": "raider",
+              "count": 24,
+              "intervalSeconds": 0.72,
+              "startSeconds": 0
+            },
+            {
+              "enemyId": "runner",
+              "count": 7,
+              "intervalSeconds": 0.55,
+              "startSeconds": 3
+            },
+            {
+              "enemyId": "armored",
+              "count": 6,
+              "intervalSeconds": 1,
+              "startSeconds": 5
+            },
+            {
+              "enemyId": "harpy",
+              "count": 5,
+              "intervalSeconds": 0.85,
+              "startSeconds": 7
+            },
+            {
+              "enemyId": "wraith",
+              "count": 7,
+              "intervalSeconds": 0.85,
+              "startSeconds": 9
+            },
+            {
+              "enemyId": "siege",
+              "count": 1,
+              "intervalSeconds": 1,
+              "startSeconds": 12
+            }
+          ]
+        }
+      ],
+      "startingGold": 260,
+      "baseHp": 20,
+      "maxDeployed": 8,
+      "maxRoster": 6,
+      "unlockAfterRoute": 2
+    }
+  ]
+}

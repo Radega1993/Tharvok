@@ -1,0 +1,13 @@
+# BASTIONES DEL UMBRAL — instrucciones permanentes
+- Proyecto nuevo e independiente en el universo Gol’wark. No modificar KARVETH/WARPAZ, no copiar código o assets de otros juegos.
+- Idioma de UI español (localization keys; preparar inglés), código C# en inglés, documentos español.
+- Antes de modificar: leer README, Docs/GDD.md, Docs/ARQUITECTURA.md, Docs/SPRINTS_QA.md, datos JSON y el estado Git. Verificar Unity y MCP conectado al proyecto correcto.
+- No borrar/recrear escenas o prefabs existentes sin necesidad. Mantener GUIDs/meta; no inventar tool names ni resultados de MCP. No tocar archivos fuera del repo.
+- Un sprint cada vez; commits pequeños reversibles solo cuando usuario lo solicite. En cada fase emitir verificación real con consola, pruebas y capturas. No declarar PASS si no se ejecutó.
+- Domain puro C# noEngineReferences=true; sin MonoBehaviour, UnityEngine, Resources, Time, GameObject o PlayerPrefs. Application orquesta, Infrastructure persiste/carga, Presentation hace composición.
+- Simulación de paso fijo determinista a 20 Hz (seed explícita); no usar Unity Random, físicas como fuente de reglas, ni deltaTime variable en Domain. IDs estables, no nombres como claves. No asignar reglas TCG a este juego.
+- Todos los datos externos validados; los JSON incluidos son semilla editable. Nunca interpretar texto de reglas TCG como lógica.
+- Entradas con Input System y uGUI. La misma lógica y contenido en Windows/Linux/Android/iOS. Diseño landscape, safe area, touch sin hover obligatorio, targets táctiles >=48 dp equivalentes; no desktop-only.
+- Cero servicios externos/VPS, pagos, multijugador, publicidad o telemetría de red en MVP. Guardado local versionado, atómico y recuperable; accesibilidad, mute y pausa.
+- No añadir plugins, paquetes, dependencias de pago, secretos o assets no autorizados. Documentar versiones. Nunca modificar perfiles de firma o publicar sin autorización.
+- Si MCP no ofrece una acción, usar Editor scripts / batchmode del editor instalado. No inventar ni simular tests. Reportar bloqueos y avanzar en tareas independientes.

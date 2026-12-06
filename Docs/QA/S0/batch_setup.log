@@ -1,0 +1,976 @@
+Unity Editor version:    6000.3.20f1 (c9ba695d4f07)
+Branch:                  6000.3/staging
+Build type:              Release
+Batch mode:              YES
+System name:             Linux
+Distro version:          #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026
+Kernel version:          7.0.0-44-generic
+Architecture:            x86_64
+Window Protocol:         Wayland (XWayland)
+Available memory:        30721 MB
+Date:                    2026-12-06T08:13:49Z
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Initialize udev device monitor.
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-raul" at "2026-12-06T08:13:49.262958Z"
+[SignatureVerifier] Application signature verification not supported on this platform.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              f26c079fd7e94f61b8bc3c6499747208
+  Correlation Id:          598ace6b3edc29e2cf0276336a077ab3
+  External correlation Id: 8998866482427117506
+  Machine Id:              7GkAsJndJYmhyJ4CEo6nwcD8n+U=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-raul" (connect: 0.00s, validation: 0.00s, handshake: 0.00s)
+
+COMMAND LINE ARGUMENTS:
+/home/raul/Unity/Hub/Editor/6000.3.20f1/Editor/Unity
+-batchmode
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-raul-notifications" at "2026-12-06T08:13:49.26675Z"
+-nographics
+-projectPath
+/home/raul/games/THARVOK
+-executeMethod
+Umbral.EditorTools.UmbralProjectSetup.RunBatch
+-logFile
+/home/raul/games/THARVOK/Docs/QA/S0/batch_setup.log
+-quit
+[Licensing::Module] Error: Access token is unavailable; failed to update
+Successfully changed project path to: /home/raul/games/THARVOK
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 20066208177604-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+/home/raul/games/THARVOK
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.01s
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [136606379535744]  Target information:
+
+Player connection [136606379535744]  * "[IP] 192.168.1.144 [Port] 55504 [Flags] 2 [Guid] 1553223658 [EditorId] 1553223658 [Version] 1048832 [Id] LinuxEditor(16,192.168.1.144) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+
+Player connection [136606379535744]  * "[IP] 192.168.1.142 [Port] 55504 [Flags] 2 [Guid] 1553223658 [EditorId] 1553223658 [Version] 1048832 [Id] LinuxEditor(16,192.168.1.144) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+
+Player connection [136606379535744]  * "[IP] 172.29.0.1 [Port] 55504 [Flags] 2 [Guid] 1553223658 [EditorId] 1553223658 [Version] 1048832 [Id] LinuxEditor(16,192.168.1.144) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+
+Player connection [136606379535744]  * "[IP] 172.31.0.1 [Port] 55504 [Flags] 2 [Guid] 1553223658 [EditorId] 1553223658 [Version] 1048832 [Id] LinuxEditor(16,192.168.1.144) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+
+Player connection [136606379535744]  * "[IP] 172.17.0.1 [Port] 55504 [Flags] 2 [Guid] 1553223658 [EditorId] 1553223658 [Version] 1048832 [Id] LinuxEditor(16,192.168.1.144) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+
+Player connection [136606379535744]  * "[IP] 192.168.32.1 [Port] 55504 [Flags] 2 [Guid] 1553223658 [EditorId] 1553223658 [Version] 1048832 [Id] LinuxEditor(16,192.168.1.144) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+
+Player connection [136606379535744]  * "[IP] 172.19.0.1 [Port] 55504 [Flags] 2 [Guid] 1553223658 [EditorId] 1553223658 [Version] 1048832 [Id] LinuxEditor(16,192.168.1.144) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+
+Player connection [136606379535744]  * "[IP] 192.168.160.1 [Port] 55504 [Flags] 2 [Guid] 1553223658 [EditorId] 1553223658 [Version] 1048832 [Id] LinuxEditor(16,192.168.1.144) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+
+Player connection [136606379535744]  * "[IP] 192.168.144.1 [Port] 55504 [Flags] 2 [Guid] 1553223658 [EditorId] 1553223658 [Version] 1048832 [Id] LinuxEditor(16,192.168.1.144) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+
+Player connection [136606379535744]  * "[IP] 172.24.0.1 [Port] 55504 [Flags] 2 [Guid] 1553223658 [EditorId] 1553223658 [Version] 1048832 [Id] LinuxEditor(16,192.168.1.144) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+
+Player connection [136606379535744] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [136606379535744] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-63005" after 0.3 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Artifact Garbage Collection - Removed 1 unused hashed content files
+Refreshing native plugins compatible for Editor in 0.93 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 6000.3.20f1 (c9ba695d4f07)
+[Subsystems] Discovering subsystems at path /home/raul/Unity/Hub/Editor/6000.3.20f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path /home/raul/games/THARVOK/Assets
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Initialize mono
+Mono path[0] = '/home/raul/Unity/Hub/Editor/6000.3.20f1/Editor/Data/Managed'
+Mono path[1] = '/home/raul/Unity/Hub/Editor/6000.3.20f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-linux'
+Mono config path = '/home/raul/Unity/Hub/Editor/6000.3.20f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56005
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: /home/raul/Unity/Hub/Editor/6000.3.20f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: /home/raul/Unity/Hub/Editor/6000.3.20f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Register platform support module: /home/raul/Unity/Hub/Editor/6000.3.20f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport/UnityEditor.LinuxStandalone.Extensions.dll
+Registered in 0.003269 seconds.
+- Loaded All Assemblies, in  0.539 seconds
+Native extension for LinuxStandalone target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+[Licensing::Client] Successfully resolved entitlement details
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  2.893 seconds
+Domain Reload Profiling: 3431ms
+	BeginReloadAssembly (160ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (12ms)
+	RebuildCommonClasses (59ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (80ms)
+	LoadAllAssembliesAndSetupDomain (227ms)
+		LoadAssemblies (148ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (221ms)
+			TypeCache.Refresh (219ms)
+				TypeCache.ScanAssembly (202ms)
+			BuildScriptInfoCaches (0ms)
+			ResolveRequiredComponents (1ms)
+	FinalizeReload (2894ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (2839ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (59ms)
+			SetLoadedEditorAssemblies (5ms)
+			BeforeProcessingInitializeOnLoad (91ms)
+			ProcessInitializeOnLoadAttributes (165ms)
+			ProcessInitializeOnLoadMethodAttributes (2519ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 67 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.2d.animation@13.0.5 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.2d.animation@5d1ab6c077e2)
+    com.unity.2d.aseprite@3.0.2 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.2d.aseprite@20edb5643ab5)
+    com.unity.2d.psdimporter@12.0.2 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.2d.psdimporter@f207d91d598d)
+    com.unity.2d.spriteshape@13.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.2d.spriteshape@0738bab11647)
+    com.unity.2d.tilemap.extras@6.0.2 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.2d.tilemap.extras@4c5cdf9da5f3)
+    com.unity.2d.tooling@1.0.3 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.2d.tooling@127d960d4dc1)
+    com.unity.collab-proxy@2.12.4 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.collab-proxy@0b1559bcd34e)
+    com.unity.ide.rider@3.0.40 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.ide.rider@e4950c6d131b)
+    com.unity.ide.visualstudio@2.0.26 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.19.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.inputsystem@21a28c3a6c83)
+    com.unity.timeline@1.8.12 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.timeline@8cd8509afae5)
+    com.unity.visualscripting@1.9.11 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.visualscripting@8bed5ad90189)
+    com.unity.2d.common@12.0.3 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.2d.common@2af7c9b44b5c)
+    com.unity.mathematics@1.3.3 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.mathematics@19a9377c4ffa)
+    com.unity.collections@2.6.6 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.collections@9796e5ee0d9e)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.searcher@4.9.4 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.searcher@d45a78918735)
+    com.unity.burst@1.8.29 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.burst@6bb9aca3ef38)
+    com.unity.nuget.mono-cecil@1.11.6 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.test-framework.performance@3.5.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.test-framework.performance@8b56083ec0f0)
+  Built-in packages:
+    com.unity.2d.sprite@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.2d.sprite@73849065abf4)
+    com.unity.2d.tilemap@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.2d.tilemap@8408a42479ba)
+    com.unity.multiplayer.center@1.0.1 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.multiplayer.center@53ad5a5c2bfb)
+    com.unity.render-pipelines.universal@17.3.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.render-pipelines.universal@25dc82fa87d3)
+    com.unity.test-framework@1.6.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.test-framework@0bd5c5194236)
+    com.unity.ugui@2.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.ugui@5e3c170cdd2e)
+    com.unity.modules.accessibility@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.physics2d)
+    com.unity.modules.screencapture@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.terrainphysics)
+    com.unity.modules.tilemap@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.tilemap)
+    com.unity.modules.ui@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.video)
+    com.unity.modules.vr@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.vr)
+    com.unity.modules.wind@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.0.5 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.ext.nunit@ec2d0043d6fc)
+    com.unity.render-pipelines.core@17.3.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.render-pipelines.core@11fc77efc310)
+    com.unity.shadergraph@17.3.0 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.shadergraph@1e99c239931b)
+    com.unity.render-pipelines.universal-config@17.0.3 (location: /home/raul/games/THARVOK/Library/PackageCache/com.unity.render-pipelines.universal-config@dbe3fd082d8f)
+  Git packages:
+    com.coplaydev.unity-mcp@https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main (location: /home/raul/games/THARVOK/Library/PackageCache/com.coplaydev.unity-mcp@4384f8b518e8)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://unix:/tmp/ilpp.sock-877d9f752c6c7010c8b36cee9bf497f6
+[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/raul/games/THARVOK/
+[40m[32minfo[39m[22m[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc -
+[40m[32minfo[39m[22m[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+[40m[32minfo[39m[22m[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+[40m[32minfo[39m[22m[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc - - 200 - application/grpc 43.5130ms
+Starting: /home/raul/Unity/Hub/Editor/6000.3.20f1/Editor/Data/Tools/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/2400b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: /home/raul/games/THARVOK
+DisplayProgressbar: Compiling Scripts
+[40m[32minfo[39m[22m[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc -
+[40m[32minfo[39m[22m[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+[40m[1m[33mwarn[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "/home/raul/Unity/Hub/Editor/6000.3.20f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "/home/raul/Unity/Hub/Editor/6000.3.20f1/Editor/Data/NetStandard/Extensions/2.0.0/System.Runtime.InteropServices.WindowsRuntime.dll"
+[40m[1m[33mwarn[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "/home/raul/Unity/Hub/Editor/6000.3.20f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.ComponentModel.Composition.dll" in favor of "/home/raul/Unity/Hub/Editor/6000.3.20f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.ComponentModel.Composition.dll"
+[40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Burst.Cecil, Version=0.11.6.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library/PackageCache/com.unity.burst@6bb9aca3ef38/Unity.Burst.CodeGen/Unity.Burst.Cecil.dll
+[40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Mono.Cecil, Version=0.11.5.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library/PackageCache/com.unity.nuget.mono-cecil@ecb9724e46ff/Mono.Cecil.dll
+[40m[32minfo[39m[22m[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+[40m[32minfo[39m[22m[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc - - 200 - application/grpc 29.5392ms
+ExitCode: 0 Duration: 0s345ms
+[ 755/1008  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.30 seconds), 1 items updated, 1008 evaluated
+AssetDatabase: script compilation time: 0.921672s
+Total cache size 268378756
+Total cache size after purge 268378756, took 00:00:00.1189915
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory is not a mono symbol file
+- Loaded All Assemblies, in  0.921 seconds
+Start importing Assets/TextMesh Pro using Guid(f54d1bd14bd3ca042bd867b519fee8cc) (DefaultImporter) -> (artifact id: '7e1f54d64cf3f27930ca18617e535d88') in 0.011395466 seconds
+Start importing Assets/TextMesh Pro/Sprites using Guid(d0603b6d5186471b96c778c3949c7ce2) (DefaultImporter) -> (artifact id: 'ff76960570277fbd034f646459b3b808') in 0.000562526 seconds
+Start importing Assets/TextMesh Pro/Resources using Guid(243e06394e614e5d99fab26083b707fa) (DefaultImporter) -> (artifact id: '492a8f99d56e0ec2e4a76145520dd2c7') in 0.000397777 seconds
+Start importing Assets/TextMesh Pro/Shaders using Guid(e9f693669af91aa45ad615fc681ed29f) (DefaultImporter) -> (artifact id: 'a6cbbc51cecdec7ef9d1947d55f4f6c4') in 0.000379022 seconds
+Start importing Assets/TextMesh Pro/Fonts using Guid(6ab70aee4d56447429c680537fbf93ed) (DefaultImporter) -> (artifact id: 'c251e92955171044e7f709e755488c1e') in 0.000377138 seconds
+Start importing Assets/TextMesh Pro/Resources/Sprite Assets using Guid(512a49d95c0c4332bdd98131869c23c9) (DefaultImporter) -> (artifact id: '99c80ca869fb34ad86b8bf697bdd76d1') in 0.000390143 seconds
+Start importing Assets/TextMesh Pro/Resources/Fonts & Materials using Guid(731f1baa9d144a9897cb1d341c2092b8) (DefaultImporter) -> (artifact id: '7c46c9dc79cf2ed854752bbad7792141') in 0.000368202 seconds
+Start importing Assets/TextMesh Pro/Resources/Style Sheets using Guid(4aecb92fff08436c8303b10eab8da368) (DefaultImporter) -> (artifact id: '846264113985254ee4f528e49a6b454b') in 0.000360256 seconds
+Refreshing native plugins compatible for Editor in 0.86 ms, found 1 plugins.
+Native extension for LinuxStandalone target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Refreshing native plugins compatible for Editor in 0.97 ms, found 1 plugins.
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  4.263 seconds
+Domain Reload Profiling: 5180ms
+	BeginReloadAssembly (203ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (19ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (76ms)
+	RebuildCommonClasses (44ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (34ms)
+	LoadAllAssembliesAndSetupDomain (627ms)
+		LoadAssemblies (378ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (325ms)
+			TypeCache.Refresh (230ms)
+				TypeCache.ScanAssembly (207ms)
+			BuildScriptInfoCaches (75ms)
+			ResolveRequiredComponents (14ms)
+	FinalizeReload (4263ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (4026ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (28ms)
+			SetLoadedEditorAssemblies (4ms)
+			BeforeProcessingInitializeOnLoad (188ms)
+			ProcessInitializeOnLoadAttributes (3659ms)
+			ProcessInitializeOnLoadMethodAttributes (141ms)
+			AfterProcessingInitializeOnLoad (6ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (17ms)
+Start importing Assets/TextMesh Pro/Sprites/EmojiOne.png using Guid(dffef66376be4fa480fb02b19edbe903) (TextureImporter) -> (artifact id: '6b3147a52d320b59b8e9499fa1a3f93f') in 0.018047502 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMPro.cginc using Guid(407bc68d299748449bbf7f48ee690f8d) (ShaderIncludeImporter) -> (artifact id: '8c9477f89b60945c0a304e941925d0aa') in 0.002039521 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc using Guid(c334973cef89a9840b0b0c507e0377ab) (ShaderIncludeImporter) -> (artifact id: 'd7124c43777c8df827fb12547bcdd65b') in 0.0007453 seconds
+Start importing Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl using Guid(96de908384869cd409c75efa351d5edf) (ShaderIncludeImporter) -> (artifact id: '237f5ce3483566009ae122a2ddd8a6d3') in 0.000669177 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc using Guid(3997e2241185407d80309a82f9148466) (ShaderIncludeImporter) -> (artifact id: '3fcb7dfcebbd8a17585c5d6bab3b93f6') in 0.000646525 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc using Guid(d930090c0cd643c7b55f19a38538c162) (ShaderIncludeImporter) -> (artifact id: '65d59a971f64411f9981b6a49b996118') in 0.000642367 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader using Guid(a02a7d8c237544f1962732b55a9aebf1) (ShaderImporter)Launched and connected shader compiler UnityShaderCompiler after 0.05 seconds
+ -> (artifact id: 'e8b8cf1873c5660a09f7fc087a229fc8') in 0.119156503 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader using Guid(0178fcb869bafef4690d177d31d17db8) (ShaderImporter) -> (artifact id: 'b17251408463583d9a22bf61d0e9ea68') in 0.00627651 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader using Guid(128e987d567d4e2c824d754223b3f3b0) (ShaderImporter) -> (artifact id: '10e89b58ed57a40e0ed78f9b2879049c') in 0.003695151 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader using Guid(14eb328de4b8eb245bb7cea29e4ac00b) (ShaderImporter) -> (artifact id: 'abae9fa6693f402eba0b4b7d0814655d') in 0.005199507 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader using Guid(85187c2149c549c5b33f0cdb02836b17) (ShaderImporter) -> (artifact id: 'baa1f7027b059ac01a5e965570fad9c2') in 0.251184253 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader using Guid(f7ada0af4f174f0694ca6a487b8f543d) (ShaderImporter) -> (artifact id: '3e10d3c6485ccf04f3bf6e3d42b09255') in 0.459905792 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader using Guid(48bb5f55d8670e349b6e614913f9d910) (ShaderImporter) -> (artifact id: 'a279094d91430ffecff23d1b2b3ab4cb') in 0.006007315 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF.shader using Guid(68e6db2ebdc24f95958faec2be5558d6) (ShaderImporter) -> (artifact id: 'ddfe6389b296a43882d136e385b653b5') in 0.006393991 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader using Guid(c8d12adcee749c344b8117cf7c7eb912) (ShaderImporter) -> (artifact id: '16221110c175ffc765623a93eb0dddc2') in 0.004981568 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader using Guid(bc1ede39bf3643ee8e493720e4259791) (ShaderImporter) -> (artifact id: '6edc1a9f3b9a455b57dc40a096ad4e40') in 0.004458545 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader using Guid(dd89cf5b9246416f84610a006f916af7) (ShaderImporter) -> (artifact id: 'e76b93c369f4a81d0e81c7d217f57145') in 0.00614336 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader using Guid(1e3b057af24249748ff873be7fafee47) (ShaderImporter) -> (artifact id: '50fb9a06d6657ddb22411f589475593d') in 0.025342756 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader using Guid(fe393ace9b354375a9cb14cdbbc28be4) (ShaderImporter) -> (artifact id: '91c6b7e572339cd79acd5c95be38c8bf') in 0.005741285 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_Sprite.shader using Guid(cf81c85f95fe47e1a27f6ae460cf182c) (ShaderImporter) -> (artifact id: 'd6b7a9a2fc4e0cb0a1df5886307e143c') in 0.008627306 seconds
+Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat using Guid(e73a58f6e2794ae7b1b7e50b7fb811b0) (NativeFormatImporter) -> (artifact id: '53cd7411e8ddcc0d67023915d3374914') in 0.0021509 seconds
+Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat using Guid(79459efec17a4d00a321bdcc27bbc385) (NativeFormatImporter) -> (artifact id: 'b4a32ea08af8e5f658044d3fd454ceeb') in 0.001607269 seconds
+Start importing Assets/TextMesh Pro/Fonts/LiberationSans.ttf using Guid(e3265ab4bf004d28a9537516768c1c75) (TrueTypeFontImporter) -> (artifact id: '0071a2f68d8796cf96d3f87f9dee5ba7') in 0.270077964 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph using Guid(124c112a6e8f1a54e8b0870e881b56d8) (ScriptedImporter) -> (artifact id: 'f5cc3b990c8aaee8acf00231109f043b') in 0.833302728 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph using Guid(a3d800b099a06e0478fb790c5e79057a) (ScriptedImporter) -> (artifact id: '0ca20c72cd6553ebca61af58a877884e') in 0.166952045 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph using Guid(f63d574838ccfb44f84acc05fed0af48) (ScriptedImporter) -> (artifact id: '1752d3e688d7873a86f10213e0838fee') in 0.041929814 seconds
+Start importing Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph using Guid(ca2ed216f98028c4dae6c5224a952b3c) (ScriptedImporter) -> (artifact id: 'b113aac12bfd436117790d8e9dcd8504') in 0.038629645 seconds
+Start importing Assets/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset using Guid(c41005c129ba4d66911b75229fd70b45) (NativeFormatImporter) -> (artifact id: '8df7cf665830f22ab29d1c7b38a9e98a') in 0.004306129 seconds
+Start importing Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset using Guid(f952c082cb03451daed3ee968ac6c63e) (NativeFormatImporter) -> (artifact id: 'a3363971b5e466e626144f73934a1458') in 0.001680677 seconds
+Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset using Guid(2e498d1c8094910479dc3e1b768306a4) (NativeFormatImporter) -> (artifact id: '904ebae6ee4474c266c74cd8e9f372b7') in 0.00639339 seconds
+Start importing Assets/TextMesh Pro/Resources/TMP Settings.asset using Guid(3f5b5dff67a942289a9defa416b206f3) (NativeFormatImporter) -> (artifact id: '9c34c12a95bbf274e19b5e126261cf93') in 0.003483153 seconds
+Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset using Guid(8f586378b4e144a9851e7b34d9b748ee) (NativeFormatImporter) -> (artifact id: '7055972fc60a7912ea5976ba5c66435a') in 0.000984779 seconds
+Start importing Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt using Guid(381dcb09d5029d14897e55f98031fca5) (TextScriptImporter) -> (artifact id: '2c0255cc5fad2caf6023c999258bc595') in 0.001029865 seconds
+Start importing Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt using Guid(d82c1b31c7e74239bff1220585707d2b) (TextScriptImporter) -> (artifact id: '585e0226f7f9b94bdc8d28dde0973cb7') in 0.00073984 seconds
+Start importing Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt using Guid(fade42e8bc714b018fac513c043d323b) (TextScriptImporter) -> (artifact id: '77f9cecdb60ef9d63271c01a62cc879f') in 0.000730702 seconds
+Start importing Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt using Guid(6e59c59b81ab47f9b6ec5781fa725d2c) (TextScriptImporter) -> (artifact id: '82179502bf8a47e16c55a05f30788e14') in 0.000704073 seconds
+Start importing Assets/TextMesh Pro/Sprites/EmojiOne.json using Guid(8f05276190cf498a8153f6cbe761d4e6) (TextScriptImporter) -> (artifact id: 'c087afcd9fdb46f879f61f3f92c1b05c') in 0.000705505 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.06 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.06 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.07 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.08 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.07 seconds
+Refreshing native plugins compatible for Editor in 1.80 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=2e433feed6cf4b4c8b070102a3c94f2b): Total: 10.504 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=45 (actual=45, local cache=0, cache server=0)
+		Asset DB Process Time: managed=22 ms, native=7737 ms
+		Asset DB Callback time: managed=690 ms, native=136 ms
+		Scripting: domain reloads=1, domain reload time=922 ms, compile time=923 ms, other=70 ms
+		Project Asset Count: scripts=1625, non-scripts=3286
+		Asset File Changes: new=45, changed=45, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokeCustomDependenciesCallbacks: 0.003ms
+	InvokePackagesCallback: 9.507ms
+	ApplyChangesToAssetFolders: 0.573ms
+	Scan: 647.592ms
+	OnSourceAssetsModified: 12.802ms
+	CategorizeAssetsWithTransientArtifact: 80.801ms
+	ProcessAssetsWithTransientArtifactChanges: 120.795ms
+	CategorizeAssets: 76.304ms
+	ImportOutOfDateAssets: 6650.013ms (3352.195ms without children)
+		ImportManagerImport: 2371.586ms (33.364ms without children)
+			ImportInProcess: 2336.954ms
+			UpdateCategorizedAssets: 1.268ms
+		CompileScripts: 923.139ms
+		ReloadNativeAssets: 0.043ms
+		UnloadImportedAssets: 1.194ms
+		ReloadImportedAssets: 0.010ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.987ms
+		InitializingProgressBar: 0.008ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
+		OnDemandSchedulerStart: 0.850ms
+	PostProcessAllAssets: 799.639ms
+	Hotreload: 6.601ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.001ms
+	UnloadStreamsBegin: 2.870ms
+	PersistCurrentRevisions: 0.420ms
+	UnloadStreamsEnd: 0.001ms
+	GenerateScriptTypeHashes: 2.868ms
+	Untracked: 2095.874ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler after 0.07 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.11 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.06 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.06 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.06 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.06 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.06 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.06 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.06 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.06 seconds
+Scanning for USB devices : 19.347ms
+Initializing Unity extensions:
+UpdateMenuTitleForLanguage: 10
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-THARVOK
+Unloading 39 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 7537 unused Assets / (6.2 MB). Loaded Objects now: 8394.
+Memory consumption went from 221.2 MB to 215.0 MB.
+Total: 28.062885 ms (FindLiveObjects: 1.077134 ms CreateObjectMapping: 0.938132 ms MarkObjects: 19.272563 ms  DeleteObjects: 6.773724 ms)
+
+Start importing Assets/Umbral/Art/UI/_panel.png using Guid(90e9a87d66118083193f87314066c7ee) (TextureImporter) -> (artifact id: 'd07ac43053e37fb7878bc9fdbd8e89d6') in 0.029670606 seconds
+Refreshing native plugins compatible for Editor in 0.81 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=721b03f1eb2658822a97186c0a9ee900): Total: 0.377 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=17 ms, native=350 ms
+		Asset DB Callback time: managed=4 ms, native=3 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=1625, non-scripts=3287
+		Asset File Changes: new=1, changed=1, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokeCustomDependenciesCallbacks: 0.003ms
+	InvokePackagesCallback: 0.001ms
+	ApplyChangesToAssetFolders: 0.298ms
+	Scan: 267.166ms
+	OnSourceAssetsModified: 0.685ms
+	CategorizeAssetsWithTransientArtifact: 0.008ms
+	ProcessAssetsWithTransientArtifactChanges: 0.479ms
+	CategorizeAssets: 50.605ms
+	ImportOutOfDateAssets: 32.118ms (0.344ms without children)
+		ImportManagerImport: 30.464ms (0.416ms without children)
+			ImportInProcess: 30.022ms
+			UpdateCategorizedAssets: 0.026ms
+		ReloadNativeAssets: 0.050ms
+		UnloadImportedAssets: 0.164ms
+		ReloadImportedAssets: 0.000ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.672ms
+		InitializingProgressBar: 0.007ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.000ms
+		OnDemandSchedulerStart: 0.415ms
+	PostProcessAllAssets: 6.211ms
+	Hotreload: 1.310ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.469ms
+	UnloadStreamsBegin: 0.108ms
+	PersistCurrentRevisions: 0.210ms
+	UnloadStreamsEnd: 0.002ms
+	Untracked: 17.069ms
+
+Start importing Assets/Umbral/Art/Enemies/armored.png using Guid(21ff158063f1baeaca8c9159587ebc96) (TextureImporter) -> (artifact id: '7f09ca977ff6c4f8a05e0ff44f9ebe77') in 0.003633796 seconds
+Refreshing native plugins compatible for Editor in 0.85 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=bd59ce1bc4d38f0b79406bb3c627d792): Total: 0.051 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Enemies/chieftain.png using Guid(1cc25eee48cc148188b36434aab07857) (TextureImporter) -> (artifact id: 'e9014657ebceb9e2ad525b0bde24e6ac') in 0.003702475 seconds
+Refreshing native plugins compatible for Editor in 0.94 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=909fd47cfa94d7238b1e1e6649fd50bc): Total: 0.049 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Enemies/harpy.png using Guid(ff2a3c2bfcd70f4a2a88816d0931f8b9) (TextureImporter) -> (artifact id: 'd0a48974ff261bb437a4212a1588ec45') in 0.003676927 seconds
+Refreshing native plugins compatible for Editor in 0.85 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=a163d57cd0081f9d9bdbcd1ee9b3ca28): Total: 0.048 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Enemies/raider.png using Guid(44e84f430139dc3139452810064d272e) (TextureImporter) -> (artifact id: 'a4d057a494ac2be58226b58574a52d16') in 0.005704897 seconds
+Refreshing native plugins compatible for Editor in 0.88 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=33b40d23de301e04c80b863d524b7e6e): Total: 0.052 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Enemies/runner.png using Guid(4c0e4627b88ae4d0db54d7e16c348da6) (TextureImporter) -> (artifact id: '264d6e185f0bc3c6ab9dbc33087a5c76') in 0.003534158 seconds
+Refreshing native plugins compatible for Editor in 0.83 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=dcf9be62bcafbda8992ef8f421678ffb): Total: 0.047 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Enemies/siege.png using Guid(99cefef3f111d974cb4e933be27475b1) (TextureImporter) -> (artifact id: 'b01ac8691400135193014c29cd600259') in 0.003582169 seconds
+Refreshing native plugins compatible for Editor in 0.85 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=3325705ed7cccd0e39b4dbda363a8108): Total: 0.050 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Enemies/wraith.png using Guid(9fbec9b5c7c1624f088144881105b892) (TextureImporter) -> (artifact id: 'c6ce9b6eded6fd4eb57ac5d95ab8ab43') in 0.005536811 seconds
+Refreshing native plugins compatible for Editor in 0.85 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=0629b3e21191d6e7d88814ea88a585a4): Total: 0.053 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/FX/aura.png using Guid(bdbeacab8f1443744afcb9673640e92f) (TextureImporter) -> (artifact id: 'fef794d950ce1def01ac01001b4c2db9') in 0.004739833 seconds
+Refreshing native plugins compatible for Editor in 0.83 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=d167cdfbb9bf2ec75a8dd6f57a81743f): Total: 0.045 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/FX/impact.png using Guid(8ddb7ef1d54093af1901572502bbac05) (TextureImporter) -> (artifact id: '1b81049feb3b939bfc51eff06ff960ad') in 0.003339573 seconds
+Refreshing native plugins compatible for Editor in 1.26 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=a83f70698b2d6df6ca292424f57e120e): Total: 0.043 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/FX/projectile.png using Guid(c95c1e2717c38c041a957cab226e1dfb) (TextureImporter) -> (artifact id: '3b654dc24cab0c6984274659a735db5c') in 0.003156931 seconds
+Refreshing native plugins compatible for Editor in 0.93 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=65e32d551bdd980b9bb69e2f6f28fe5b): Total: 0.045 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/FX/target.png using Guid(1691063c8ce9a42c1bfd2c24db1c2127) (TextureImporter) -> (artifact id: 'aa3a04cbaf0d3b8ce3fb08aabc91614c') in 0.00312509 seconds
+Refreshing native plugins compatible for Editor in 0.84 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=e746bc59f520ecb909f161cbd05b1589): Total: 0.050 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Portraits/01-k-rax.png using Guid(7daadebc60d6c773598801794ff517f9) (TextureImporter) -> (artifact id: '57cebcf000064826abf98f36a8993b00') in 0.125178524 seconds
+Refreshing native plugins compatible for Editor in 1.09 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=59fa2baf6a4d584f88c4262d36cdb878): Total: 0.242 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Portraits/02-lincer.png using Guid(fd5ec6939abacade9a6cfeefff8a47be) (TextureImporter) -> (artifact id: 'd5459db3dca7930eb8b1bd4f2980d7e7') in 0.08265733 seconds
+Refreshing native plugins compatible for Editor in 0.87 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=5b8e4350ff2eda2b0985a51baa5d50d8): Total: 0.135 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Portraits/03-enano.png using Guid(35ae865b4bee11d31b9bf4db7bdc233f) (TextureImporter) -> (artifact id: '0e42898fb6e69aa720310b3c25218154') in 0.073585158 seconds
+Refreshing native plugins compatible for Editor in 0.85 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=3bc432f6dd5a03e05abe8a7ab24bd530): Total: 0.113 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Portraits/04-gnoll.png using Guid(0fb9af10531bc23b0941e637f7034561) (TextureImporter) -> (artifact id: 'e9623a559586c2feef2507bd5093aaff') in 0.069052163 seconds
+Refreshing native plugins compatible for Editor in 0.98 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=746aa855ba184e8a98e3a14c49f0bacd): Total: 0.113 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Portraits/05-draxxis.png using Guid(e5c04a3c608a7d518b6fc161c8bec71a) (TextureImporter) -> (artifact id: '6733e95b595a422e35577cb5648d8d53') in 0.071188886 seconds
+Refreshing native plugins compatible for Editor in 0.96 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=26dc0972cb4cc32d0b08ba2dfceb0072): Total: 0.119 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Portraits/07-elfo.png using Guid(105c95244d2c66ae6924c3b163aea5d5) (TextureImporter) -> (artifact id: '579fc1fb77d60c220d793391b8f4ac84') in 0.070434229 seconds
+Refreshing native plugins compatible for Editor in 0.87 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=5367d9b936ec5cf6db07a5a39e91e9ce): Total: 0.112 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Portraits/08-groshak.png using Guid(15d57a1d3d55b0d06988cd4f127cd5e7) (TextureImporter) -> (artifact id: '78447543a4b2feba98b1b2ea9c2cd56a') in 0.072916001 seconds
+Refreshing native plugins compatible for Editor in 0.86 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=73b353a4f42c8d57395191bde44452ee): Total: 0.117 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Portraits/09-orco.png using Guid(e605bf59fca2902c0a09382ded127724) (TextureImporter) -> (artifact id: 'a487e05a0fe3c528a14d376b2a68f7e1') in 0.068669875 seconds
+Refreshing native plugins compatible for Editor in 0.86 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=004bb3f446ef491e1bf115c5a1a6fce3): Total: 0.109 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Portraits/10-goblin.png using Guid(ed1704d0bed7496898dfa584dcc58d3b) (TextureImporter) -> (artifact id: '1e235f16460427e2a54d1d01817a4f09') in 0.067946496 seconds
+Refreshing native plugins compatible for Editor in 0.82 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=731a6b43a02411e01adfd85aa452e99f): Total: 0.112 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Portraits/11-humano.png using Guid(9e5081db48c464890be5d6704e452267) (TextureImporter) -> (artifact id: 'c929af613d620396af99c31ceae1dc88') in 0.071177505 seconds
+Refreshing native plugins compatible for Editor in 0.83 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=364100277dd4b4cf1bfe8ff398da877e): Total: 0.113 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Terrain/ash.png using Guid(3b89075fa1a6a82588fa47ad657eb8f6) (TextureImporter) -> (artifact id: '956ac20d67efe0fd75d85e8a4baaea3b') in 0.004606844 seconds
+Refreshing native plugins compatible for Editor in 0.86 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=9fabf5bee179d82d2a819b884a6399d5): Total: 0.050 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Terrain/bridge.png using Guid(41f5f4e1d7c349f18aad1e065b030605) (TextureImporter) -> (artifact id: '92f774a2f8992028d0de774afd39bafc') in 0.00380648 seconds
+Refreshing native plugins compatible for Editor in 0.87 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=4079ded01d4ff7593a00619ee1b55e28): Total: 0.045 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Terrain/crate.png using Guid(25273b43d67da7a80986024e9b90495b) (TextureImporter) -> (artifact id: '1ecaa46e2f247bec57b072a2b5955fa8') in 0.004055929 seconds
+Refreshing native plugins compatible for Editor in 0.85 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=252c012076e4dfc289bdd639419a74fa): Total: 0.050 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Terrain/dirt.png using Guid(bbcda1a1a21a78642812001aa5d2cc4b) (TextureImporter) -> (artifact id: '44b9f9ebe0f7cbbaa333d0c5d31550f7') in 0.003564375 seconds
+Refreshing native plugins compatible for Editor in 1.01 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=8921bcfe030f8da7a83542434748e590): Total: 0.050 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Terrain/gate.png using Guid(c70cff878b0ba030aa982a3a936c1d67) (TextureImporter) -> (artifact id: 'b60aa9f6f81a91a916652844570de889') in 0.004422397 seconds
+Refreshing native plugins compatible for Editor in 0.84 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=8b5f29f76d39335ccaa95dcbb6f50685): Total: 0.049 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Terrain/grass.png using Guid(fb41ba0f265f276af95d8211d893039e) (TextureImporter) -> (artifact id: 'bc8dd5740e6377b3db7e6ae788b5e243') in 0.002796743 seconds
+Refreshing native plugins compatible for Editor in 0.83 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=8a31913aedfb1c4e3aeb3bc0834fbb16): Total: 0.041 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Terrain/platform.png using Guid(8f6c6914d42fe7070b55da729dcf93f4) (TextureImporter) -> (artifact id: 'f54e5b43a99067abfb29698e9a3aa13c') in 0.004025892 seconds
+Refreshing native plugins compatible for Editor in 0.82 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=e08e352dc71446452b6703e07aaf1127): Total: 0.044 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Terrain/rock.png using Guid(0c25f68ba13340f3f93eb427b760412f) (TextureImporter) -> (artifact id: 'd6b03d8e022be3408207c233558117ff') in 0.005136068 seconds
+Refreshing native plugins compatible for Editor in 0.82 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=763ea2bd445caec8385cf09f1effc916): Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Terrain/snow.png using Guid(ba3bf20375acdae268185d3099870a15) (TextureImporter) -> (artifact id: 'f0e52d087f6f75303f31d1410c2764ea') in 0.003037366 seconds
+Refreshing native plugins compatible for Editor in 0.81 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=0f78baedcce6ff7e6817b6ba996699fe): Total: 0.042 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Terrain/stone.png using Guid(deb2f5c1345a0ec58a0c093f37a06a1a) (TextureImporter) -> (artifact id: 'ae70f0840342d53425c1b11f44ace55e') in 0.003093541 seconds
+Refreshing native plugins compatible for Editor in 0.82 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=ebbddf15100ae0b2e9b71bd8aca95048): Total: 0.047 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Terrain/tree.png using Guid(9ed53444f9220dd1d8034386a6a5059f) (TextureImporter) -> (artifact id: 'd145b019dfe0c03204f1fb58daabe3f4') in 0.00461029 seconds
+Refreshing native plugins compatible for Editor in 0.86 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=2816a32447a562c2a9082e1925d8bbd0): Total: 0.049 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Terrain/water.png using Guid(cbcf2a7ad06fafb37a91382f79e8b798) (TextureImporter) -> (artifact id: 'ec4fde95e5438f6afad30ccf3fc9a23e') in 0.003000326 seconds
+Refreshing native plugins compatible for Editor in 0.82 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=a17702a90e96fa9c8abb301d6a3a2716): Total: 0.053 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/_panel.png using Guid(90e9a87d66118083193f87314066c7ee) (TextureImporter) -> (artifact id: '7b183d582cb4c60470b029f6ff1f4efc') in 0.003642182 seconds
+Refreshing native plugins compatible for Editor in 0.87 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=edcee5ad67fe43bf390702afef0b7180): Total: 0.051 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/air.png using Guid(f89f725365fa530b3a983ecf220b9143) (TextureImporter) -> (artifact id: 'c914001232edb58938b8656ef1db7a06') in 0.003205451 seconds
+Refreshing native plugins compatible for Editor in 0.84 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=1441f11eab51f9ffe95f30fae6a0a869): Total: 0.050 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/armor.png using Guid(facd8fe393b8aa32eb6b2e3c046938a3) (TextureImporter) -> (artifact id: '5c7ed3541071c249a0fea4619dfb95e6') in 0.003032306 seconds
+Refreshing native plugins compatible for Editor in 0.81 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=b9e653415a89b330d8d56d3ec20544f9): Total: 0.048 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/attack.png using Guid(b182662cd2082e5b9a7836363dc24754) (TextureImporter) -> (artifact id: 'd5a1c3d37fbeed3813d5943227043227') in 0.003005025 seconds
+Refreshing native plugins compatible for Editor in 0.81 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=7694030da1e1c845cac6d80aef613324): Total: 0.045 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/back.png using Guid(692f1a6b78fe3e71d9a74c862a1d23c8) (TextureImporter) -> (artifact id: '0130de1414360632b7604fd58177e527') in 0.004499733 seconds
+Refreshing native plugins compatible for Editor in 1.06 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=5b9f1cafc02320be78e1f66685b07575): Total: 0.045 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/check.png using Guid(0f7beb53719f92d3dbe7076705e05dc6) (TextureImporter) -> (artifact id: '908653f1d9988b2de553b1e795e5212f') in 0.003121824 seconds
+Refreshing native plugins compatible for Editor in 0.96 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=0dea0633ef309abf8ba414676d5f1e45): Total: 0.043 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/double.png using Guid(d05341ca9d0878ed2aa85fb22c6a69fe) (TextureImporter) -> (artifact id: '1a9da06dd13362e119583fc561a9e772') in 0.003074596 seconds
+Refreshing native plugins compatible for Editor in 0.83 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=83eaa4aae6152c99db26763da31df967): Total: 0.043 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/gold.png using Guid(06a5722e5bf84400583b5678dd5bf9dd) (TextureImporter) -> (artifact id: 'e0b3decb542184e5e8b7a00c56791762') in 0.002959409 seconds
+Refreshing native plugins compatible for Editor in 0.96 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=0b915afd5924994ef853d789768ff103): Total: 0.043 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/health.png using Guid(45003b5007e1ea12b9e7bfb84630aeba) (TextureImporter) -> (artifact id: '1220e3780d5277ddb0f05bcc7eeb1e55') in 0.002981841 seconds
+Refreshing native plugins compatible for Editor in 1.17 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=8ad2ff069cf6062fdb6d2188ac31167c): Total: 0.047 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/lock.png using Guid(de706c63bd2cac76f9765973aa3bf9cc) (TextureImporter) -> (artifact id: 'fb22911685194186e185b410e70f496d') in 0.003396069 seconds
+Refreshing native plugins compatible for Editor in 0.87 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=af2d8914fd6d4cf14b15a67a9e51386d): Total: 0.045 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/magic.png using Guid(bbc306ac633ed8bf78eccb769732f865) (TextureImporter) -> (artifact id: '3ce96cf23a931b84c1408a8eff29177c') in 0.006501923 seconds
+Refreshing native plugins compatible for Editor in 0.83 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=a14c1fb2df74f42de9ba585ea6edd28b): Total: 0.053 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/pause.png using Guid(7f841cd9a2c91c903a1aa8880afc137a) (TextureImporter) -> (artifact id: '4062331366e202ebdec61b7ff2c8856a') in 0.003450191 seconds
+Refreshing native plugins compatible for Editor in 0.94 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=371b8242b42556d3ca23d926fe2539b9): Total: 0.050 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/play.png using Guid(14da02033a74505399b7b58edf5ee31c) (TextureImporter) -> (artifact id: 'c6b814a67c48cab955082264691c9489') in 0.002993874 seconds
+Refreshing native plugins compatible for Editor in 0.85 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=9634934e52d6bb9fbb1342f00847d15c): Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/range.png using Guid(e321144fa4b666bec8242d8d6e545fee) (TextureImporter) -> (artifact id: 'df0fd26efd1e3c60844bfdc5dbabfe54') in 0.002899838 seconds
+Refreshing native plugins compatible for Editor in 1.06 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=4bdbed8ef440ee3fb9a3c3990a325324): Total: 0.043 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/sell.png using Guid(4ea69d21ecf6d3ac7a695b082292b24c) (TextureImporter) -> (artifact id: 'c348440430c26e301330129c0f67e54d') in 0.003047745 seconds
+Refreshing native plugins compatible for Editor in 0.82 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=5b8dd329d93fee5248a906a2915cf1d1): Total: 0.041 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/settings.png using Guid(905fc7d177aae1c3db3023010ea5dcd8) (TextureImporter) -> (artifact id: 'd873cbf0897ad72c17acdcd29863a4d1') in 0.003043918 seconds
+Refreshing native plugins compatible for Editor in 0.82 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=d564d7a05d5c8be729b0c6bd4d0b0857): Total: 0.041 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/shield.png using Guid(de223e77473776ebea2aace3dc5e739d) (TextureImporter) -> (artifact id: '84b4c03129b86f81e519551534e33699') in 0.003185874 seconds
+Refreshing native plugins compatible for Editor in 0.84 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=51f511b078af89429b7912e723952eaf): Total: 0.041 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/slow.png using Guid(c404da7be1974d238b27069545def1f3) (TextureImporter) -> (artifact id: 'beca096330ae7a8eace5ebe4e1aec575') in 0.003024601 seconds
+Refreshing native plugins compatible for Editor in 0.84 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=6901c7551297f6a368ee113b9ba55b33): Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/speed.png using Guid(bd56d62e10ce0e377b1ab4927cc9ef9e) (TextureImporter) -> (artifact id: '4749ea8e64432d521271ac5cdf186755') in 0.003788737 seconds
+Refreshing native plugins compatible for Editor in 2.48 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=8b7d5bb8b2259e2319afa811dc0ec5b0): Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/star.png using Guid(e9f74306d7710c41b8840f06678f5fd7) (TextureImporter) -> (artifact id: 'c879b4b838a4d540d32df0c815056967') in 0.002960211 seconds
+Refreshing native plugins compatible for Editor in 0.82 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=7786a3a5b466308828bb2cb3f6ea26ad): Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/upgrade.png using Guid(9d0befeb483219aad8693c84be1e72a9) (TextureImporter) -> (artifact id: 'cb4c50039e96e692a27cb04f6356a101') in 0.002994536 seconds
+Refreshing native plugins compatible for Editor in 0.85 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=f86dbde7b55834ecead8ecc3eee650b2): Total: 0.051 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Units/alchemist.png using Guid(0a074e5798fca44548b463d2aace22d9) (TextureImporter) -> (artifact id: 'e2c1591c9a5c0bd7c936057450197485') in 0.004529258 seconds
+Refreshing native plugins compatible for Editor in 0.81 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=ada8f205bc61101478eb38fb1151911d): Total: 0.047 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Units/archer.png using Guid(edee51bc2b64129c9b852d65579af1cd) (TextureImporter) -> (artifact id: 'dd6d8a5c4bebb00687e6f3ae1ac60c1f') in 0.003376212 seconds
+Refreshing native plugins compatible for Editor in 0.96 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=faddbf00edeb8042382d619e9c84d549): Total: 0.043 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Units/bard.png using Guid(63fc818b15a1fcb71829c1fb690d96e9) (TextureImporter) -> (artifact id: '0dd6f24140836edba27b1bee8f7d4e09') in 0.003509863 seconds
+Refreshing native plugins compatible for Editor in 1.77 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=a971b6651289f3bf19bfcaee40b78f24): Total: 0.044 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Units/cleric.png using Guid(21dd670efde4863e9a44fb8b8ced2886) (TextureImporter) -> (artifact id: '9b8f29ac1a534b5e209c7bb4dae5f723') in 0.003298907 seconds
+Refreshing native plugins compatible for Editor in 1.77 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=2fe6779dabd8fd70686d139019f8d115): Total: 0.050 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Units/defender.png using Guid(7800a4e372fa5ff9cbe292ddf0fd323a) (TextureImporter) -> (artifact id: '83b91fe73bb2b2503195678b8c528e35') in 0.004187666 seconds
+Refreshing native plugins compatible for Editor in 0.93 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=316f83817237df835b402a3dfaaff380): Total: 0.047 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Units/gnoll.png using Guid(4ddb30dc4cfbdbff180377b67c14116d) (TextureImporter) -> (artifact id: '9e540bdd2d6c786d6b7dbcd3d914f108') in 0.00565836 seconds
+Refreshing native plugins compatible for Editor in 0.85 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=6854a6dcae8a7fd2798682275c10b89e): Total: 0.048 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Units/groshak.png using Guid(ccbac2602577d7414aab856c194cb1a9) (TextureImporter) -> (artifact id: '74d7540f2f84bf774c558a49ac045560') in 0.003452265 seconds
+Refreshing native plugins compatible for Editor in 0.81 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=6dea3f09e2a26333cacff1330449f7a9): Total: 0.048 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Units/korax.png using Guid(5de6a09f141523609b44eb5039735c14) (TextureImporter) -> (artifact id: '493ce989b2ae9bb42d342d7ae76d8b1d') in 0.003431185 seconds
+Refreshing native plugins compatible for Editor in 0.85 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=16b3ef3e59c00bfeab0d1d8c2b66905a): Total: 0.049 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Units/lincer.png using Guid(8b5831be2c97f3f709361588664a040e) (TextureImporter) -> (artifact id: '457658adcde58764f30df67f9a8112e9') in 0.003702886 seconds
+Refreshing native plugins compatible for Editor in 0.81 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=cc7e151f1f9a02a0698c9afcf0d2eec4): Total: 0.054 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Units/necromancer.png using Guid(393c90799d94c731583e43011f612b5f) (TextureImporter) -> (artifact id: 'ed9949e13df88a5a7604217f9325b20b') in 0.005037673 seconds
+Refreshing native plugins compatible for Editor in 0.83 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=409b529a2825c9ecb86a702364c3ffe7): Total: 0.050 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Units/orc.png using Guid(f864e7c2850fdbdd1ac062a6a0a964f0) (TextureImporter) -> (artifact id: 'b4b102731205388ba2e31d187033449c') in 0.00340697 seconds
+Refreshing native plugins compatible for Editor in 0.84 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=85438f7fc907bc3e388e2a848eda1f9f): Total: 0.047 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Units/runemage.png using Guid(35fe2d1d10affd3ef95a2c9b7aeef628) (TextureImporter) -> (artifact id: '7db720d0e93087a5196d0c0ca9894c16') in 0.003696363 seconds
+Refreshing native plugins compatible for Editor in 0.90 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=125d64de7b63c94e59e0f3db107c2e89): Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Audio/click.wav using Guid(fe7637440647a8a0e847ecdc9f609b9c) (AudioImporter) -> (artifact id: '80217c98ed14a0dc54200629cc59eace') in 0.131467518 seconds
+Refreshing native plugins compatible for Editor in 0.96 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=86e35f2588b16edf187eec35e3e60f5e): Total: 0.178 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Audio/defeat.wav using Guid(e3c4a261fe31a5f4e807a81f80e2500f) (AudioImporter) -> (artifact id: '0bd2d826f625f24a2adb5e5c9dc60db9') in 0.141245146 seconds
+Refreshing native plugins compatible for Editor in 0.97 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=16f808849ea2422a3bab6d4bb11ff7d2): Total: 0.187 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Audio/hit.wav using Guid(a87ca04bf8f705b2ba078f982ba74505) (AudioImporter) -> (artifact id: '02fb01bfa6c070bd2afc1c088842a81f') in 0.13412452 seconds
+Refreshing native plugins compatible for Editor in 1.05 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=252f435b22ec78c20a50b2df119dce39): Total: 0.184 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Audio/kill.wav using Guid(5a1d082bd7c648a1ea831b050a953c3a) (AudioImporter) -> (artifact id: '3cda403878f4e4a338d994a5bcc26a07') in 0.148879296 seconds
+Refreshing native plugins compatible for Editor in 0.97 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=6a6ce925f5c1741ac91320ced7fb4b3e): Total: 0.201 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Audio/place.wav using Guid(489ba771298d4ae20a3eb07f8faacbe4) (AudioImporter) -> (artifact id: 'b64a172feb415a1e9d08bd33fc3483f2') in 0.124669468 seconds
+Refreshing native plugins compatible for Editor in 0.98 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=2bbe6e03728ae86e1b1b02b86afe9f53): Total: 0.170 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Audio/upgrade.wav using Guid(23c88cc8175b0a486a25c1c27f6dc578) (AudioImporter) -> (artifact id: '4873805b07de1789d96397b601b8db76') in 0.145898246 seconds
+Refreshing native plugins compatible for Editor in 0.96 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=34d8aae67d7b630cc84608eb49e0f1cd): Total: 0.193 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Audio/victory.wav using Guid(2337d3f499c47becb8cb2f00c4938716) (AudioImporter) -> (artifact id: 'd5bcf9684fc230c9b695a67d33c6e0c3') in 0.142056449 seconds
+Refreshing native plugins compatible for Editor in 1.15 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=7b92011842d84c1a29e65510eb7789c4): Total: 0.189 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Audio/wave.wav using Guid(2b27875c00d3fd1b49bde542a843c448) (AudioImporter) -> (artifact id: '3542bc0a6fc118aa933bebc5d9c9fb93') in 0.14155654 seconds
+Refreshing native plugins compatible for Editor in 0.98 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=c6c4bb830ae9dc1c1800a1e4c8aa7b70): Total: 0.189 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=34a25d49ff5e656718ae65222b30b952): Total: 0.113 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+type is not a supported int value
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEditor.SerializedProperty:SetIntValueInternal (long)
+UnityEditor.SerializedProperty:set_intValue (int) (at /home/bokken/build/output/unity/unity/Editor/Mono/SerializedProperty.bindings.cs:1049)
+Umbral.EditorTools.UmbralProjectSetup:EnsureSortingLayers () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:353)
+Umbral.EditorTools.UmbralProjectSetup:Run () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:175)
+Umbral.EditorTools.UmbralProjectSetup:RunBatch () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:57)
+
+[/home/bokken/build/output/unity/unity/Editor/Mono/SerializedProperty.bindings.cs line 1049]
+
+type is not a supported int value
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEditor.SerializedProperty:SetIntValueInternal (long)
+UnityEditor.SerializedProperty:set_intValue (int) (at /home/bokken/build/output/unity/unity/Editor/Mono/SerializedProperty.bindings.cs:1049)
+Umbral.EditorTools.UmbralProjectSetup:EnsureSortingLayers () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:353)
+Umbral.EditorTools.UmbralProjectSetup:Run () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:175)
+Umbral.EditorTools.UmbralProjectSetup:RunBatch () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:57)
+
+[/home/bokken/build/output/unity/unity/Editor/Mono/SerializedProperty.bindings.cs line 1049]
+
+type is not a supported int value
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEditor.SerializedProperty:SetIntValueInternal (long)
+UnityEditor.SerializedProperty:set_intValue (int) (at /home/bokken/build/output/unity/unity/Editor/Mono/SerializedProperty.bindings.cs:1049)
+Umbral.EditorTools.UmbralProjectSetup:EnsureSortingLayers () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:353)
+Umbral.EditorTools.UmbralProjectSetup:Run () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:175)
+Umbral.EditorTools.UmbralProjectSetup:RunBatch () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:57)
+
+[/home/bokken/build/output/unity/unity/Editor/Mono/SerializedProperty.bindings.cs line 1049]
+
+type is not a supported int value
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEditor.SerializedProperty:SetIntValueInternal (long)
+UnityEditor.SerializedProperty:set_intValue (int) (at /home/bokken/build/output/unity/unity/Editor/Mono/SerializedProperty.bindings.cs:1049)
+Umbral.EditorTools.UmbralProjectSetup:EnsureSortingLayers () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:353)
+Umbral.EditorTools.UmbralProjectSetup:Run () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:175)
+Umbral.EditorTools.UmbralProjectSetup:RunBatch () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:57)
+
+[/home/bokken/build/output/unity/unity/Editor/Mono/SerializedProperty.bindings.cs line 1049]
+
+type is not a supported int value
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEditor.SerializedProperty:SetIntValueInternal (long)
+UnityEditor.SerializedProperty:set_intValue (int) (at /home/bokken/build/output/unity/unity/Editor/Mono/SerializedProperty.bindings.cs:1049)
+Umbral.EditorTools.UmbralProjectSetup:EnsureSortingLayers () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:353)
+Umbral.EditorTools.UmbralProjectSetup:Run () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:175)
+Umbral.EditorTools.UmbralProjectSetup:RunBatch () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:57)
+
+[/home/bokken/build/output/unity/unity/Editor/Mono/SerializedProperty.bindings.cs line 1049]
+
+Start importing Assets/Umbral/Resources/Umbral/UmbralAssetCatalog.asset using Guid(2436a87ba6c6d439cb77ed1bdacd36c6) (NativeFormatImporter) -> (artifact id: 'd23babb1fa4b257d6aef0999f36c5374') in 0.00174583 seconds
+Refreshing native plugins compatible for Editor in 0.83 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=254c4a17330969803af691c0bfad31bd): Total: 0.039 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Terrain/Terrain.spriteatlas using Guid(966175a60067e9e15993d8ed71ea7a42) (NativeFormatImporter) -> (artifact id: 'e86b854349645b7503c61285bfee223e') in 0.001705684 seconds
+Refreshing native plugins compatible for Editor in 0.95 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=2c7e40bc46acf6246ac186aed89ca6d2): Total: 0.047 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Units/Units.spriteatlas using Guid(edd83a4cc68abcf99a6a139c75ee85e5) (NativeFormatImporter) -> (artifact id: 'b489b93799f1a6d12bdd0ecd57352a7a') in 0.001701406 seconds
+Refreshing native plugins compatible for Editor in 0.96 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=073cef578057fa905a25be62dd71efb0): Total: 0.038 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/Enemies/Enemies.spriteatlas using Guid(da420a70b647c0856a3d629abe17e62c) (NativeFormatImporter) -> (artifact id: '17e687fbb11eac793efb0db68485c41d') in 0.002059689 seconds
+Refreshing native plugins compatible for Editor in 0.83 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=005db48774ca8de4faddfe5c46749997): Total: 0.044 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/UI/UI.spriteatlas using Guid(a5db45d671ac0a31abf6af06a4767c6a) (NativeFormatImporter) -> (artifact id: '8b20e9ddc32877815800a4a3baa23e27') in 0.001562004 seconds
+Refreshing native plugins compatible for Editor in 1.01 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=58df756b6c851ac6bb62ac4a1e1e1c7f): Total: 0.041 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Art/FX/FX.spriteatlas using Guid(dbc6ca7df724be5b8ae508c035ae6fdc) (NativeFormatImporter) -> (artifact id: '9a6edae1466b4780c24f69bbbde8a858') in 0.001604263 seconds
+Refreshing native plugins compatible for Editor in 0.98 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=5b23266caacd617bdafc70308301d6b3): Total: 0.038 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 91 unused Assets / (6.3 KB). Loaded Objects now: 8550.
+Memory consumption went from 283.0 MB to 283.0 MB.
+Total: 19.256192 ms (FindLiveObjects: 0.428425 ms CreateObjectMapping: 0.161013 ms MarkObjects: 18.455658 ms  DeleteObjects: 0.210335 ms)
+
+Start importing ProjectSettings/TagManager.asset using Guid(00000000000000003000000000000000) (LibraryAssetImporter) -> (artifact id: 'f082d97ef0f69509e196a5b75f7eb8bd') in 0.001397665 seconds
+Start importing ProjectSettings/ProjectSettings.asset using Guid(00000000000000004000000000000000) (LibraryAssetImporter) -> (artifact id: '170505b5e46c03c3788f7b3631c85e51') in 0.001486763 seconds
+Start importing Assets/Umbral/Art/UI/UI.spriteatlas using Guid(a5db45d671ac0a31abf6af06a4767c6a) (NativeFormatImporter) -> (artifact id: '854dcd7164c1af1f102ec951def5ddad') in 0.000898238 seconds
+Start importing Assets/Umbral/Art/Terrain/Terrain.spriteatlas using Guid(966175a60067e9e15993d8ed71ea7a42) (NativeFormatImporter) -> (artifact id: 'f9b90a1bbc83016a459d5636681698fe') in 0.001707888 seconds
+Start importing Assets/Umbral/Art/Enemies/Enemies.spriteatlas using Guid(da420a70b647c0856a3d629abe17e62c) (NativeFormatImporter) -> (artifact id: '4cb1458e61ad9cd32b383800bc71fcb3') in 0.000876386 seconds
+Start importing Assets/Umbral/Art/FX/FX.spriteatlas using Guid(dbc6ca7df724be5b8ae508c035ae6fdc) (NativeFormatImporter) -> (artifact id: '41081484bbde86a02ff43039e1c26404') in 0.000931329 seconds
+Start importing Assets/Umbral/Art/Units/Units.spriteatlas using Guid(edd83a4cc68abcf99a6a139c75ee85e5) (NativeFormatImporter) -> (artifact id: 'c9fb625993cf6500b768196110703fd5') in 0.000770718 seconds
+Start importing Assets/Umbral/Resources/Umbral/UmbralAssetCatalog.asset using Guid(2436a87ba6c6d439cb77ed1bdacd36c6) (NativeFormatImporter) -> (artifact id: '4faa7e6fb3a2de26543e7707f19cc03d') in 0.000863021 seconds
+Refreshing native plugins compatible for Editor in 0.77 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=33e20572501a88e26bc63c3a728a658b): Total: 0.049 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Scenes using Guid(c2d1b8e42ec4c973e9282c0d00276cc6) (DefaultImporter) -> (artifact id: '794b679eae35941dfc60ee81d5230711') in 0.002549038 seconds
+Start importing Assets/Umbral/Scenes/Bootstrap.unity using Guid(4bcfabe809f594cd981ec5d5bd469b87) (DefaultImporter) -> (artifact id: 'a997e23e539655d56e8c709d1971e407') in 0.000861899 seconds
+Refreshing native plugins compatible for Editor in 0.89 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=98e31d6790f4a2c75a90589c32769335): Total: 0.043 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 26 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 305 unused Assets / (10.2 MB). Loaded Objects now: 8418.
+Memory consumption went from 301.1 MB to 290.9 MB.
+Total: 16.334734 ms (FindLiveObjects: 0.505320 ms CreateObjectMapping: 0.170420 ms MarkObjects: 14.933522 ms  DeleteObjects: 0.723960 ms)
+
+Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset using Guid(2e498d1c8094910479dc3e1b768306a4) (NativeFormatImporter) -> (artifact id: '8a6fd236eeb86ff928953ca100f2700d') in 0.003772768 seconds
+Refreshing native plugins compatible for Editor in 0.84 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=31a0e8a594024ae4ba6c8c94c2e7691c): Total: 0.050 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing Assets/Umbral/Scenes/MainMenu.unity using Guid(885edf222e2674a2381a1cc25ca038a8) (DefaultImporter) -> (artifact id: 'edd0951490679138917af8d28c55f535') in 0.001259716 seconds
+Refreshing native plugins compatible for Editor in 0.83 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=edd8be57bfa89375590b69ad08f59e64): Total: 0.039 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 24 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 193 unused Assets / (56.3 KB). Loaded Objects now: 8429.
+Memory consumption went from 264.7 MB to 264.7 MB.
+Total: 14.960643 ms (FindLiveObjects: 0.541266 ms CreateObjectMapping: 0.169579 ms MarkObjects: 13.938914 ms  DeleteObjects: 0.309812 ms)
+
+Start importing Assets/Umbral/Scenes/Battle.unity using Guid(1ccca6a1e0db164c09ddf1392c954a1f) (DefaultImporter) -> (artifact id: '4a6335b5abdcacffc14bc19c2d3f1145') in 0.001316814 seconds
+Refreshing native plugins compatible for Editor in 0.84 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=b25a5a65765825ed693ea0c36f2cb499): Total: 0.037 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Start importing ProjectSettings/EditorBuildSettings.asset using Guid(0000000000000000b000000000000000) (LibraryAssetImporter) -> (artifact id: '5cd1be104b247afabd6f618b7042ab12') in 0.001456947 seconds
+Refreshing native plugins compatible for Editor in 0.94 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=23000f9b615ff8421ae2fe0afe7fd6ce): Total: 0.039 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Umbral] Project setup finished.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Umbral.EditorTools.UmbralProjectSetup:RunBatch () (at Assets/Umbral/Editor/UmbralProjectSetup.cs:58)
+
+(Filename: Assets/Umbral/Editor/UmbralProjectSetup.cs Line: 58)
+
+Batchmode quit successfully invoked - shutting down!
+Clearing [LiberationSans SDF - Fallback] dynamic font asset data.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+TMPro.EditorEventCallbacks/<>c:<InitializeFontAssetResourceChangeCallBacks>b__0_0 () (at ./Library/PackageCache/com.unity.ugui@5e3c170cdd2e/Editor/TMP/TMP_EditorResourceManager.cs:36)
+UnityEditor.EditorApplication:Internal_EditorApplicationQuit () (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:128)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@5e3c170cdd2e/Editor/TMP/TMP_EditorResourceManager.cs Line: 36)
+
+Start importing Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset using Guid(2e498d1c8094910479dc3e1b768306a4) (NativeFormatImporter) -> (artifact id: 'c3b60cb7915f8d23d3e475dac82118e7') in 0.002521617 seconds
+Refreshing native plugins compatible for Editor in 1.17 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=90589c57b8fdeb6b680417fddf0535b2): Total: 0.118 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+The command could not be loaded, possibly because:
+  * You intended to execute a .NET application:
+      The application 'build-server' does not exist.
+  * You intended to execute a .NET SDK command:
+      No .NET SDKs were found.
+
+Download a .NET SDK:
+https://aka.ms/dotnet-download
+
+Learn about SDK resolution:
+https://aka.ms/dotnet/sdk-not-found
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-raul-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-raul channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      ALC ILPP context 1 is unloading
+Cleanup mono
+debugger-agent: Unable to listen on 54
+Exiting batchmode successfully now!

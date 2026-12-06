@@ -1,0 +1,28 @@
+{
+    "name": "Umbral.Editor",
+    "rootNamespace": "Umbral.EditorTools",
+    "references": [
+        "Umbral.Domain",
+        "Umbral.Application",
+        "Umbral.Infrastructure",
+        "Umbral.Presentation",
+        "MCPForUnity.Editor",
+        "Unity.TextMeshPro",
+        "Unity.InputSystem",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "UnityEngine.UI",
+        "UnityEditor.TestRunner",
+        "UnityEngine.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

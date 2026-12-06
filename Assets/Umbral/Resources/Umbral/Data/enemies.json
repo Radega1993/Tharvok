@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "raider",
+      "name": "Saqueador",
+      "hp": 48,
+      "speedTilesPerSecond": 1.15,
+      "physicalResist": 0,
+      "magicResist": 0,
+      "air": false,
+      "goldReward": 7,
+      "leakDamage": 1,
+      "sprite": "raider"
+    },
+    {
+      "id": "runner",
+      "name": "Corredor",
+      "hp": 32,
+      "speedTilesPerSecond": 1.9,
+      "physicalResist": 0,
+      "magicResist": 0,
+      "air": false,
+      "goldReward": 6,
+      "leakDamage": 1,
+      "sprite": "runner"
+    },
+    {
+      "id": "armored",
+      "name": "Coraza errante",
+      "hp": 125,
+      "speedTilesPerSecond": 0.85,
+      "physicalResist": 0.45,
+      "magicResist": 0.05,
+      "air": false,
+      "goldReward": 12,
+      "leakDamage": 2,
+      "sprite": "armored"
+    },
+    {
+      "id": "wraith",
+      "name": "Espectro",
+      "hp": 90,
+      "speedTilesPerSecond": 1.15,
+      "physicalResist": 0.15,
+      "magicResist": 0.45,
+      "air": false,
+      "goldReward": 11,
+      "leakDamage": 1,
+      "sprite": "wraith"
+    },
+    {
+      "id": "harpy",
+      "name": "Hostigador alado",
+      "hp": 67,
+      "speedTilesPerSecond": 1.4,
+      "physicalResist": 0.05,
+      "magicResist": 0,
+      "air": true,
+      "goldReward": 10,
+      "leakDamage": 1,
+      "sprite": "harpy"
+    },
+    {
+      "id": "chieftain",
+      "name": "Caudillo del paso",
+      "hp": 680,
+      "speedTilesPerSecond": 0.65,
+      "physicalResist": 0.25,
+      "magicResist": 0.15,
+      "air": false,
+      "goldReward": 75,
+      "leakDamage": 5,
+      "sprite": "chieftain"
+    },
+    {
+      "id": "siege",
+      "name": "Coloso del Umbral",
+      "hp": 1100,
+      "speedTilesPerSecond": 0.52,
+      "physicalResist": 0.35,
+      "magicResist": 0.2,
+      "air": false,
+      "goldReward": 110,
+      "leakDamage": 6,
+      "sprite": "siege"
+    }
+  ]
+}

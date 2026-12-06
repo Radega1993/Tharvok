@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-06 09:52:30Z" end-time="2026-12-06 09:52:35Z" duration="4.6201865">
+  <test-suite type="TestSuite" id="1015" name="Bastiones del Umbral" fullname="Bastiones del Umbral" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-06 09:52:30Z" end-time="2026-12-06 09:52:35Z" duration="4.620187" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1008" name="Umbral.Tests.PlayMode.dll" fullname="/home/raul/games/THARVOK/Library/ScriptAssemblies/Umbral.Tests.PlayMode.dll" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-06 09:52:30Z" end-time="2026-12-06 09:52:35Z" duration="4.609878" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="204335" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1009" name="Umbral" fullname="Umbral" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-06 09:52:30Z" end-time="2026-12-06 09:52:35Z" duration="4.609014" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1010" name="Tests" fullname="Umbral.Tests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-06 09:52:30Z" end-time="2026-12-06 09:52:35Z" duration="4.608787" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1011" name="PlayMode" fullname="Umbral.Tests.PlayMode" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-06 09:52:30Z" end-time="2026-12-06 09:52:35Z" duration="4.608475" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="BattleSliceTests" fullname="Umbral.Tests.PlayMode.BattleSliceTests" classname="Umbral.Tests.PlayMode.BattleSliceTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-06 09:52:30Z" end-time="2026-12-06 09:52:32Z" duration="1.738341" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1002" name="Menu_OpensBattle_PlacementAndResize" fullname="Umbral.Tests.PlayMode.BattleSliceTests.Menu_OpensBattle_PlacementAndResize" methodname="Menu_OpensBattle_PlacementAndResize" classname="Umbral.Tests.PlayMode.BattleSliceTests" runstate="Runnable" seed="1780623139" result="Passed" start-time="2026-12-06 09:52:30Z" end-time="2026-12-06 09:52:32Z" duration="1.726975" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1003" name="MainMenuFlowTests" fullname="Umbral.Tests.PlayMode.MainMenuFlowTests" classname="Umbral.Tests.PlayMode.MainMenuFlowTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-06 09:52:32Z" end-time="2026-12-06 09:52:33Z" duration="0.777776" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1004" name="MainMenu_OpensBattle_WithoutCombat" fullname="Umbral.Tests.PlayMode.MainMenuFlowTests.MainMenu_OpensBattle_WithoutCombat" methodname="MainMenu_OpensBattle_WithoutCombat" classname="Umbral.Tests.PlayMode.MainMenuFlowTests" runstate="Runnable" seed="2131130951" result="Passed" start-time="2026-12-06 09:52:32Z" end-time="2026-12-06 09:52:33Z" duration="0.774070" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1005" name="Sprint3FlowTests" fullname="Umbral.Tests.PlayMode.Sprint3FlowTests" classname="Umbral.Tests.PlayMode.Sprint3FlowTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-06 09:52:33Z" end-time="2026-12-06 09:52:35Z" duration="2.091115" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1006" name="Company_AndLockedRoute_ThenAbandon_KeepsZeroXp" fullname="Umbral.Tests.PlayMode.Sprint3FlowTests.Company_AndLockedRoute_ThenAbandon_KeepsZeroXp" methodname="Company_AndLockedRoute_ThenAbandon_KeepsZeroXp" classname="Umbral.Tests.PlayMode.Sprint3FlowTests" runstate="Runnable" seed="550460393" result="Passed" start-time="2026-12-06 09:52:33Z" end-time="2026-12-06 09:52:34Z" duration="1.100778" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1007" name="Defeat_ShowsResult_AndStoresXp" fullname="Umbral.Tests.PlayMode.Sprint3FlowTests.Defeat_ShowsResult_AndStoresXp" methodname="Defeat_ShowsResult_AndStoresXp" classname="Umbral.Tests.PlayMode.Sprint3FlowTests" runstate="Runnable" seed="1591289647" result="Passed" start-time="2026-12-06 09:52:34Z" end-time="2026-12-06 09:52:35Z" duration="0.988858" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: /home/raul/.config/unity3d/DefaultCompany/Bastiones del Umbral/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,13 @@
+﻿id;sourceCardId;name;race;className;portrait;deployCost;damage;intervalSeconds;rangeTiles;damageType;targetsAir;effect;effectMagnitude;effectSeconds;unlockAfterRoute;sprite
+defender;WZ1-027;Defensor del Bastión;Enano;Guerrero;03-enano.png;55;18;1.1;1.7;physical;False;none;0;0;0;defender
+archer;WZ1-031;Arquera de Hoja Clara;Elfo;Explorador;07-elfo.png;65;13;0.7;3.8;physical;True;none;0;0;0;archer
+runemage;WZ1-028;Maestra Rúnica Enana;Enano;Mago;03-enano.png;85;22;1.25;3.0;magic;False;splash;0.9;0;0;runemage
+groshak;WZ2-046;Escaladora de Basalto;Groshak;Guerrero;08-groshak.png;95;40;1.5;1.8;physical;False;slow;0.25;1.8;1;groshak
+korax;WZ2-037;Arquera de Pluma Azur;Korax;Explorador;01-k-rax.png;100;22;0.8;4.4;physical;True;none;0;0;1;korax
+lincer;WZ3-097;Tiradora del Farol Azul;Lincer;Explorador;02-lincer.png;90;30;1.4;5.0;physical;True;none;0;0;2;lincer
+alchemist;WZ2-051;Destilador de Aceite;Goblin;Pícaro;10-goblin.png;70;9;1.2;3.1;magic;False;slow;0.35;2.5;1;alchemist
+bard;WZ2-048;Baladista de la Brasa;Draxxis;Bardo;05-draxxis.png;80;0;1.0;2.8;none;False;hasteAura;0.18;0;1;bard
+cleric;WZ2-004;Centinela de la Primera Luz;Humano;Clérigo;11-humano.png;90;0;1.0;2.8;none;False;damageAura;0.18;0;2;cleric
+necromancer;WZ2-022;Tejedora de Lamentos;Orco;Nigromante;09-orco.png;100;26;1.45;3.1;magic;False;splash;1.2;0;2;necromancer
+gnoll;WZ1-036;Guardián del Cubil;Gnoll;Guerrero;04-gnoll.png;65;14;0.75;1.8;physical;False;none;0;0;1;gnoll
+orc;WZ2-053;Chocador de Sangre;Orco;Guerrero;09-orco.png;90;37;1.4;1.9;physical;False;none;0;0;2;orc

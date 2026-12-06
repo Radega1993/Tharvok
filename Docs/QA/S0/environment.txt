@@ -1,0 +1,11 @@
+unity=6000.3.20f1
+product=Bastiones del Umbral
+colorSpace=Linear
+pipeline=URP 2D (template UniversalRP, not migrated)
+orientation=LandscapeLeft
+runInBackground=False
+module=LinuxStandaloneSupport
+module=WebGLSupport
+module=WindowsStandaloneSupport
+androidModule=False
+iosModule=False

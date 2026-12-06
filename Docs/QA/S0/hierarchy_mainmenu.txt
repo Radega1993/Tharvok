@@ -1,0 +1,15 @@
+Main Camera
+EventSystem
+Canvas
+  SafeArea
+    MenuPanel
+      Title
+      PlayButton
+        Label
+      CompanyButton
+        Label
+      CodexButton
+        Label
+      SettingsButton
+        Label
+      MenuStatus

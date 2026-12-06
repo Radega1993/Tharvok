@@ -1,0 +1,22 @@
+{
+    "name": "Umbral.Presentation",
+    "rootNamespace": "Umbral.Presentation",
+    "references": [
+        "Umbral.Domain",
+        "Umbral.Application",
+        "Umbral.Infrastructure",
+        "Unity.TextMeshPro",
+        "Unity.InputSystem",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

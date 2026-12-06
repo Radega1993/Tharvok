@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "tickHz": 20,
+  "maxBattleTier": 3,
+  "battleTierMultipliers": [
+    1,
+    1.5,
+    2.1
+  ],
+  "battleUpgradeCostMultipliers": [
+    0.65,
+    1.05
+  ],
+  "sellRefundFraction": 0.65,
+  "maxPersistentRank": 10,
+  "persistentDamagePerRank": 0.03,
+  "xpPerWave": 10,
+  "xpRankBase": 70,
+  "xpRankIncrement": 25,
+  "maxSpeedMultiplier": 2,
+  "slowCap": 0.5,
+  "auraCap": 0.25,
+  "minAttackIntervalSeconds": 0.2,
+  "maxActiveEnemies": 180,
+  "maxActiveProjectiles": 128
+}

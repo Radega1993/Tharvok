@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Units
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 2
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: e02f411dba66ab2ff83fb96ae4676130, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - ccbac2602577d7414aab856c194cb1a9: -1939902212351353435
+    - f864e7c2850fdbdd1ac062a6a0a964f0: 6362832775884612094
+    - 7800a4e372fa5ff9cbe292ddf0fd323a: 5584429289272126256
+    - 0a074e5798fca44548b463d2aace22d9: -6804017256180395445
+    - 393c90799d94c731583e43011f612b5f: -4412621582066746438
+    - 63fc818b15a1fcb71829c1fb690d96e9: 4506250295028507687
+    - edee51bc2b64129c9b852d65579af1cd: 5731584507761909605
+    - 4ddb30dc4cfbdbff180377b67c14116d: 7729220042509911474
+    - 35fe2d1d10affd3ef95a2c9b7aeef628: -459674218929885400
+    - 21dd670efde4863e9a44fb8b8ced2886: -4249693664008208716
+    - 8b5831be2c97f3f709361588664a040e: 6827626006604759460
+    - 5de6a09f141523609b44eb5039735c14: 6896976805999716970
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: -1939902212351353435, guid: ccbac2602577d7414aab856c194cb1a9, type: 3}
+  - {fileID: 6362832775884612094, guid: f864e7c2850fdbdd1ac062a6a0a964f0, type: 3}
+  - {fileID: 5584429289272126256, guid: 7800a4e372fa5ff9cbe292ddf0fd323a, type: 3}
+  - {fileID: -6804017256180395445, guid: 0a074e5798fca44548b463d2aace22d9, type: 3}
+  - {fileID: -4412621582066746438, guid: 393c90799d94c731583e43011f612b5f, type: 3}
+  - {fileID: 4506250295028507687, guid: 63fc818b15a1fcb71829c1fb690d96e9, type: 3}
+  - {fileID: 5731584507761909605, guid: edee51bc2b64129c9b852d65579af1cd, type: 3}
+  - {fileID: 7729220042509911474, guid: 4ddb30dc4cfbdbff180377b67c14116d, type: 3}
+  - {fileID: -459674218929885400, guid: 35fe2d1d10affd3ef95a2c9b7aeef628, type: 3}
+  - {fileID: -4249693664008208716, guid: 21dd670efde4863e9a44fb8b8ced2886, type: 3}
+  - {fileID: 6827626006604759460, guid: 8b5831be2c97f3f709361588664a040e, type: 3}
+  - {fileID: 6896976805999716970, guid: 5de6a09f141523609b44eb5039735c14, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - groshak_0
+  - orc_0
+  - defender_0
+  - alchemist_0
+  - necromancer_0
+  - bard_0
+  - archer_0
+  - gnoll_0
+  - runemage_0
+  - cleric_0
+  - lincer_0
+  - korax_0
+  m_RenderDataMap: {}
+  m_Tag: Units
+  m_IsVariant: 0

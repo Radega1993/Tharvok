@@ -1,0 +1,1 @@
+PASS structural: 12 units, 7 enemies, 3 maps, 45 waves; asset references and audio valid. No Unity execution/balance validation.

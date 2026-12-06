@@ -1,0 +1,12 @@
+Main Camera
+EventSystem
+Map
+Canvas
+  SafeArea
+    TopBar
+      BattleTitle
+      BackButton
+        Label
+    BottomBar
+      BattleStatus
+BattleShell

@@ -1,0 +1,43 @@
+# Caché de Unity. Se regenera al abrir el proyecto.
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Jugador local. Se vuelve a generar con Umbral/Build/Linux x64.
+/[Bb]uilds/
+
+# Volcados y basura del editor.
+mono_crash*.blob
+sysinfo.txt
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+.vs/
+.gradle/
+ExportedObj/
+.consulo/
+*.apk
+*.aab
+*.unitypackage
+*.app
+crashlytics-buildid.txt
+~$*
+*~
+.DS_Store
+Thumbs.db

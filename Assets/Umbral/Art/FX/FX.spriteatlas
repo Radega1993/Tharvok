@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FX
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 2
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: af5b4f594ce95f152a809d9f014c1aa8, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 8ddb7ef1d54093af1901572502bbac05: 3439832132484978033
+    - c95c1e2717c38c041a957cab226e1dfb: 105169053199506356
+    - bdbeacab8f1443744afcb9673640e92f: 8101814991177344531
+    - 1691063c8ce9a42c1bfd2c24db1c2127: -3561148701943319872
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 3439832132484978033, guid: 8ddb7ef1d54093af1901572502bbac05, type: 3}
+  - {fileID: 105169053199506356, guid: c95c1e2717c38c041a957cab226e1dfb, type: 3}
+  - {fileID: 8101814991177344531, guid: bdbeacab8f1443744afcb9673640e92f, type: 3}
+  - {fileID: -3561148701943319872, guid: 1691063c8ce9a42c1bfd2c24db1c2127, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - impact_0
+  - projectile_0
+  - aura_0
+  - target_0
+  m_RenderDataMap: {}
+  m_Tag: FX
+  m_IsVariant: 0

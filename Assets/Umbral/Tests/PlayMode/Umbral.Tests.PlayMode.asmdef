@@ -1,0 +1,24 @@
+{
+    "name": "Umbral.Tests.PlayMode",
+    "rootNamespace": "Umbral.Tests.PlayMode",
+    "references": [
+        "Umbral.Presentation",
+        "Umbral.Application",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "noEngineReferences": false
+}
