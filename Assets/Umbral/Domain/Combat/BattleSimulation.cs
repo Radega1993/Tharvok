@@ -2,13 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using Umbral.Domain.Content;
 
 namespace Umbral.Domain.Combat
 {
     /// <summary>
     /// Deterministic 20 Hz battle. Commands apply when accepted. Tick advances one fixed step.
     /// </summary>
-    public sealed class BattleSimulation
+    public sealed partial class BattleSimulation
     {
         readonly BattleRules _rules;
         readonly PathCourse _path;
@@ -21,6 +22,7 @@ namespace Umbral.Domain.Combat
         readonly List<EnemyRuntime> _alive = new List<EnemyRuntime>();
         readonly List<ScheduledSpawn> _spawns = new List<ScheduledSpawn>();
         readonly List<BattleEvent> _events = new List<BattleEvent>();
+        readonly List<EnemyRuntime> _pick = new List<EnemyRuntime>();
         int _spawnCursor;
         int _nextEntity = 1;
         int _sequence;
@@ -212,7 +214,10 @@ namespace Umbral.Domain.Combat
                 SlotY = slot.Y,
                 Tier = 1,
                 Rank = RankOf(spec.Id),
-                Priority = TargetPriority.First,
+                Priority = spec.PrefersAir ? TargetPriority.Air : TargetPriority.First,
+                PulseTicks = spec.HasKit && spec.Kit.Ability.PulseSeconds > 0d
+                    ? TimeQuantizer.SecondsToTicks(spec.Kit.Ability.PulseSeconds)
+                    : 0,
                 Cooldown = 0,
                 Level = 1,
                 Invested = invested
@@ -416,6 +421,9 @@ namespace Umbral.Domain.Combat
             _events.Clear();
             TickCount++;
             SpawnDue();
+            TickFoes();
+            TickDots();
+            TickPulses();
             AttackAll();
             ResolveDeaths();
             MoveAlive();
@@ -479,7 +487,10 @@ namespace Umbral.Domain.Combat
                     Invested = unit.Invested,
                     Token = unit.Token,
                     Level = unit.Level < 1 ? 1 : unit.Level,
-                    CanUpgrade = !IsSupport(unit.Spec) && unit.Tier < _rules.MaxBattleTier
+                    CanUpgrade = !IsSupport(unit.Spec) && unit.Tier < _rules.MaxBattleTier,
+                    DamageDone = unit.DamageDone,
+                    Kills = unit.Kills,
+                    TargetsAir = unit.Spec.TargetsAir
                 };
             }
 
@@ -615,6 +626,7 @@ namespace Umbral.Domain.Combat
                     Bounty = spawn.Bounty,
                     SpeedScale = spawn.SpeedScale <= 0d ? 1d : spawn.SpeedScale
                 };
+                PrepareFoe(enemy);
                 _alive.Add(enemy);
                 _path.Sample(0d, out double x, out double y);
                 AddEvent(BattleEventKind.Spawned, enemy.Id, 0, enemy.Spec.Id, enemy.Hp, x, y, 0d, 0d);
@@ -653,9 +665,17 @@ namespace Umbral.Domain.Combat
 
         void Strike(UnitRuntime unit, EnemyRuntime target)
         {
+            if (unit.Spec.HasKit)
+            {
+                StrikeKit(unit, target);
+                unit.Cooldown = AttackIntervalTicks(unit);
+                return;
+            }
+
             _path.Sample(target.Distance, out double tx, out double ty);
             double amount = DamageAgainst(unit, target);
             ApplyDamage(target, amount);
+            CreditStrike(unit, target, amount);
             AddEvent(BattleEventKind.Attacked, unit.Id, target.Id, unit.Spec.Id, amount, SlotX(unit), SlotY(unit), tx, ty);
             AddEvent(BattleEventKind.Damaged, target.Id, unit.Id, target.Spec.Id, amount, tx, ty, 0d, 0d);
             ApplyOnHit(unit, target);
@@ -677,6 +697,7 @@ namespace Umbral.Domain.Combat
                     continue;
                 double splash = DamageAgainst(unit, other);
                 ApplyDamage(other, splash);
+                CreditStrike(unit, other, splash);
                 AddEvent(BattleEventKind.Damaged, other.Id, unit.Id, other.Spec.Id, splash, ox, oy, 0d, 0d);
             }
         }
@@ -685,19 +706,31 @@ namespace Umbral.Domain.Combat
         {
             if (unit.Spec.Effect != UnitEffect.Slow)
                 return;
-            double fraction = unit.Spec.EffectMagnitude;
-            if (fraction > _rules.SlowCap)
-                fraction = _rules.SlowCap;
-            if (fraction <= target.SlowFraction)
-                return;
-            target.SlowFraction = fraction;
-            target.SlowTicks = TimeQuantizer.SecondsToTicks(unit.Spec.EffectSeconds);
+            ApplySlow(target, unit.Spec.EffectMagnitude, unit.Spec.EffectSeconds);
         }
 
         void ApplyDamage(EnemyRuntime enemy, double amount)
         {
+            if (amount < 0d)
+                amount = 0d;
+            if (enemy.Shield > 0d && amount > 0d)
+            {
+                double absorbed = amount < enemy.Shield ? amount : enemy.Shield;
+                enemy.Shield = BattleMath.RoundMilli(enemy.Shield - absorbed);
+                amount -= absorbed;
+            }
+
             double next = BattleMath.RoundMilli(enemy.Hp - amount);
             enemy.Hp = next < 0d ? 0d : next;
+            SummonAtHealth(enemy);
+        }
+
+        void CreditStrike(UnitRuntime unit, EnemyRuntime enemy, double amount)
+        {
+            if (unit == null || enemy == null || amount <= 0d)
+                return;
+            unit.DamageDone = BattleMath.RoundMilli(unit.DamageDone + amount);
+            enemy.LastHitter = unit.Id;
         }
 
         double DamageAgainst(UnitRuntime unit, EnemyRuntime enemy)
@@ -707,18 +740,8 @@ namespace Umbral.Domain.Combat
             if (unit.Spec.PreparedStrike)
             {
                 double auraOnly = 1d + DamageAuraFor(unit);
-                double physicalResist = enemy.Spec.PhysicalResist;
-                double magicResist = enemy.Spec.MagicResist;
-                if (physicalResist < 0d)
-                    physicalResist = 0d;
-                if (magicResist < 0d)
-                    magicResist = 0d;
-                if (physicalResist > 0.90d)
-                    physicalResist = 0.90d;
-                if (magicResist > 0.90d)
-                    magicResist = 0.90d;
-                double physical = unit.Spec.Damage * (1d - physicalResist);
-                double magic = unit.Spec.MagicDamage * (1d - magicResist);
+                double physical = unit.Spec.Damage * (1d - PhysicalResistOf(enemy));
+                double magic = unit.Spec.MagicDamage * BurnOf(enemy) * (1d - MagicResistOf(enemy));
                 return BattleMath.RoundMilli((physical + magic) * auraOnly);
             }
 
@@ -727,12 +750,9 @@ namespace Umbral.Domain.Combat
             int level = unit.Level < 1 ? 1 : unit.Level;
             double growth = 1d + (level - 1) * _rules.PersistentDamagePerRank;
             double aura = DamageAuraFor(unit);
-            double resist = unit.Spec.DamageKind == DamageKind.Magic ? enemy.Spec.MagicResist : enemy.Spec.PhysicalResist;
-            if (resist < 0d)
-                resist = 0d;
-            if (resist > 0.90d)
-                resist = 0.90d;
-            return BattleMath.RoundMilli(unit.Spec.Damage * tier * rank * growth * (1d + aura) * (1d - resist));
+            double resist = unit.Spec.DamageKind == DamageKind.Magic ? MagicResistOf(enemy) : PhysicalResistOf(enemy);
+            double burn = unit.Spec.DamageKind == DamageKind.Magic ? BurnOf(enemy) : 1d;
+            return BattleMath.RoundMilli(unit.Spec.Damage * tier * rank * growth * (1d + aura) * burn * (1d - resist));
         }
 
         double TierMultiplier(int tier)
@@ -750,6 +770,8 @@ namespace Umbral.Domain.Combat
             {
                 UnitRuntime aura = _deployed[i];
                 if (aura.Id == receiver.Id || aura.Spec.Effect != UnitEffect.DamageAura)
+                    continue;
+                if (receiver.Spec.HasKit && !receiver.Spec.Kit.Attacks)
                     continue;
                 if (!Within(receiver, aura))
                     continue;
@@ -791,11 +813,45 @@ namespace Umbral.Domain.Combat
 
         int AttackIntervalTicks(UnitRuntime unit)
         {
-            double seconds = unit.Spec.IntervalSeconds * (1d - HasteFor(unit));
-            if (seconds < _rules.MinAttackIntervalSeconds)
-                seconds = _rules.MinAttackIntervalSeconds;
+            double seconds;
+            if (unit.Spec.PreparedStrike && unit.Spec.BaseInterval > 0d)
+            {
+                double haste = unit.HasteTicks > 0 ? unit.HasteFraction : 0d;
+                double aura = HasteFor(unit);
+                if (aura > haste)
+                    haste = aura;
+                double cut = unit.Spec.CooldownCut + haste;
+                if (cut < 0d)
+                    cut = 0d;
+                if (cut > 0.40d)
+                    cut = 0.40d;
+                seconds = unit.Spec.BaseInterval * (1d - cut);
+                if (seconds < 0.35d)
+                    seconds = 0.35d;
+            }
+            else
+            {
+                seconds = unit.Spec.IntervalSeconds * (1d - HasteFor(unit));
+                if (seconds < _rules.MinAttackIntervalSeconds)
+                    seconds = _rules.MinAttackIntervalSeconds;
+            }
+
             int ticks = TimeQuantizer.SecondsToTicks(seconds);
             return ticks < 1 ? 1 : ticks;
+        }
+
+        void ApplySlow(EnemyRuntime target, double fraction, double seconds)
+        {
+            if (target == null || fraction <= 0d || seconds <= 0d)
+                return;
+            seconds *= ControlSlowScale(target);
+            double cap = target.Spec != null && target.Spec.Boss ? 0.25d : _rules.SlowCap;
+            if (fraction > cap)
+                fraction = cap;
+            if (target.SlowTicks > 0 && fraction <= target.SlowFraction)
+                return;
+            target.SlowFraction = fraction;
+            target.SlowTicks = TimeQuantizer.SecondsToTicks(seconds);
         }
 
         EnemyRuntime SelectTarget(UnitRuntime unit)
@@ -837,6 +893,23 @@ namespace Umbral.Domain.Combat
                 case TargetPriority.Nearest:
                     cmp = candidateDistSq.CompareTo(bestDistSq);
                     break;
+                case TargetPriority.Air:
+                    int air = (Flying(candidate) ? 0 : 1).CompareTo(Flying(best) ? 0 : 1);
+                    cmp = air != 0 ? air : best.Distance.CompareTo(candidate.Distance);
+                    break;
+                case TargetPriority.Weakest:
+                    cmp = candidate.Hp.CompareTo(best.Hp);
+                    break;
+                case TargetPriority.Armored:
+                    cmp = ArmorOf(best).CompareTo(ArmorOf(candidate));
+                    break;
+                case TargetPriority.Warded:
+                    cmp = WardOf(best).CompareTo(WardOf(candidate));
+                    break;
+                case TargetPriority.Elite:
+                    int elite = (Marked(candidate) ? 0 : 1).CompareTo(Marked(best) ? 0 : 1);
+                    cmp = elite != 0 ? elite : best.Distance.CompareTo(candidate.Distance);
+                    break;
                 default:
                     cmp = best.Distance.CompareTo(candidate.Distance);
                     break;
@@ -847,9 +920,12 @@ namespace Umbral.Domain.Combat
             return cmp < 0;
         }
 
-        static bool CanTarget(UnitRuntime unit, EnemyRuntime enemy)
+        bool CanTarget(UnitRuntime unit, EnemyRuntime enemy)
         {
-            if (enemy.Spec.Air && !unit.Spec.TargetsAir)
+            if (Concealed(enemy))
+                return false;
+            bool flying = enemy.UseAirOverride ? enemy.AirOverride : enemy.Spec.Air;
+            if (flying && !unit.Spec.TargetsAir && !AllEligible(enemy))
                 return false;
             return true;
         }
@@ -865,6 +941,8 @@ namespace Umbral.Domain.Combat
                 int bounty = enemy.Bounty >= 0 ? enemy.Bounty : enemy.Spec.GoldReward;
                 Gold += bounty;
                 Kills++;
+                CreditKill(enemy);
+                SpawnChildren(enemy);
                 _path.Sample(enemy.Distance, out double x, out double y);
                 AddEvent(BattleEventKind.Killed, enemy.Id, 0, enemy.Spec.Id, bounty, x, y, 0d, 0d);
                 _alive.RemoveAt(i);
@@ -877,8 +955,10 @@ namespace Umbral.Domain.Combat
             for (int i = 0; i < _alive.Count; i++)
             {
                 EnemyRuntime enemy = _alive[i];
-                double slow = enemy.SlowTicks > 0 ? enemy.SlowFraction : 0d;
-                double speed = enemy.Spec.SpeedTilesPerSecond * enemy.SpeedScale * (1d - slow);
+            double slow = enemy.RootTicks > 0 ? 1d : enemy.SlowTicks > 0 ? enemy.SlowFraction : 0d;
+            double phase = enemy.PhaseSpeed <= 0d ? 1d : enemy.PhaseSpeed;
+            double haste = enemy.AuraSpeed <= 0d ? 1d : enemy.AuraSpeed;
+            double speed = enemy.Spec.SpeedTilesPerSecond * enemy.SpeedScale * phase * haste * (1d - slow);
                 enemy.Distance += speed * stepScale;
                 if (enemy.SlowTicks > 0)
                     enemy.SlowTicks--;
@@ -1073,9 +1153,18 @@ namespace Umbral.Domain.Combat
             public TargetPriority Priority;
             public int Cooldown;
             public bool Held;
+            public int AttackCount;
+            public int FollowUpLeft;
+            public double FollowUpBonus;
+            public int PulseTicks;
+            public int HasteTicks;
+            public double HasteFraction;
             public int Level = 1;
             public int Invested;
-        }
+        public double DamageDone;
+        public int Kills;
+        public bool TargetsAir;
+    }
 
         sealed class EnemyRuntime
         {
@@ -1086,9 +1175,32 @@ namespace Umbral.Domain.Combat
             public double Distance;
             public int SlowTicks;
             public double SlowFraction;
+            public int RootTicks;
+            public int VulnTicks;
+            public double Vuln;
+            public int PhysShredTicks;
+            public double PhysShred;
+            public int MagicShredTicks;
+            public double MagicShred;
+            public readonly DotRuntime[] Dots = new DotRuntime[3];
             public bool Settled;
             public int Bounty = -1;
             public double SpeedScale = 1d;
+            public double Shield;
+            public bool PhaseFired;
+            public int SummonMask;
+            public int HealClock;
+            public int CleanseClock;
+            public int CycleTick;
+            public double AuraPhysical;
+            public double AuraMagic;
+            public double AuraSpeed = 1d;
+            public double PhasePhysical;
+            public double PhaseMagic;
+            public double PhaseSpeed = 1d;
+            public bool UseAirOverride;
+            public bool AirOverride;
+            public int LastHitter;
         }
 
         struct ScheduledSpawn
@@ -1120,6 +1232,9 @@ namespace Umbral.Domain.Combat
         public string Token;
         public int Level;
         public bool CanUpgrade;
+        public double DamageDone;
+        public int Kills;
+        public bool TargetsAir;
     }
 
     public struct EnemyView

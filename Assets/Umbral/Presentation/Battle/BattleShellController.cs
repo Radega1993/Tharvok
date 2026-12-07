@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
 using TMPro;
 using Umbral.Application.BattleSession;
 using Umbral.Application.Content;
@@ -57,6 +58,7 @@ namespace Umbral.Presentation.Battle
         TMP_Text _autoLabel;
         TMP_Text _repeatLabel;
         float _autoLeft;
+        float _openedAt;
         bool _autoArmed;
         bool _dragging;
         bool _choosing;
@@ -95,6 +97,7 @@ namespace Umbral.Presentation.Battle
         void Start()
         {
             UnityEngine.Application.runInBackground = true;
+            _openedAt = Time.realtimeSinceStartup;
             if (backLabel != null)
             {
                 backLabel.font = ArtSkin.BodyFont(backLabel.font);
@@ -606,7 +609,7 @@ namespace Umbral.Presentation.Battle
                     current = units[i].Priority;
             }
 
-            TargetPriority next = current == TargetPriority.Nearest ? TargetPriority.First : current + 1;
+            TargetPriority next = current == TargetPriority.Elite ? TargetPriority.First : current + 1;
             ShowCommand(_simulation.TrySetPriority(_selectedEntity, next));
         }
 
@@ -637,7 +640,10 @@ namespace Umbral.Presentation.Battle
             if (battleEvent.Kind == BattleEventKind.Attacked && _world != null && !UiMetrics.ReduceVfx)
                 _world.PlayAttack(battleEvent, StyleOf(battleEvent));
             if (battleEvent.Kind == BattleEventKind.Damaged && _world != null)
+            {
                 _world.FlashEnemy(battleEvent.EntityId);
+                _world.FloatDamage(battleEvent.X, battleEvent.Y, battleEvent.Amount, battleEvent.Token);
+            }
 #if UNITY_ANDROID || UNITY_IOS
             if (battleEvent.Kind == BattleEventKind.UnitPlaced && UiMetrics.Vibration)
                 Handheld.Vibrate();
@@ -753,7 +759,12 @@ namespace Umbral.Presentation.Battle
                 return;
             int purse = ProfileService.Profile == null ? 0 : ProfileService.Profile.Purse;
             if (_gold != null)
+            {
                 _gold.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.gold"), purse);
+                int rate = FarmPolicy.GoldPerMinute(_earnedGold, Time.realtimeSinceStartup - _openedAt);
+                if (rate > 0)
+                    _gold.text += " · " + rate.ToString(CultureInfo.InvariantCulture) + Loc.Get("ui.battle.per_minute");
+            }
             SyncLevels();
             RefreshTeamLabels();
             if (_autoLabel != null)
@@ -770,6 +781,8 @@ namespace Umbral.Presentation.Battle
                 int shown = _simulation.CurrentWaveNumber == 0 ? _simulation.NextWaveNumber : _simulation.CurrentWaveNumber;
                 string number = shown == 0 ? "—" : shown.ToString(CultureInfo.InvariantCulture);
                 _wave.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.wave"), number, _simulation.WaveCount);
+                if (_simulation.CanStartWave)
+                    _wave.text += WavePreview(shown);
             }
 
             if (_pauseLabel != null)
@@ -856,6 +869,64 @@ namespace Umbral.Presentation.Battle
             UiFactory.Button("AbandonCancel", column, font, Loc.Get("ui.common.cancel"), () => DestroyOverlay("AbandonOverlay"));
         }
 
+        string WavePreview(int number)
+        {
+            if (!CampaignPlan.IsLoaded || number < 1)
+                return string.Empty;
+            List<WaveDefinition> waves = CampaignPlan.Waves(routeId);
+            WaveDefinition wave = null;
+            for (int i = 0; i < waves.Count; i++)
+            {
+                if (waves[i].Number == number)
+                    wave = waves[i];
+            }
+
+            if (wave == null || wave.Groups == null || wave.Groups.Count == 0)
+                return string.Empty;
+            var text = new StringBuilder();
+            for (int i = 0; i < wave.Groups.Count && i < 4; i++)
+            {
+                WaveGroupDefinition group = wave.Groups[i];
+                if (i > 0)
+                    text.Append(" · ");
+                text.Append(group.Count.ToString(CultureInfo.InvariantCulture)).Append(' ').Append(group.EnemyId);
+            }
+
+            if (BlindToAir(wave))
+                text.Append("\n").Append(Loc.Get("ui.battle.blind_air"));
+            return "\n" + text;
+        }
+
+        bool BlindToAir(WaveDefinition wave)
+        {
+            if (_simulation == null || wave == null || wave.Groups == null)
+                return false;
+            bool air = false;
+            List<EnemyDefinition> foes = CampaignPlan.IsLoaded ? CampaignPlan.Enemies() : null;
+            for (int i = 0; i < wave.Groups.Count && !air; i++)
+            {
+                string id = wave.Groups[i].EnemyId;
+                if (foes == null)
+                    continue;
+                for (int f = 0; f < foes.Count; f++)
+                {
+                    if (foes[f].Id == id && foes[f].Air)
+                        air = true;
+                }
+            }
+
+            if (!air)
+                return false;
+            UnitView[] units = _simulation.CopyUnits();
+            for (int i = 0; i < units.Length; i++)
+            {
+                if (!units[i].TargetsAir)
+                    return true;
+            }
+
+            return false;
+        }
+
         void ShowResult(RunOutcome outcome, SettlementReport report)
         {
             DestroyOverlay("AbandonOverlay");
@@ -882,9 +953,35 @@ namespace Umbral.Presentation.Battle
             int purse = ProfileService.Profile == null ? 0 : ProfileService.Profile.Purse;
             int stars = ProfileService.Profile == null ? 0 : ProfileService.Profile.Stars;
             UiFactory.Label("ResultGold", column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.result.gold"), _earnedGold));
+            double elapsed = Time.realtimeSinceStartup - _openedAt;
+            UiFactory.Label("ResultRate", column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.result.rate"), FarmPolicy.GoldPerMinute(_earnedGold, elapsed)));
+            if (ProfileService.Profile != null)
+            {
+                FarmPolicy.Remember(ProfileService.Profile, routeId, outcome.WaveReached, _earnedGold, outcome.Finish.ToString().ToLowerInvariant());
+                ProfileService.Save();
+            }
             UiFactory.Label("ResultPurse", column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.result.purse"), purse));
             UiFactory.Label("ResultStars", column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.result.stars"), _starsEarned, stars));
-            if (outcome.Finish == RunFinish.Defeat && RepeatMode() != 0)
+            if (_simulation != null)
+            {
+                UnitView[] deployed = _simulation.CopyUnits();
+                for (int i = 0; i < deployed.Length; i++)
+                {
+                    if (deployed[i].DamageDone <= 0d && deployed[i].Kills <= 0)
+                        continue;
+                    UiFactory.Label("ResultBlow_" + deployed[i].EntityId, column, font, string.Format(
+                        CultureInfo.InvariantCulture,
+                        Loc.Get("ui.result.blows"),
+                        deployed[i].UnitId,
+                        deployed[i].DamageDone.ToString("0.#", CultureInfo.InvariantCulture),
+                        deployed[i].Kills));
+                }
+            }
+
+            bool farmStop = FarmPolicy.Stop(ProfileService.Profile, outcome.Finish == RunFinish.Defeat, purse, Time.realtimeSinceStartup - _openedAt);
+            if (farmStop && ProfileService.Profile != null)
+                ProfileService.Save();
+            if (outcome.Finish == RunFinish.Defeat && RepeatMode() != 0 && !farmStop)
             {
                 RestartRun(RepeatMode());
                 return;

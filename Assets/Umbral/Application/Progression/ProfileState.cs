@@ -64,5 +64,34 @@ namespace Umbral.Application.Progression
         public List<string> Presets = new List<string>();
         public List<string> ClaimedContracts = new List<string>();
         public List<string> CampaignClears = new List<string>();
+        public List<SavedFormation> Formations = new List<SavedFormation>();
+        public int FarmStopDefeats;
+        public int FarmStopGold;
+        public int FarmStopSeconds;
+        public int FarmDefeatStreak;
+        public int TutorialStep;
+        public bool TutorialSkipped;
+        public List<RunNote> History = new List<RunNote>();
+    }
+
+    public sealed class RunNote
+    {
+        public string RouteId = string.Empty;
+        public int Wave;
+        public int Gold;
+        public string Finish = string.Empty;
+        public string AtUtc = string.Empty;
+    }
+
+    public sealed class SavedSeat
+    {
+        public string SlotId = string.Empty;
+        public string Token = string.Empty;
+    }
+
+    public sealed class SavedFormation
+    {
+        public string Name = string.Empty;
+        public List<SavedSeat> Seats = new List<SavedSeat>();
     }
 }

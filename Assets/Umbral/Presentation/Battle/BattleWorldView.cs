@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Globalization;
+using TMPro;
 using Umbral.Application.Progression;
 using Umbral.Domain.Combat;
 using Umbral.Infrastructure.UnityAdapters;
@@ -23,6 +25,7 @@ namespace Umbral.Presentation.Battle
         readonly List<LineRenderer> _slots = new List<LineRenderer>();
         readonly List<Projectile> _projectiles = new List<Projectile>();
         readonly List<Burst> _bursts = new List<Burst>();
+        readonly List<Floater> _numbers = new List<Floater>();
         readonly Stack<Burst> _freeBursts = new Stack<Burst>();
         readonly Stack<Projectile> _freeProjectiles = new Stack<Projectile>();
         readonly HashSet<string> _warned = new HashSet<string>();
@@ -290,6 +293,29 @@ namespace Umbral.Presentation.Battle
                 _bursts.RemoveAt(i);
                 _freeBursts.Push(burst);
             }
+
+            for (int i = _numbers.Count - 1; i >= 0; i--)
+            {
+                Floater number = _numbers[i];
+                if (number.Label == null)
+                {
+                    _numbers.RemoveAt(i);
+                    continue;
+                }
+
+                float age = Time.unscaledTime - number.Born;
+                if (age >= 0.7f)
+                {
+                    Destroy(number.Label.gameObject);
+                    _numbers.RemoveAt(i);
+                    continue;
+                }
+
+                number.Label.transform.position = new Vector3(number.X, number.Y + age * 1.1f, 0f);
+                Color color = number.Label.color;
+                color.a = 1f - age / 0.7f;
+                number.Label.color = color;
+            }
         }
 
         void EnsureSlots(SlotSpec[] slots)
@@ -365,6 +391,48 @@ namespace Umbral.Presentation.Battle
             if (ReduceVfx || entityId <= 0)
                 return;
             _flashUntil[entityId] = Time.unscaledTime + 0.1f;
+        }
+
+        public void FloatDamage(double x, double y, double amount, string token)
+        {
+            if (ReduceVfx || amount <= 0.05d)
+                return;
+            while (_numbers.Count >= 24)
+            {
+                if (_numbers[0].Label != null)
+                    Destroy(_numbers[0].Label.gameObject);
+                _numbers.RemoveAt(0);
+            }
+
+            var host = new GameObject("DamageNumber");
+            host.transform.SetParent(transform, false);
+            var label = host.AddComponent<TextMeshPro>();
+            TMP_FontAsset font = UiFactory.FindFont();
+            if (font != null)
+                label.font = font;
+            label.fontSize = 5f;
+            label.alignment = TextAlignmentOptions.Center;
+            label.text = amount.ToString("0.#", CultureInfo.InvariantCulture);
+            label.color = NumberColor(token);
+            label.rectTransform.sizeDelta = new Vector2(4f, 2f);
+            host.transform.localScale = new Vector3(0.12f, 0.12f, 1f);
+            if (label.renderer != null)
+                label.renderer.sortingOrder = 80;
+            float px = (float)x;
+            float py = (float)y + 0.35f;
+            host.transform.position = new Vector3(px, py, 0f);
+            _numbers.Add(new Floater { Label = label, Born = Time.unscaledTime, X = px, Y = py });
+        }
+
+        static Color NumberColor(string token)
+        {
+            if (token == "execute")
+                return new Color(0.95f, 0.78f, 0.28f, 1f);
+            if (token == "dot")
+                return new Color(0.45f, 0.82f, 0.38f, 1f);
+            if (token == "splash")
+                return new Color(0.95f, 0.55f, 0.28f, 1f);
+            return new Color(0.96f, 0.93f, 0.84f, 1f);
         }
 
         static Sprite HeroBody(UnitView view)
@@ -587,6 +655,14 @@ namespace Umbral.Presentation.Battle
             public float Life;
             public float Duration;
             public string Family;
+        }
+
+        sealed class Floater
+        {
+            public TextMeshPro Label;
+            public float Born;
+            public float X;
+            public float Y;
         }
     }
 }

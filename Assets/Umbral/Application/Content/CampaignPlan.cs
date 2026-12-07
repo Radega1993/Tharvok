@@ -82,7 +82,10 @@ namespace Umbral.Application.Content
                     Air = Text(row, "movement") == "air",
                     GoldReward = 0d,
                     LeakDamage = Num(row, "gateDamage"),
-                    Sprite = id
+                    Sprite = id,
+                    Boss = Text(row, "rank") == "boss",
+                    Elite = Text(row, "rank") == "elite",
+                    Traits = FoeTraitReader.Read(row.Get("effects"))
                 });
             }
 

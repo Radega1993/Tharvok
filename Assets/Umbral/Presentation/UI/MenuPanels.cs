@@ -285,6 +285,34 @@ namespace Umbral.Presentation.UI
                 _companySelection = "hero:" + profile.Heroes[0].Id;
 
             CompanyDetail(detail, font, catalog, status, profile);
+            FormationBook.Ensure(profile);
+            for (int formation = 0; formation < FormationBook.Count; formation++)
+            {
+                int index = formation;
+                UiFactory.Button("FormationSave_" + index, detail, font, Loc.Get("ui.company.formation") + " " + (index + 1), () =>
+                {
+                    GameLaunch.LaunchPlace[] places = GameLaunch.Places;
+                    if (places == null || places.Length == 0)
+                        return;
+                    var seats = new List<SavedSeat>();
+                    for (int p = 0; p < places.Length; p++)
+                        seats.Add(new SavedSeat { SlotId = places[p].SlotId, Token = places[p].Token });
+                    FormationBook.Save(profile, index, seats);
+                    ProfileService.Save();
+                });
+            }
+
+            if (!profile.TutorialSkipped && profile.TutorialStep < 1)
+            {
+                UiFactory.Button("TutorialSkip", detail, font, Loc.Get("ui.tutorial.skip"), () =>
+                {
+                    profile.TutorialSkipped = true;
+                    profile.TutorialStep = 1;
+                    ProfileService.Save();
+                    Company(catalog, status);
+                });
+            }
+
             UiFactory.Button("CompanyBack", detail, font, Loc.Get("ui.common.back"), Close);
         }
 
@@ -362,15 +390,17 @@ namespace Umbral.Presentation.UI
                     + ClassLabel(hero) + "\n"
                     + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.guild.power"), TavernBook.PhysicalOf(profile, hero) + TavernBook.MagicOf(profile, hero)) + "\n"
                     + "F " + TavernBook.PhysicalOf(profile, hero).ToString(CultureInfo.InvariantCulture)
-                    + " · M " + TavernBook.MagicOf(profile, hero).ToString(CultureInfo.InvariantCulture) + "\n"
+                    + " · M " + TavernBook.MagicOf(profile, hero).ToString(CultureInfo.InvariantCulture)
+                    + " · " + TavernRules.Quality(hero.RaceId, hero.PhysicalBase, hero.PhysicalGrowth, hero.MagicBase, hero.MagicGrowth) + "\n"
+                    + ProjectionLine(profile, hero) + "\n"
                     + GearLabel(profile, hero) + "\n"
                     + hero.CooldownSeconds.ToString("0.##", CultureInfo.InvariantCulture) + " s · "
                     + hero.RangeTiles.ToString("0.#", CultureInfo.InvariantCulture);
                 TMP_Text label = UiFactory.Label("CompanyDetailBody", detail, font, text);
                 label.fontSize = 22f;
                 LayoutElement body = label.GetComponent<LayoutElement>();
-                body.minHeight = 168f;
-                body.preferredHeight = 196f;
+                body.minHeight = 210f;
+                body.preferredHeight = 248f;
                 ArtBindings.Stamp(label, ArtBindings.Character(hero.RaceId, hero.Level, hero.ClassId, hero.SpecializationId), 72f);
                 Transform gear = GearScroll(detail);
                 label.transform.SetParent(gear, false);
@@ -437,7 +467,7 @@ namespace Umbral.Presentation.UI
                         continue;
                     string itemId = item.Id;
                     string name = ItemLabel(item.OfferId);
-                    UiFactory.Button("CompanyEquip_" + heroId + "_" + itemId, parent, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.tavern.equip"), name), () =>
+                    UiFactory.Button("CompanyEquip_" + heroId + "_" + itemId, parent, font, EquipCaption(profile, hero, item, name), () =>
                     {
                         if (TavernBook.TryEquip(profile, heroId, itemId))
                             ProfileService.Save();
@@ -546,11 +576,15 @@ namespace Umbral.Presentation.UI
                 UiFactory.Label("Codex_" + unit.Id, column, font, caption);
             }
 
-            for (int i = 0; i < catalog.Enemies.Count; i++)
+            List<EnemyDefinition> foes = CampaignPlan.IsLoaded ? CampaignPlan.Enemies() : catalog.Enemies;
+            for (int i = 0; i < foes.Count; i++)
             {
-                EnemyDefinition enemy = catalog.Enemies[i];
+                EnemyDefinition enemy = foes[i];
+                string special = enemy.Traits != null && enemy.Traits.Count > 0 ? enemy.Traits[0].Kind : string.Empty;
                 string caption = enemy.Name + "\n" + enemy.Hp.ToString("0", CultureInfo.InvariantCulture)
-                    + (enemy.Air ? "  " + Loc.Get("ui.codex.air") : string.Empty);
+                    + (enemy.Air ? "  " + Loc.Get("ui.codex.air") : string.Empty)
+                    + (enemy.Boss ? "  " + Loc.Get("ui.codex.boss") : enemy.Elite ? "  " + Loc.Get("ui.codex.elite") : string.Empty)
+                    + (string.IsNullOrEmpty(special) ? string.Empty : "  " + special);
                 UiFactory.Label("CodexEnemy_" + enemy.Id, column, font, caption);
             }
 
@@ -617,6 +651,41 @@ namespace Umbral.Presentation.UI
                 ProfileService.Save();
                 Settings(catalog, status);
             });
+            UiFactory.Button("FarmDefeats", column, font, Loc.Get("ui.farm.defeats") + " " + profile.FarmStopDefeats.ToString(CultureInfo.InvariantCulture), () =>
+            {
+                profile.FarmStopDefeats = (profile.FarmStopDefeats + 1) % 4;
+                ProfileService.Save();
+                Settings(catalog, status);
+            });
+            int[] goldStops = { 0, 500, 2000, 5000 };
+            UiFactory.Button("FarmGold", column, font, Loc.Get("ui.farm.gold") + " " + profile.FarmStopGold.ToString(CultureInfo.InvariantCulture), () =>
+            {
+                int next = 0;
+                for (int g = 0; g < goldStops.Length; g++)
+                {
+                    if (goldStops[g] == profile.FarmStopGold)
+                        next = goldStops[(g + 1) % goldStops.Length];
+                }
+
+                profile.FarmStopGold = next;
+                ProfileService.Save();
+                Settings(catalog, status);
+            });
+            int[] timeStops = { 0, 300, 900 };
+            UiFactory.Button("FarmTime", column, font, Loc.Get("ui.farm.time") + " " + profile.FarmStopSeconds.ToString(CultureInfo.InvariantCulture), () =>
+            {
+                int next = 0;
+                for (int t = 0; t < timeStops.Length; t++)
+                {
+                    if (timeStops[t] == profile.FarmStopSeconds)
+                        next = timeStops[(t + 1) % timeStops.Length];
+                }
+
+                profile.FarmStopSeconds = next;
+                ProfileService.Save();
+                Settings(catalog, status);
+            });
+            UiFactory.Button("HistoryButton", column, font, Loc.Get("ui.history.title"), () => History(catalog, status));
             UiFactory.Button("ResetButton", column, font, Loc.Get("ui.settings.reset"), () => ConfirmReset(catalog, status));
             UiFactory.Button("SettingsBack", column, font, Loc.Get("ui.common.back"), Close);
         }
@@ -983,7 +1052,7 @@ namespace Umbral.Presentation.UI
                 if (item.Id == hero.WeaponId || item.Id == hero.ArmorId || item.Id == hero.AccessoryId || item.Id == hero.ItemId)
                     continue;
                 string itemId = item.Id;
-                UiFactory.Button("TavernEquip_" + heroId + "_" + itemId, column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.tavern.equip"), ItemLabel(item.OfferId)), () =>
+                UiFactory.Button("TavernEquip_" + heroId + "_" + itemId, column, font, EquipCaption(profile, hero, item, ItemLabel(item.OfferId)), () =>
                 {
                     if (TavernBook.TryEquip(profile, heroId, itemId))
                         ProfileService.Save();
@@ -1485,6 +1554,20 @@ namespace Umbral.Presentation.UI
                         status.text = Loc.Get("ui.tavern.poor");
                     Guild(catalog, status);
                 });
+                int[] batches = { 5, 10, 99 };
+                for (int b = 0; b < batches.Length; b++)
+                {
+                    int steps = batches[b];
+                    int quote = TavernBook.QuoteTraining(profile, heroId, steps);
+                    if (quote <= 0)
+                        continue;
+                    UiFactory.Button("GuildTrain" + steps + "_" + heroId, column, font, "+" + steps.ToString(CultureInfo.InvariantCulture) + " · " + quote.ToString(CultureInfo.InvariantCulture), () =>
+                    {
+                        if (TavernBook.TryTrainMany(profile, heroId, steps) > 0)
+                            ProfileService.Save();
+                        Guild(catalog, status);
+                    });
+                }
             }
         }
 
@@ -1562,6 +1645,75 @@ namespace Umbral.Presentation.UI
             string key = "ui.tavern.item_name." + offerId;
             string text = Loc.Get(key);
             return text == key ? offerId : text;
+        }
+
+        static void History(CatalogDocument catalog, TMP_Text status)
+        {
+            Transform column = Open();
+            TMP_FontAsset font = UiFactory.FindFont();
+            UiFactory.Label("HistoryTitle", column, font, Loc.Get("ui.history.title"));
+            ProfileState profile = ProfileService.Profile;
+            List<RunNote> notes = profile == null ? null : profile.History;
+            if (notes == null || notes.Count == 0)
+                UiFactory.Label("HistoryEmpty", column, font, Loc.Get("ui.history.empty"));
+            else
+            {
+                for (int i = 0; i < notes.Count; i++)
+                {
+                    RunNote note = notes[i];
+                    string line = string.Format(
+                        CultureInfo.InvariantCulture,
+                        Loc.Get("ui.history.line"),
+                        note.RouteId,
+                        note.Wave,
+                        note.Gold,
+                        note.Finish);
+                    UiFactory.Label("History_" + i, column, font, line);
+                }
+            }
+
+            UiFactory.Button("HistoryBack", column, font, Loc.Get("ui.common.back"), () => Settings(catalog, status));
+        }
+
+        static string ProjectionLine(ProfileState profile, RecruitedHero hero)
+        {
+            return string.Format(
+                CultureInfo.InvariantCulture,
+                Loc.Get("ui.company.projection"),
+                TavernBook.PhysicalAt(profile, hero, 36),
+                TavernBook.MagicAt(profile, hero, 36),
+                TavernBook.PhysicalAt(profile, hero, 67),
+                TavernBook.MagicAt(profile, hero, 67),
+                TavernBook.PhysicalAt(profile, hero, 99),
+                TavernBook.MagicAt(profile, hero, 99));
+        }
+
+        static string EquipCaption(ProfileState profile, RecruitedHero hero, OwnedItem item, string name)
+        {
+            GearShift shift = TavernBook.Shift(profile, hero, item == null ? string.Empty : item.OfferId);
+            return name + "  " + ShiftText(shift);
+        }
+
+        static string ShiftText(GearShift shift)
+        {
+            var text = new System.Text.StringBuilder();
+            AppendShift(text, "F", shift.Physical.ToString(CultureInfo.InvariantCulture), shift.Physical != 0);
+            AppendShift(text, "M", shift.Magic.ToString(CultureInfo.InvariantCulture), shift.Magic != 0);
+            AppendShift(text, "R", shift.Range.ToString("0.##", CultureInfo.InvariantCulture), System.Math.Abs(shift.Range) >= 0.05d);
+            AppendShift(text, "C", shift.Cooldown.ToString("0.##", CultureInfo.InvariantCulture), System.Math.Abs(shift.Cooldown) >= 0.005d);
+            return text.Length == 0 ? "=" : text.ToString();
+        }
+
+        static void AppendShift(System.Text.StringBuilder text, string label, string value, bool show)
+        {
+            if (!show)
+                return;
+            if (text.Length > 0)
+                text.Append(' ');
+            text.Append(label);
+            if (!value.StartsWith("-", System.StringComparison.Ordinal))
+                text.Append('+');
+            text.Append(value);
         }
 
         static string GearLabel(ProfileState profile, RecruitedHero hero)

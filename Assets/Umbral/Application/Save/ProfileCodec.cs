@@ -106,7 +106,18 @@ namespace Umbral.Application.Save
             WriteStrings(text, profile.ClaimedContracts);
             text.Append("],\n  \"campaignClears\": [");
             WriteStrings(text, profile.CampaignClears);
-            text.Append("]\n}");
+            text.Append("],\n  \"formations\": [");
+            WriteFormations(text, profile.Formations);
+            text.Append("],\n  \"history\": [");
+            WriteHistory(text, profile.History);
+            text.Append("]");
+            Number(text, "farmStopDefeats", profile.FarmStopDefeats < 0 ? 0 : profile.FarmStopDefeats);
+            Number(text, "farmStopGold", profile.FarmStopGold < 0 ? 0 : profile.FarmStopGold);
+            Number(text, "farmStopSeconds", profile.FarmStopSeconds < 0 ? 0 : profile.FarmStopSeconds);
+            Number(text, "farmDefeatStreak", profile.FarmDefeatStreak < 0 ? 0 : profile.FarmDefeatStreak);
+            Number(text, "tutorialStep", profile.TutorialStep < 0 ? 0 : profile.TutorialStep);
+            text.Append(",\n  \"tutorialSkipped\": ").Append(profile.TutorialSkipped ? "true" : "false");
+            text.Append("\n}");
             return text.ToString();
         }
 
@@ -196,6 +207,14 @@ namespace Umbral.Application.Save
             profile.Presets = Strings(root, "presets");
             profile.ClaimedContracts = Strings(root, "claimedContracts");
             profile.CampaignClears = Strings(root, "campaignClears");
+            profile.Formations = ReadFormations(root.Get("formations"));
+            profile.FarmStopDefeats = Int(root, "farmStopDefeats");
+            profile.FarmStopGold = Int(root, "farmStopGold");
+            profile.FarmStopSeconds = Int(root, "farmStopSeconds");
+            profile.FarmDefeatStreak = Int(root, "farmDefeatStreak");
+            profile.TutorialStep = Int(root, "tutorialStep");
+            profile.TutorialSkipped = Bool(root, "tutorialSkipped");
+            profile.History = ReadHistory(root.Get("history"));
             if (profile.ContentVersion < 1)
             {
                 profile.ContentVersion = V11Rules.ContentVersion;
@@ -392,6 +411,108 @@ namespace Umbral.Application.Save
             }
 
             return values;
+        }
+
+        static void WriteHistory(StringBuilder text, List<RunNote> notes)
+        {
+            if (notes == null)
+                return;
+            for (int i = 0; i < notes.Count; i++)
+            {
+                if (i > 0)
+                    text.Append(',');
+                RunNote note = notes[i] ?? new RunNote();
+                text.Append("{\"route\":").Append(Quote(note.RouteId ?? string.Empty));
+                text.Append(",\"wave\":").Append(note.Wave.ToString(CultureInfo.InvariantCulture));
+                text.Append(",\"gold\":").Append(note.Gold.ToString(CultureInfo.InvariantCulture));
+                text.Append(",\"finish\":").Append(Quote(note.Finish ?? string.Empty));
+                text.Append(",\"at\":").Append(Quote(note.AtUtc ?? string.Empty)).Append('}');
+            }
+        }
+
+        static List<RunNote> ReadHistory(JsonNode node)
+        {
+            var notes = new List<RunNote>();
+            if (node == null || node.Kind != JsonKind.Array || node.Array == null)
+                return notes;
+            for (int i = 0; i < node.Array.Count; i++)
+            {
+                JsonNode item = node.Array[i];
+                if (item == null)
+                    continue;
+                notes.Add(new RunNote
+                {
+                    RouteId = Text(item, "route"),
+                    Wave = Int(item, "wave"),
+                    Gold = Int(item, "gold"),
+                    Finish = Text(item, "finish"),
+                    AtUtc = Text(item, "at")
+                });
+            }
+
+            return notes;
+        }
+
+        static void WriteFormations(StringBuilder text, List<SavedFormation> formations)
+        {
+            if (formations == null)
+                return;
+            for (int i = 0; i < formations.Count; i++)
+            {
+                if (i > 0)
+                    text.Append(',');
+                SavedFormation formation = formations[i] ?? new SavedFormation();
+                text.Append("{\"name\":").Append(Quote(formation.Name ?? string.Empty)).Append(",\"seats\":[");
+                List<SavedSeat> seats = formation.Seats;
+                if (seats != null)
+                {
+                    for (int s = 0; s < seats.Count; s++)
+                    {
+                        if (s > 0)
+                            text.Append(',');
+                        SavedSeat seat = seats[s] ?? new SavedSeat();
+                        text.Append("{\"slot\":").Append(Quote(seat.SlotId ?? string.Empty));
+                        text.Append(",\"token\":").Append(Quote(seat.Token ?? string.Empty)).Append('}');
+                    }
+                }
+
+                text.Append("]}");
+            }
+        }
+
+        static List<SavedFormation> ReadFormations(JsonNode node)
+        {
+            var formations = new List<SavedFormation>();
+            if (node == null || node.Kind != JsonKind.Array || node.Array == null)
+                return formations;
+            for (int i = 0; i < node.Array.Count; i++)
+            {
+                JsonNode item = node.Array[i];
+                var formation = new SavedFormation();
+                JsonNode name = item == null ? null : item.Get("name");
+                formation.Name = name != null && name.Kind == JsonKind.String ? name.String ?? string.Empty : string.Empty;
+                JsonNode seats = item == null ? null : item.Get("seats");
+                if (seats != null && seats.Kind == JsonKind.Array && seats.Array != null)
+                {
+                    for (int s = 0; s < seats.Array.Count; s++)
+                    {
+                        JsonNode seat = seats.Array[s];
+                        if (seat == null)
+                            continue;
+                        JsonNode slot = seat.Get("slot");
+                        JsonNode token = seat.Get("token");
+                        formation.Seats.Add(new SavedSeat
+                        {
+                            SlotId = slot != null && slot.Kind == JsonKind.String ? slot.String ?? string.Empty : string.Empty,
+                            Token = token != null && token.Kind == JsonKind.String ? token.String ?? string.Empty : string.Empty
+                        });
+                    }
+                }
+
+                formations.Add(formation);
+            }
+
+            return formations;
         }
 
         static void WriteStrings(StringBuilder text, List<string> values)

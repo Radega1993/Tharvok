@@ -179,6 +179,44 @@ namespace Umbral.Domain.Progression
             }
         }
 
+        public static string Quality(string raceId, int physical, int physicalGrowth, int magic, int magicGrowth)
+        {
+            RaceBand band = Band(raceId);
+            double sum = 0d;
+            int counted = 0;
+            Fold(physical, band.PhysicalMin, band.PhysicalMax, ref sum, ref counted);
+            Fold(physicalGrowth, band.PhysicalGrowMin, band.PhysicalGrowMax, ref sum, ref counted);
+            Fold(magic, band.MagicMin, band.MagicMax, ref sum, ref counted);
+            Fold(magicGrowth, band.MagicGrowMin, band.MagicGrowMax, ref sum, ref counted);
+            if (counted == 0)
+                return "S+";
+            double score = sum / counted;
+            if (score >= 1d)
+                return "S+";
+            if (score >= 0.90d)
+                return "S";
+            if (score >= 0.75d)
+                return "A";
+            if (score >= 0.50d)
+                return "B";
+            if (score >= 0.25d)
+                return "C";
+            return "D";
+        }
+
+        static void Fold(int value, int min, int max, ref double sum, ref int counted)
+        {
+            if (max <= min)
+                return;
+            double span = (value - min) / (double)(max - min);
+            if (span < 0d)
+                span = 0d;
+            if (span > 1d)
+                span = 1d;
+            sum += span;
+            counted++;
+        }
+
         static int IndexOf(string[] values, string id)
         {
             if (string.IsNullOrEmpty(id))

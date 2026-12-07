@@ -29,7 +29,12 @@ namespace Umbral.Domain.Combat
         First = 0,
         Last = 1,
         Strongest = 2,
-        Nearest = 3
+        Nearest = 3,
+        Air = 4,
+        Weakest = 5,
+        Armored = 6,
+        Warded = 7,
+        Elite = 8
     }
 
     public enum BattleEventKind
@@ -46,7 +51,8 @@ namespace Umbral.Domain.Combat
         Leaked,
         WaveEnded,
         RunEnded,
-        UnitMoved
+        UnitMoved,
+        Ability
     }
 
     public static class BattleReject
@@ -96,6 +102,12 @@ namespace Umbral.Domain.Combat
         public UnitEffect Effect;
         public double EffectMagnitude;
         public double EffectSeconds;
+        public bool HasKit;
+        public bool PrefersAir;
+        public Umbral.Domain.Content.ClassNumbers Kit;
+        public double MagicStat;
+        public double BaseInterval;
+        public double CooldownCut;
     }
 
     public sealed class EnemySpec
@@ -108,6 +120,9 @@ namespace Umbral.Domain.Combat
         public bool Air;
         public int GoldReward;
         public int LeakDamage;
+        public bool Boss;
+        public bool Elite;
+        public FoeTrait[] Traits = new FoeTrait[0];
     }
 
     public sealed class SlotSpec

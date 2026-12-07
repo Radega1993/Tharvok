@@ -275,7 +275,10 @@ namespace Umbral.Application.BattleSession
                 MagicResist = enemy.MagicResist,
                 Air = enemy.Air,
                 GoldReward = BattleMath.Whole(enemy.GoldReward, enemy.Id + " reward"),
-                LeakDamage = BattleMath.Whole(enemy.LeakDamage, enemy.Id + " leak")
+                LeakDamage = BattleMath.Whole(enemy.LeakDamage, enemy.Id + " leak"),
+                Boss = enemy.Boss,
+                Elite = enemy.Elite,
+                Traits = enemy.Traits == null ? new FoeTrait[0] : enemy.Traits.ToArray()
             };
         }
 

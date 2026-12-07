@@ -65,6 +65,9 @@ namespace Umbral.Application.Catalog
         public double GoldReward;
         public double LeakDamage;
         public string Sprite;
+        public bool Boss;
+        public bool Elite;
+        public System.Collections.Generic.List<Umbral.Domain.Combat.FoeTrait> Traits = new System.Collections.Generic.List<Umbral.Domain.Combat.FoeTrait>();
     }
 
     public sealed class RouteDefinition

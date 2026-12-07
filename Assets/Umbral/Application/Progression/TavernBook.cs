@@ -32,6 +32,14 @@ namespace Umbral.Application.Progression
         public string OfferId;
     }
 
+    public struct GearShift
+    {
+        public int Physical;
+        public int Magic;
+        public double Range;
+        public double Cooldown;
+    }
+
     public static class TavernBook
     {
         public static int PhysicalOf(ProfileState profile, RecruitedHero hero)
@@ -46,6 +54,72 @@ namespace Umbral.Application.Progression
             if (hero == null)
                 return 0;
             return TavernRules.Power(hero.MagicBase, hero.MagicGrowth, hero.Level) + Bonus(profile, hero, false);
+        }
+
+        public static int PhysicalAt(ProfileState profile, RecruitedHero hero, int level)
+        {
+            if (hero == null)
+                return 0;
+            return TavernRules.Power(hero.PhysicalBase, hero.PhysicalGrowth, Milestone(level)) + Bonus(profile, hero, true);
+        }
+
+        public static int MagicAt(ProfileState profile, RecruitedHero hero, int level)
+        {
+            if (hero == null)
+                return 0;
+            return TavernRules.Power(hero.MagicBase, hero.MagicGrowth, Milestone(level)) + Bonus(profile, hero, false);
+        }
+
+        public static GearShift Shift(ProfileState profile, RecruitedHero hero, string offerId)
+        {
+            var shift = new GearShift();
+            if (hero == null || string.IsNullOrEmpty(offerId))
+                return shift;
+            string slot = SlotOf(offerId);
+            string wornId = slot == "armor" ? hero.ArmorId : slot == "accessory" ? hero.AccessoryId : hero.WeaponId;
+            OwnedItem worn = FindItem(profile, wornId);
+            ReadOffer(offerId, out int physical, out int magic, out double range, out double cooldown);
+            ReadOffer(worn == null ? string.Empty : worn.OfferId, out int wornPhysical, out int wornMagic, out double wornRange, out double wornCooldown);
+            shift.Physical = physical - wornPhysical;
+            shift.Magic = magic - wornMagic;
+            shift.Range = range - wornRange;
+            shift.Cooldown = cooldown - wornCooldown;
+            return shift;
+        }
+
+        static int Milestone(int level)
+        {
+            if (level < 1)
+                return 1;
+            if (level > V1Math.LevelCap)
+                return V1Math.LevelCap;
+            return level;
+        }
+
+        static void ReadOffer(string offerId, out int physical, out int magic, out double range, out double cooldown)
+        {
+            physical = 0;
+            magic = 0;
+            range = 0d;
+            cooldown = 0d;
+            if (string.IsNullOrEmpty(offerId))
+                return;
+            if (V1Content.IsLoaded)
+            {
+                ItemCard card = V1Content.FindItem(offerId);
+                if (card != null)
+                {
+                    physical = card.Physical;
+                    magic = card.Magic;
+                    range = card.Range;
+                    cooldown = card.CooldownReduction;
+                    return;
+                }
+            }
+
+            ItemOffer offer = TavernRules.FindItem(offerId);
+            physical = offer.Physical;
+            magic = offer.Magic;
         }
 
         public static bool HasAttacker(ProfileState profile)
@@ -324,6 +398,52 @@ namespace Umbral.Application.Progression
             profile.Purse -= cost;
             hero.Level++;
             return true;
+        }
+
+        public static int QuoteTraining(ProfileState profile, string heroId, int steps)
+        {
+            RecruitedHero hero = FindHero(profile, heroId);
+            if (hero == null || steps < 1)
+                return 0;
+            int level = hero.Level;
+            int purse = profile.Purse;
+            int total = 0;
+            for (int i = 0; i < steps && level < V1Math.LevelCap; i++)
+            {
+                if (StopsForChoice(hero, level))
+                    break;
+                int cost = V1Math.TrainingCost(level);
+                if (purse < cost)
+                    break;
+                purse -= cost;
+                total += cost;
+                level++;
+            }
+
+            return total;
+        }
+
+        public static int TryTrainMany(ProfileState profile, string heroId, int steps)
+        {
+            int done = 0;
+            for (int i = 0; i < steps; i++)
+            {
+                RecruitedHero hero = FindHero(profile, heroId);
+                if (hero == null || StopsForChoice(hero, hero.Level) || hero.Level >= V1Math.LevelCap)
+                    break;
+                if (!TryTrain(profile, heroId, string.Empty))
+                    break;
+                done++;
+            }
+
+            return done;
+        }
+
+        static bool StopsForChoice(RecruitedHero hero, int level)
+        {
+            if (level == V1Math.ClassLevel - 1)
+                return true;
+            return level == V1Math.SpecializationLevel - 1 && !string.IsNullOrEmpty(hero.ClassId);
         }
 
         public static int LevelOf(ProfileState profile, string unitId)
@@ -682,7 +802,10 @@ namespace Umbral.Application.Progression
 
             double range = hero.RangeTiles + GearRange(profile, hero);
             if (kit != null)
+            {
                 range += kit.Numbers.RangeBonus;
+                range += kit.Numbers.AuraRangeBonus;
+            }
             if (range < 1d)
                 range = 1d;
             if (range > 6d)
@@ -700,9 +823,24 @@ namespace Umbral.Application.Progression
 
             spec.Damage = physicalHit;
             spec.MagicDamage = magicHit;
+            spec.MagicStat = magic;
+            spec.BaseInterval = hero.CooldownSeconds;
+            spec.CooldownCut = cut;
             spec.RangeTiles = range;
             spec.IntervalSeconds = interval;
             spec.DamageKind = attacks ? DamageKind.Physical : DamageKind.None;
+            if (kit != null)
+            {
+                spec.HasKit = true;
+                spec.Kit = kit.Numbers;
+                spec.PrefersAir = kit.Numbers.PrioritizeAir;
+                if (!kit.Numbers.Attacks)
+                {
+                    spec.Effect = UnitEffect.DamageAura;
+                    spec.EffectMagnitude = kit.Numbers.AuraDamage;
+                }
+            }
+
             return spec;
         }
 
