@@ -279,6 +279,22 @@ namespace Umbral.Domain.Combat
             return Accept();
         }
 
+        public void ResumeAt(int waveNumber)
+        {
+            if (Phase != BattlePhase.Preparing || waveNumber <= 1)
+                return;
+            for (int i = 0; i < _waves.Length; i++)
+            {
+                if (_waves[i] != null && _waves[i].Number >= waveNumber)
+                {
+                    _nextWave = i;
+                    return;
+                }
+            }
+
+            _nextWave = _waves.Length;
+        }
+
         public CommandResult TryStartWave()
         {
             BeginCommand();
@@ -351,6 +367,14 @@ namespace Umbral.Domain.Combat
 
             AddEvent(BattleEventKind.UnitMoved, unit.Id, 0, unit.Spec.Id, 0d, SlotX(unit), SlotY(unit), 0d, 0d);
             return Accept();
+        }
+
+        public void SetHeld(int entityId, bool held)
+        {
+            UnitRuntime unit = FindEntity(entityId);
+            if (unit == null)
+                return;
+            unit.Held = held;
         }
 
         public void SetLevel(string key, int level)
@@ -607,6 +631,8 @@ namespace Umbral.Domain.Combat
             for (int i = 0; i < order.Length; i++)
             {
                 UnitRuntime unit = _deployed[order[i]];
+                if (unit.Held)
+                    continue;
                 if (unit.Cooldown > 0)
                     unit.Cooldown--;
                 if (IsAura(unit.Spec) || (unit.Spec.PreparedStrike && unit.Spec.DamageKind == DamageKind.None))
@@ -1040,12 +1066,13 @@ namespace Umbral.Domain.Combat
             public UnitSpec Spec;
             public string Token;
             public string SlotId;
-            public int SlotX;
-            public int SlotY;
+            public double SlotX;
+            public double SlotY;
             public int Tier;
             public int Rank;
             public TargetPriority Priority;
             public int Cooldown;
+            public bool Held;
             public int Level = 1;
             public int Invested;
         }
@@ -1081,8 +1108,8 @@ namespace Umbral.Domain.Combat
         public int EntityId;
         public string UnitId;
         public string SlotId;
-        public int SlotX;
-        public int SlotY;
+        public double SlotX;
+        public double SlotY;
         public int Tier;
         public int Rank;
         public TargetPriority Priority;

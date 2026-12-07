@@ -48,6 +48,59 @@ namespace Umbral.Application.Progression
             return TavernRules.Power(hero.MagicBase, hero.MagicGrowth, hero.Level) + Bonus(profile, hero, false);
         }
 
+        public static bool HasAttacker(ProfileState profile)
+        {
+            if (profile == null || profile.Heroes == null)
+                return false;
+            for (int i = 0; i < profile.Heroes.Count; i++)
+            {
+                if (CanAttack(profile, profile.Heroes[i]))
+                    return true;
+            }
+
+            return false;
+        }
+
+        public static bool CanAttack(ProfileState profile, RecruitedHero hero)
+        {
+            if (hero == null)
+                return false;
+            string classId = string.IsNullOrEmpty(hero.SpecializationId) ? hero.ClassId : hero.SpecializationId;
+            return AttackStyle.Resolve(hero.RaceId, classId, WeaponSubtype(profile, hero)) != AttackStyle.Aura;
+        }
+
+        public static bool TryGiftGoblin(ProfileState profile)
+        {
+            if (profile == null || profile.GoblinGift)
+                return false;
+            Ensure(profile);
+            profile.GoblinGift = true;
+            TavernRules.Pace("goblin", out double cooldown, out double range);
+            profile.Heroes.Add(new RecruitedHero
+            {
+                Id = "h" + profile.Heroes.Count.ToString(),
+                RaceId = "goblin",
+                Level = 10,
+                PhysicalBase = 8,
+                PhysicalGrowth = 1,
+                MagicBase = 13,
+                MagicGrowth = 3,
+                CooldownSeconds = cooldown,
+                RangeTiles = range
+            });
+            return true;
+        }
+
+        public static void GrantRecruitGold(ProfileState profile)
+        {
+            if (profile == null)
+                return;
+            Ensure(profile);
+            int cost = TavernRules.CharacterCost(profile.PurchaseCount);
+            if (profile.Purse < cost)
+                profile.Purse = cost;
+        }
+
         public static bool TryRecruitHero(ProfileState profile)
         {
             if (profile == null)
@@ -56,7 +109,7 @@ namespace Umbral.Application.Progression
             int cost = TavernRules.CharacterCost(profile.PurchaseCount);
             if (profile.Purse < cost)
                 return false;
-            uint state = (uint)profile.TavernSeed;
+            uint state = Opening(profile);
             HeroRoll roll = TavernRules.RollHero(ref state);
             profile.TavernSeed = (int)(state & 0x7fffffffu);
             if (profile.TavernSeed < 1)
@@ -87,7 +140,7 @@ namespace Umbral.Application.Progression
             int cost = V1Math.DirectedRecruitCost(TavernRules.CharacterCost(profile.PurchaseCount));
             if (profile.Purse < cost)
                 return false;
-            uint state = (uint)profile.TavernSeed;
+            uint state = Opening(profile);
             TavernRules.Next(ref state);
             HeroRoll roll = TavernRules.RollForRace(ref state, raceId);
             profile.TavernSeed = (int)(state & 0x7fffffffu);
@@ -199,6 +252,18 @@ namespace Umbral.Application.Progression
             for (int i = 0; i < profile.Heroes.Count; i++)
                 ClearSlot(profile.Heroes[i], itemId);
             Assign(hero, slot, itemId);
+            return true;
+        }
+
+        public static bool TryUnequipSlot(ProfileState profile, string heroId, string slot)
+        {
+            RecruitedHero hero = FindHero(profile, heroId);
+            if (hero == null)
+                return false;
+            string itemId = slot == "armor" ? hero.ArmorId : slot == "accessory" ? hero.AccessoryId : hero.WeaponId;
+            if (string.IsNullOrEmpty(itemId))
+                return false;
+            ClearSlot(hero, itemId);
             return true;
         }
 
@@ -504,6 +569,31 @@ namespace Umbral.Application.Progression
             }
 
             return null;
+        }
+
+        static uint Opening(ProfileState profile)
+        {
+            uint salt = 2166136261u;
+            string id = profile.ProfileId ?? string.Empty;
+            for (int i = 0; i < id.Length; i++)
+            {
+                salt ^= id[i];
+                salt *= 16777619u;
+            }
+
+            uint state = (uint)profile.TavernSeed ^ salt;
+            if (state == 0)
+                state = 1;
+            return state;
+        }
+
+        static string WeaponSubtype(ProfileState profile, RecruitedHero hero)
+        {
+            OwnedItem item = FindItem(profile, hero.WeaponId);
+            if (item == null || !V1Content.IsLoaded)
+                return string.Empty;
+            ItemCard card = V1Content.FindItem(item.OfferId);
+            return card == null || card.Subtype == null ? string.Empty : card.Subtype;
         }
 
         public static void Ensure(ProfileState profile)

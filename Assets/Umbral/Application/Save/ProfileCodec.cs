@@ -92,6 +92,12 @@ namespace Umbral.Application.Save
             Number(text, "stars", profile.Stars < 0 ? 0 : profile.Stars);
             Number(text, "prepSeconds", profile.PrepSeconds < 1 ? 5 : profile.PrepSeconds);
             text.Append(",\n  \"autoAdvance\": ").Append(profile.AutoAdvance ? "true" : "false");
+            int repeat = profile.AutoRepeat;
+            if (repeat < 0 || repeat > 2)
+                repeat = 0;
+            text.Append(",\n  \"autoRepeat\": ").Append(repeat.ToString(CultureInfo.InvariantCulture));
+            text.Append(",\n  \"briefingSeen\": ").Append(profile.BriefingSeen ? "true" : "false");
+            text.Append(",\n  \"goblinGift\": ").Append(profile.GoblinGift ? "true" : "false");
             text.Append(",\n  \"grantedModels\": [");
             WriteStrings(text, profile.GrantedModels);
             text.Append("],\n  \"presets\": [");
@@ -181,6 +187,11 @@ namespace Umbral.Application.Save
             if (profile.PrepSeconds < 1 || profile.PrepSeconds > 5)
                 profile.PrepSeconds = 5;
             profile.AutoAdvance = Bool(root, "autoAdvance");
+            profile.AutoRepeat = Int(root, "autoRepeat");
+            if (profile.AutoRepeat < 0 || profile.AutoRepeat > 2)
+                profile.AutoRepeat = 0;
+            profile.BriefingSeen = Bool(root, "briefingSeen");
+            profile.GoblinGift = Bool(root, "goblinGift");
             profile.GrantedModels = Strings(root, "grantedModels");
             profile.Presets = Strings(root, "presets");
             profile.ClaimedContracts = Strings(root, "claimedContracts");

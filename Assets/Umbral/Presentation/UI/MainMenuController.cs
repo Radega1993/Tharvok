@@ -1,6 +1,7 @@
 using TMPro;
 using Umbral.Application.Catalog;
 using Umbral.Application.Content;
+using Umbral.Application.Progression;
 using Umbral.Application.Save;
 using Umbral.Infrastructure.UnityAdapters;
 using UnityEngine;
@@ -41,6 +42,27 @@ namespace Umbral.Presentation.UI
             ArrangeColumns();
             ArtBackdrop.Show(title);
             ArtAudio.StartMusic();
+            OfferFirstSteps();
+        }
+
+        void OfferFirstSteps()
+        {
+            if (!ProfileService.EnsureCreated(_catalog))
+                return;
+            ProfileState profile = ProfileService.Profile;
+            if (profile == null)
+                return;
+            if (!profile.BriefingSeen)
+            {
+                MenuPanels.ShowBriefing(_catalog, status);
+                return;
+            }
+
+            if (TavernBook.HasAttacker(profile))
+                return;
+            TavernBook.GrantRecruitGold(profile);
+            ProfileService.Save();
+            MenuPanels.Tavern(_catalog, status, true);
         }
 
         public void Play()

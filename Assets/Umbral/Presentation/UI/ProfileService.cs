@@ -158,15 +158,21 @@ namespace Umbral.Presentation.UI
             }
 
             string now = Now();
+            Guid id = Guid.NewGuid();
+            byte[] raw = id.ToByteArray();
+            int tavernSeed = raw[0] | (raw[1] << 8) | (raw[2] << 16) | (raw[3] << 24);
+            tavernSeed &= 0x7fffffff;
+            if (tavernSeed < 1)
+                tavernSeed = 1;
             return new ProfileState
             {
-                ProfileId = Guid.NewGuid().ToString("N"),
+                ProfileId = id.ToString("N"),
                 CreatedUtc = now,
                 LastPlayedUtc = now,
                 Roster = starters,
                 NextSeed = 1,
                 Purse = TavernRules.StartingPurse,
-                TavernSeed = 1,
+                TavernSeed = tavernSeed,
                 TavernReady = true,
                 ContentVersion = Umbral.Domain.Content.V11Rules.ContentVersion,
                 PrepSeconds = 5
@@ -184,6 +190,15 @@ namespace Umbral.Presentation.UI
         public static string RouteId = "pass";
         public static string RunId = string.Empty;
         public static int Seed = 1;
+        public static int StartWave = 1;
+        public static LaunchPlace[] Places;
+
+        public struct LaunchPlace
+        {
+            public string Token;
+            public string UnitId;
+            public string SlotId;
+        }
 
         public static void Prepare(ProfileState profile, string routeId)
         {

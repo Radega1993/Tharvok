@@ -113,8 +113,8 @@ namespace Umbral.Domain.Combat
     public sealed class SlotSpec
     {
         public string Id;
-        public int X;
-        public int Y;
+        public double X;
+        public double Y;
     }
 
     public sealed class WaveSpec

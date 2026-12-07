@@ -101,7 +101,9 @@ namespace Umbral.Application.BattleSession
             int seed,
             string runId,
             int completedRoutes = 0,
-            IList<EnemyDefinition> extraEnemies = null)
+            IList<EnemyDefinition> extraEnemies = null,
+            PathCourse course = null,
+            SlotSpec[] layoutSlots = null)
         {
             if (catalog == null)
                 throw new ArgumentNullException(nameof(catalog));
@@ -170,23 +172,32 @@ namespace Umbral.Application.BattleSession
             for (int i = 0; i < enemyDefs.Count; i++)
                 enemies[i] = ToEnemy(enemyDefs[i]);
 
-            var slots = new SlotSpec[route.Slots.Count];
-            for (int i = 0; i < route.Slots.Count; i++)
+            SlotSpec[] slots = layoutSlots;
+            if (slots == null)
             {
-                slots[i] = new SlotSpec
+                slots = new SlotSpec[route.Slots.Count];
+                for (int i = 0; i < route.Slots.Count; i++)
                 {
-                    Id = route.Slots[i].Id,
-                    X = route.Slots[i].X,
-                    Y = route.Slots[i].Y
-                };
+                    slots[i] = new SlotSpec
+                    {
+                        Id = route.Slots[i].Id,
+                        X = route.Slots[i].X,
+                        Y = route.Slots[i].Y
+                    };
+                }
             }
 
-            var xs = new int[route.Path.Count];
-            var ys = new int[route.Path.Count];
-            for (int i = 0; i < route.Path.Count; i++)
+            if (course == null)
             {
-                xs[i] = route.Path[i].X;
-                ys[i] = route.Path[i].Y;
+                var xs = new int[route.Path.Count];
+                var ys = new int[route.Path.Count];
+                for (int i = 0; i < route.Path.Count; i++)
+                {
+                    xs[i] = route.Path[i].X;
+                    ys[i] = route.Path[i].Y;
+                }
+
+                course = new PathCourse(xs, ys);
             }
 
             var plans = new WaveSpec[waves == null ? 0 : waves.Count];
@@ -196,7 +207,7 @@ namespace Umbral.Application.BattleSession
             var rules = ToRules(catalog.Balance, route);
             var simulation = new BattleSimulation(
                 rules,
-                new PathCourse(xs, ys),
+                course,
                 slots,
                 specs.ToArray(),
                 enemies,

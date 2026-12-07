@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Umbral.Application.Catalog;
+using Umbral.Application.Content;
 using Umbral.Infrastructure.UnityAdapters;
 using UnityEngine;
 
@@ -11,6 +12,63 @@ namespace Umbral.Presentation.Battle
     public sealed class BattleMapView : MonoBehaviour
     {
         readonly HashSet<string> _warned = new HashSet<string>();
+
+        public void BuildPainted(Sprite background, PaintedRoute painted, UmbralAssetCatalog catalog)
+        {
+            for (int i = transform.childCount - 1; i >= 0; i--)
+                Destroy(transform.GetChild(i).gameObject);
+            if (painted == null || painted.X == null || painted.X.Length == 0)
+                return;
+
+            if (background != null)
+            {
+                var plate = new GameObject("MapPlate");
+                plate.transform.SetParent(transform, false);
+                var renderer = plate.AddComponent<SpriteRenderer>();
+                renderer.sprite = background;
+                renderer.sortingLayerName = "Ground";
+                renderer.sortingOrder = 0;
+                float width = background.rect.width / Mathf.Max(1f, background.pixelsPerUnit);
+                float height = background.rect.height / Mathf.Max(1f, background.pixelsPerUnit);
+                plate.transform.localScale = new Vector3(24f / Mathf.Max(0.01f, width), 16f / Mathf.Max(0.01f, height), 1f);
+                plate.transform.position = new Vector3(12f, 8f, 0f);
+            }
+
+            if (catalog == null)
+                return;
+            PlaceFitted("terrain", "entrance", catalog, new Vector2((float)painted.X[0], (float)painted.Y[0]), "Props", 2, 1.35f, 1.35f);
+            PlaceFitted("terrain", "gate", catalog, new Vector2((float)painted.X[painted.X.Length - 1], (float)painted.Y[painted.Y.Length - 1]), "Props", 3, 1.7f, 1.7f);
+            if (painted.SlotX == null)
+                return;
+            for (int i = 0; i < painted.SlotX.Length; i++)
+                PlaceFitted("terrain", "platform", catalog, new Vector2((float)painted.SlotX[i], (float)painted.SlotY[i]), "Props", 1, 1.12f, 1.12f);
+            if (DebugRoad)
+                DrawRoad(painted);
+        }
+
+        public static bool DebugRoad;
+
+        void DrawRoad(PaintedRoute painted)
+        {
+            var road = new GameObject("RoadDebug");
+            road.transform.SetParent(transform, false);
+            var line = road.AddComponent<LineRenderer>();
+            line.useWorldSpace = true;
+            line.loop = false;
+            line.widthMultiplier = 0.12f;
+            line.positionCount = painted.X.Length;
+            line.numCornerVertices = 0;
+            line.numCapVertices = 0;
+            line.sortingLayerName = "Units";
+            line.sortingOrder = 20;
+            var shader = Shader.Find("Sprites/Default");
+            if (shader != null)
+                line.material = new Material(shader);
+            line.startColor = new Color(1f, 0.85f, 0.2f, 0.9f);
+            line.endColor = line.startColor;
+            for (int i = 0; i < painted.X.Length; i++)
+                line.SetPosition(i, new Vector3((float)painted.X[i], (float)painted.Y[i], 0f));
+        }
 
         public void Build(RouteDefinition route, UmbralAssetCatalog catalog)
         {

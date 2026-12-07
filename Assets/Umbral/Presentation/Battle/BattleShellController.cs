@@ -55,12 +55,14 @@ namespace Umbral.Presentation.Battle
         TMP_Text _startLabel;
         Button _startButton;
         TMP_Text _autoLabel;
+        TMP_Text _repeatLabel;
         float _autoLeft;
         bool _autoArmed;
         bool _dragging;
         bool _choosing;
         int _dragEntity = -1;
         Vector2 _dragOrigin;
+        Vector2 _dragScreen;
         int _pendingKillGold;
         int _earnedGold;
         int _starsEarned;
@@ -150,7 +152,10 @@ namespace Umbral.Presentation.Battle
 
             ProfileState profile = ProfileService.Profile;
             RouteDefinition route = FindRoute(document, routeId);
-            if (route == null || !CampaignBook.RouteUnlocked(route.RouteIndex, profile.CompletedRoutes))
+            bool unlocked = route != null && (CampaignPlan.IsLoaded
+                ? profile.Stars >= CampaignPlan.RequiredStars(route.Id)
+                : CampaignBook.RouteUnlocked(route.RouteIndex, profile.CompletedRoutes));
+            if (!unlocked)
             {
                 routeId = "pass";
                 route = FindRoute(document, routeId);
@@ -193,6 +198,9 @@ namespace Umbral.Presentation.Battle
 
             _earnedGold = 0;
             _starsEarned = 0;
+            PaintedRoute painted = LoadPainted(route.Id);
+            PathCourse course = painted == null ? null : new PathCourse(painted.X, painted.Y);
+            SlotSpec[] pads = RouteLayout.SlotsFor(route, painted);
             _simulation = BattleCatalog.Create(
                 document,
                 route.Id,
@@ -202,9 +210,16 @@ namespace Umbral.Presentation.Battle
                 GameLaunch.Seed,
                 GameLaunch.RunId,
                 profile.CompletedRoutes,
-                foes);
+                foes,
+                course,
+                pads);
             ProfileService.BeginRun(GameLaunch.RunId, GameLaunch.Seed);
-            _simulation.SetSpeedCap(Umbral.Domain.Content.V11Rules.SpeedCap(profile.Stars));
+            _simulation.SetSpeedCap(4);
+            if (GameLaunch.StartWave > 1)
+                _simulation.ResumeAt(GameLaunch.StartWave);
+            RestorePlaces();
+            GameLaunch.StartWave = 1;
+            GameLaunch.Places = null;
             _clock = new BattleClock();
             if (title != null)
             {
@@ -212,9 +227,14 @@ namespace Umbral.Presentation.Battle
                 title.text = route.Name;
             }
             if (cameraFit != null)
-                cameraFit.SetMap(route.Width, route.Height);
+                cameraFit.SetMap(painted == null ? route.Width : 24, painted == null ? route.Height : 16);
             if (map != null)
-                map.Build(route, assets);
+            {
+                if (painted == null)
+                    map.Build(route, assets);
+                else
+                    map.BuildPainted(ArtSkin.Sprite("ui", "map_" + route.Id), painted, assets);
+            }
 
             var worldObject = new GameObject("BattleWorld");
             _world = worldObject.AddComponent<BattleWorldView>();
@@ -240,6 +260,19 @@ namespace Umbral.Presentation.Battle
             for (int i = 0; i < events.Length; i++)
                 PresentEvent(events[i]);
             Refresh();
+            FollowDrag();
+        }
+
+        static PaintedRoute LoadPainted(string routeId)
+        {
+            if (!RouteLayout.IsLoaded)
+            {
+                var source = new ResourcesContentSource();
+                if (source.TryRead("route_layouts_v1_3", out string json, out _))
+                    RouteLayout.TryLoad(json, out _);
+            }
+
+            return RouteLayout.Find(routeId);
         }
 
         public void BackToMenu()
@@ -400,8 +433,8 @@ namespace Umbral.Presentation.Battle
             float bestDistance = 0.55f;
             for (int i = 0; i < slots.Length; i++)
             {
-                float dx = slots[i].X + 0.5f - world.x;
-                float dy = slots[i].Y + 0.5f - world.y;
+                float dx = (float)slots[i].X + 0.5f - world.x;
+                float dy = (float)slots[i].Y + 0.5f - world.y;
                 float distance = Mathf.Sqrt(dx * dx + dy * dy);
                 if (distance < bestDistance)
                 {
@@ -438,6 +471,101 @@ namespace Umbral.Presentation.Battle
             ProfileService.Save();
             if (_autoLabel != null)
                 _autoLabel.text = Loc.Get(ProfileService.Profile.AutoAdvance ? "ui.battle.stop" : "ui.battle.auto");
+        }
+
+        public void ToggleRepeat()
+        {
+            ProfileState profile = ProfileService.Profile;
+            if (profile == null)
+                return;
+            profile.AutoRepeat = (RepeatMode() + 1) % 3;
+            ProfileService.Save();
+            Refresh();
+        }
+
+        int RepeatMode()
+        {
+            ProfileState profile = ProfileService.Profile;
+            if (profile == null || profile.AutoRepeat < 0 || profile.AutoRepeat > 2)
+                return 0;
+            return profile.AutoRepeat;
+        }
+
+        void RestartRun(int mode)
+        {
+            RememberPlaces();
+            GameLaunch.Prepare(ProfileService.Profile, routeId);
+            GameLaunch.StartWave = mode == 1 ? ResumeWave() : 1;
+            SceneManager.LoadScene(gameObject.scene.name);
+        }
+
+        int ResumeWave()
+        {
+            ProfileState profile = ProfileService.Profile;
+            if (profile == null || profile.CampaignClears == null || string.IsNullOrEmpty(routeId))
+                return 1;
+            string prefix = routeId + ":";
+            int best = 0;
+            for (int i = 0; i < profile.CampaignClears.Count; i++)
+            {
+                string key = profile.CampaignClears[i];
+                if (string.IsNullOrEmpty(key) || !key.StartsWith(prefix, System.StringComparison.Ordinal))
+                    continue;
+                if (!int.TryParse(key.Substring(prefix.Length), NumberStyles.Integer, CultureInfo.InvariantCulture, out int wave))
+                    continue;
+                if (!CampaignPlan.IsCheckpoint(routeId, wave) || wave <= best)
+                    continue;
+                best = wave;
+            }
+
+            return best < 1 ? 1 : best + 1;
+        }
+
+        void RememberPlaces()
+        {
+            if (_simulation == null)
+            {
+                GameLaunch.Places = null;
+                return;
+            }
+
+            UnitView[] units = _simulation.CopyUnits();
+            var places = new GameLaunch.LaunchPlace[units.Length];
+            for (int i = 0; i < units.Length; i++)
+            {
+                places[i] = new GameLaunch.LaunchPlace
+                {
+                    Token = units[i].Token,
+                    UnitId = units[i].UnitId,
+                    SlotId = units[i].SlotId
+                };
+            }
+
+            GameLaunch.Places = places;
+        }
+
+        void RestorePlaces()
+        {
+            GameLaunch.LaunchPlace[] places = GameLaunch.Places;
+            if (places == null || _simulation == null)
+                return;
+            ProfileState profile = ProfileService.Profile;
+            for (int i = 0; i < places.Length; i++)
+            {
+                string token = places[i].Token;
+                string slot = places[i].SlotId;
+                if (string.IsNullOrEmpty(token) || string.IsNullOrEmpty(slot))
+                    continue;
+                if (token.StartsWith("hero:", System.StringComparison.Ordinal))
+                {
+                    RecruitedHero hero = TavernBook.FindHero(profile, token.Substring(5));
+                    if (hero != null)
+                        _simulation.TryPlaceHero(TavernBook.BattleSpec(profile, hero), slot, token);
+                    continue;
+                }
+
+                _simulation.TryPlaceOwned(string.IsNullOrEmpty(places[i].UnitId) ? token : places[i].UnitId, slot, token);
+            }
         }
 
         public void ToggleSpeed()
@@ -507,7 +635,7 @@ namespace Umbral.Presentation.Battle
             if (battleEvent.Kind == BattleEventKind.RunEnded && battleEvent.Token == BattlePhase.Defeat.ToString())
                 CreditDefeat();
             if (battleEvent.Kind == BattleEventKind.Attacked && _world != null && !UiMetrics.ReduceVfx)
-                _world.PlayAttack(battleEvent);
+                _world.PlayAttack(battleEvent, StyleOf(battleEvent));
             if (battleEvent.Kind == BattleEventKind.Damaged && _world != null)
                 _world.FlashEnemy(battleEvent.EntityId);
 #if UNITY_ANDROID || UNITY_IOS
@@ -569,21 +697,22 @@ namespace Umbral.Presentation.Battle
 
         void NoteKill(double amount)
         {
-            if (amount <= 0d)
+            if (amount <= 0d || ProfileService.Profile == null)
                 return;
-            _pendingKillGold += (int)Math.Round(amount, MidpointRounding.AwayFromZero);
+            int paid = (int)Math.Round(amount, MidpointRounding.AwayFromZero);
+            if (paid <= 0)
+                return;
+            ProfileService.Profile.Purse += paid;
+            _earnedGold += paid;
+            ProfileService.Save();
         }
 
         void CreditWave(string token, double clearGold)
         {
             if (ProfileService.Profile == null || !int.TryParse(token, NumberStyles.Integer, CultureInfo.InvariantCulture, out int wave))
                 return;
-            int clear = (int)Math.Round(clearGold, MidpointRounding.AwayFromZero);
-            if (clear < 0)
-                clear = 0;
-            int paid = _pendingKillGold + clear;
-            ProfileService.Profile.Purse += paid;
-            _earnedGold += paid;
+            if (clearGold < 0d)
+                clearGold = 0d;
             _pendingKillGold = 0;
             string key = routeId + ":" + wave.ToString(CultureInfo.InvariantCulture);
             if (CampaignPlan.GrantsStar(routeId, wave))
@@ -638,7 +767,8 @@ namespace Umbral.Presentation.Battle
                 _gate.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.gate"), Whole(_simulation.GateHp));
             if (_wave != null)
             {
-                string number = _simulation.CurrentWaveNumber == 0 ? "—" : _simulation.CurrentWaveNumber.ToString(CultureInfo.InvariantCulture);
+                int shown = _simulation.CurrentWaveNumber == 0 ? _simulation.NextWaveNumber : _simulation.CurrentWaveNumber;
+                string number = shown == 0 ? "—" : shown.ToString(CultureInfo.InvariantCulture);
                 _wave.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.wave"), number, _simulation.WaveCount);
             }
 
@@ -650,6 +780,8 @@ namespace Umbral.Presentation.Battle
                 _startButton.interactable = _simulation.CanStartWave;
             if (_startLabel != null)
                 _startLabel.text = WavePreview();
+            if (_repeatLabel != null)
+                _repeatLabel.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.repeat"), Loc.Get("ui.settings.repeat." + RepeatMode().ToString(CultureInfo.InvariantCulture)));
 
             UnitView[] units = _simulation.CopyUnits();
             EnemyView[] enemies = _simulation.CopyEnemies();
@@ -752,6 +884,12 @@ namespace Umbral.Presentation.Battle
             UiFactory.Label("ResultGold", column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.result.gold"), _earnedGold));
             UiFactory.Label("ResultPurse", column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.result.purse"), purse));
             UiFactory.Label("ResultStars", column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.result.stars"), _starsEarned, stars));
+            if (outcome.Finish == RunFinish.Defeat && RepeatMode() != 0)
+            {
+                RestartRun(RepeatMode());
+                return;
+            }
+
             if (report != null && report.Duplicate)
                 UiFactory.Label("ResultDuplicate", column, font, Loc.Get("ui.result.duplicate"));
             UiFactory.Button("ResultRepeat", column, font, Loc.Get("ui.result.repeat"), () =>
@@ -921,7 +1059,9 @@ namespace Umbral.Presentation.Battle
                 if (mouse.leftButton.wasPressedThisFrame)
                     BeginPointer(position);
                 else if (_dragEntity >= 0 && mouse.leftButton.isPressed && (position - _dragOrigin).sqrMagnitude > 144f)
-                    _dragging = true;
+                    HoldDrag(position);
+                else if (_dragging && mouse.leftButton.isPressed)
+                    _dragScreen = position;
                 else if (mouse.leftButton.wasReleasedThisFrame)
                     EndPointer(position);
             }
@@ -936,7 +1076,9 @@ namespace Umbral.Presentation.Battle
                 if (press.press.wasPressedThisFrame)
                     BeginPointer(position);
                 else if (_dragEntity >= 0 && press.press.isPressed && (position - _dragOrigin).sqrMagnitude > 144f)
-                    _dragging = true;
+                    HoldDrag(position);
+                else if (_dragging && press.press.isPressed)
+                    _dragScreen = position;
                 else if (press.press.wasReleasedThisFrame)
                     EndPointer(position);
             }
@@ -971,6 +1113,10 @@ namespace Umbral.Presentation.Battle
             bool dragged = _dragging;
             _dragEntity = -1;
             _dragging = false;
+            if (_simulation != null)
+                _simulation.SetHeld(entity, false);
+            if (_world != null)
+                _world.ClearDrag();
             if (!dragged || _simulation == null)
                 return;
             string slot = HitSlot(screen);
@@ -981,6 +1127,32 @@ namespace Umbral.Presentation.Battle
             }
 
             ShowCommand(_simulation.TryMove(entity, slot));
+        }
+
+        void HoldDrag(Vector2 screen)
+        {
+            if (!_dragging && _simulation != null)
+                _simulation.SetHeld(_dragEntity, true);
+            _dragging = true;
+            _dragScreen = screen;
+        }
+
+        void FollowDrag()
+        {
+            if (_world == null)
+                return;
+            if (!_dragging || _dragEntity < 0 || cameraFit == null)
+            {
+                _world.ClearDrag();
+                return;
+            }
+
+            Camera camera = cameraFit.GetComponent<Camera>();
+            if (camera == null)
+                return;
+            Vector3 world = camera.ScreenToWorldPoint(new Vector3(_dragScreen.x, _dragScreen.y, 10f));
+            _world.DragUnit(_dragEntity, world.x, world.y);
+            Refresh();
         }
 
         int HitUnit(Vector2 screen)
@@ -1010,8 +1182,8 @@ namespace Umbral.Presentation.Battle
             float bestDistance = 0.7f;
             for (int i = 0; i < slots.Length; i++)
             {
-                float dx = slots[i].X + 0.5f - world.x;
-                float dy = slots[i].Y + 0.5f - world.y;
+                float dx = (float)slots[i].X + 0.5f - world.x;
+                float dy = (float)slots[i].Y + 0.5f - world.y;
                 float distance = Mathf.Sqrt(dx * dx + dy * dy);
                 if (distance < bestDistance)
                 {
@@ -1192,21 +1364,15 @@ namespace Umbral.Presentation.Battle
             var panelObject = new GameObject("Panel", typeof(RectTransform));
             panelObject.transform.SetParent(root.transform, false);
             var panel = panelObject.GetComponent<RectTransform>();
-            panel.anchorMin = new Vector2(0.5f, 0.5f);
-            panel.anchorMax = new Vector2(0.5f, 0.5f);
-            panel.sizeDelta = new Vector2(820f, 700f);
+            panel.anchorMin = new Vector2(0.18f, 0.08f);
+            panel.anchorMax = new Vector2(0.82f, 0.92f);
+            panel.offsetMin = Vector2.zero;
+            panel.offsetMax = Vector2.zero;
             var face = panelObject.AddComponent<Image>();
             face.color = new Color(0.08f, 0.07f, 0.05f, 0.98f);
             ArtSkin.Panel(face);
-            var layout = panelObject.AddComponent<VerticalLayoutGroup>();
-            layout.padding = new RectOffset(24, 24, 16, 16);
-            layout.spacing = 8f;
-            layout.childAlignment = TextAnchor.UpperCenter;
-            layout.childControlWidth = true;
-            layout.childControlHeight = true;
-            layout.childForceExpandWidth = true;
-            layout.childForceExpandHeight = false;
-            UiFactory.Label("BattleChoiceTitle", panelObject.transform, font, Loc.Get(spec ? "ui.tavern.spec_title" : "ui.tavern.class_title"));
+            Transform choiceColumn = UiFactory.Column(panel);
+            UiFactory.Label("BattleChoiceTitle", choiceColumn, font, Loc.Get(spec ? "ui.tavern.spec_title" : "ui.tavern.class_title"));
             var picks = new List<string>();
             var names = new List<string>();
             ProfileState profile = ProfileService.Profile;
@@ -1248,10 +1414,15 @@ namespace Umbral.Presentation.Battle
                 string choice = picks[i];
                 string hero = heroId;
                 string unit = unitId;
-                UiFactory.Button("BattlePick_" + choice, panelObject.transform, font, names[i], () => ConfirmChoice(hero, unit, choice));
+                string glance = ClassGlance.Line(choice);
+                string caption = string.IsNullOrEmpty(glance) ? names[i] : names[i] + "\n" + glance;
+                Button pick = UiFactory.Button("BattlePick_" + choice, choiceColumn, font, caption, () => ConfirmChoice(hero, unit, choice));
+                LayoutElement pickLayout = pick.GetComponent<LayoutElement>();
+                if (pickLayout != null)
+                    pickLayout.preferredHeight = 156f;
             }
 
-            UiFactory.Button("BattleChoiceCancel", panelObject.transform, font, Loc.Get("ui.common.cancel"), CloseChoice);
+            UiFactory.Button("BattleChoiceCancel", choiceColumn, font, Loc.Get("ui.common.cancel"), CloseChoice);
         }
 
         void ConfirmChoice(string heroId, string unitId, string choiceId)
@@ -1333,6 +1504,8 @@ namespace Umbral.Presentation.Battle
             _startLabel.text = Loc.Get("ui.battle.start_wave");
             _autoLabel = ButtonLabel("AutoWaveButton", waveRow, font, ToggleAuto, out _);
             _autoLabel.text = Loc.Get("ui.battle.auto");
+            _repeatLabel = ButtonLabel("AutoRepeatButton", info, font, ToggleRepeat, out _);
+            _repeatLabel.text = Loc.Get("ui.battle.repeat");
 
             var window = new GameObject("MapWindow", typeof(RectTransform));
             window.transform.SetParent(parent, false);
@@ -1446,6 +1619,38 @@ namespace Umbral.Presentation.Battle
             return text;
         }
 
+        string StyleOf(BattleEvent battleEvent)
+        {
+            string token = battleEvent == null ? string.Empty : battleEvent.Token;
+            if (!string.IsNullOrEmpty(token) && token.StartsWith("hero:", System.StringComparison.Ordinal))
+            {
+                ProfileState profile = ProfileService.Profile;
+                RecruitedHero hero = TavernBook.FindHero(profile, token.Substring(5));
+                if (hero != null)
+                {
+                    string kit = string.IsNullOrEmpty(hero.SpecializationId) ? hero.ClassId : hero.SpecializationId;
+                    return AttackStyle.Resolve(hero.RaceId, kit, WeaponSubtype(profile, hero));
+                }
+            }
+
+            if (token == "archer")
+                return AttackStyle.Projectile;
+            if (token == "runemage")
+                return AttackStyle.Burn;
+            return AttackStyle.Slash;
+        }
+
+        static string WeaponSubtype(ProfileState profile, RecruitedHero hero)
+        {
+            if (profile == null || hero == null || !V1Content.IsLoaded)
+                return string.Empty;
+            OwnedItem item = TavernBook.FindItem(profile, hero.WeaponId);
+            if (item == null)
+                return string.Empty;
+            ItemCard card = V1Content.FindItem(item.OfferId);
+            return card == null ? string.Empty : card.Subtype;
+        }
+
         string ClassOf(string unitId)
         {
             if (_catalog == null)
@@ -1538,6 +1743,10 @@ namespace Umbral.Presentation.Battle
                 Shortcut("speed1");
             else if (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame)
                 Shortcut("speed2");
+            else if (keyboard.digit3Key.wasPressedThisFrame || keyboard.numpad3Key.wasPressedThisFrame)
+                Shortcut("speed3");
+            else if (keyboard.digit4Key.wasPressedThisFrame || keyboard.numpad4Key.wasPressedThisFrame)
+                Shortcut("speed4");
             else if (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame)
                 Shortcut("wave");
         }
@@ -1563,6 +1772,10 @@ namespace Umbral.Presentation.Battle
                 ShowCommand(_simulation.TrySetSpeed(1));
             else if (name == "speed2")
                 ShowCommand(_simulation.TrySetSpeed(2));
+            else if (name == "speed3")
+                ShowCommand(_simulation.TrySetSpeed(3));
+            else if (name == "speed4")
+                ShowCommand(_simulation.TrySetSpeed(4));
             else if (name == "wave")
                 StartWave();
         }

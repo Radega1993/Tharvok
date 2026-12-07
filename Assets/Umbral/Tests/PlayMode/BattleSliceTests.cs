@@ -50,13 +50,13 @@ namespace Umbral.Tests.PlayMode
             Assert.IsTrue(Object.FindAnyObjectByType<BattleWorldView>().RangeVisible);
 
             Camera camera = Camera.main;
-            Vector3 screen = camera.WorldToScreenPoint(new Vector3(6.5f, 6.5f, 0f));
+            Vector3 screen = camera.WorldToScreenPoint(new Vector3(2f, 11.8f, 0f));
             battle.PointerDown(new Vector2(screen.x, screen.y), -1);
             Assert.AreEqual(165, battle.Gold, "Mouse placement did not spend gold.");
             yield return null;
 
             battle.SelectRoster("archer");
-            Vector3 archerScreen = camera.WorldToScreenPoint(new Vector3(8.5f, 7.5f, 0f));
+            Vector3 archerScreen = camera.WorldToScreenPoint(new Vector3(5.8f, 7.1f, 0f));
             battle.PointerDown(new Vector2(archerScreen.x, archerScreen.y), 0);
             Assert.AreEqual(100, battle.Gold, "Touch placement did not spend gold.");
 
@@ -69,7 +69,7 @@ namespace Umbral.Tests.PlayMode
             Capture(camera, Evidence("battle_1920.png"), 1920, 1080);
             camera.pixelRect = new Rect(0f, 0f, 1280f, 720f);
             BattleCameraFit fit = camera.GetComponent<BattleCameraFit>();
-            fit.SetMap(20, 12);
+            fit.SetMap(24, 16);
             Assert.GreaterOrEqual(camera.orthographicSize, 6f);
             Assert.IsTrue(GameObject.Find("Roster_runemage").activeInHierarchy);
             Capture(camera, Evidence("battle_1280.png"), 1280, 720);

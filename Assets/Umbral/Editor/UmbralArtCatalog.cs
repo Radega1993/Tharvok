@@ -39,7 +39,9 @@ namespace Umbral.EditorTools
             PutFolder(catalog.Ui, "Assets/Tharvok/Art/UI/V1_1", false, null);
             PutFolder(catalog.Ui, "Assets/Tharvok/Art/Branding", false, null);
             PutFolder(catalog.Ui, "Assets/Tharvok/Art/Branding/V1_1", false, null);
+            ConfigurePaintedMaps();
             PutFolder(catalog.Ui, "Assets/Tharvok/Art/Maps", false, MapId);
+            PutFolder(catalog.Ui, "Assets/Tharvok/Art/Maps/V1_3", false, MapId);
             catalog.Fx = Load("Assets/Umbral/Art/FX");
             PutFolder(catalog.Fx, "Assets/Tharvok/Art/FX", true, FxId);
             PutFolder(catalog.Fx, "Assets/Tharvok/Art/FX/V1_1", false, null);
@@ -72,15 +74,78 @@ namespace Umbral.EditorTools
                 + " audio=" + catalog.Audio.Count);
         }
 
+        [MenuItem("Umbral/Art/Bind Maps")]
         public static void BindMaps()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<UmbralAssetCatalog>(CatalogPath);
             if (catalog == null)
                 throw new InvalidOperationException("Asset catalog is missing at " + CatalogPath);
+            ConfigurePaintedMaps();
             PutFolder(catalog.Ui, "Assets/Tharvok/Art/Maps", false, MapId);
+            PutFolder(catalog.Ui, "Assets/Tharvok/Art/Maps/V1_3", false, MapId);
             EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssets();
             Debug.Log("[THARVOK] Route maps bound. ui=" + catalog.Ui.Count);
+        }
+
+        static void ConfigurePaintedMaps()
+        {
+            string[] files =
+            {
+                "Assets/Tharvok/Art/Maps/V1_3/pass.png",
+                "Assets/Tharvok/Art/Maps/V1_3/forest.png",
+                "Assets/Tharvok/Art/Maps/V1_3/ridge.png"
+            };
+            for (int i = 0; i < files.Length; i++)
+            {
+                var importer = AssetImporter.GetAtPath(files[i]) as TextureImporter;
+                if (importer == null)
+                    continue;
+                var settings = new TextureImporterSettings();
+                importer.ReadTextureSettings(settings);
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.mipmapEnabled = false;
+                importer.sRGBTexture = true;
+                importer.alphaIsTransparency = true;
+                importer.wrapMode = TextureWrapMode.Clamp;
+                importer.filterMode = FilterMode.Bilinear;
+                importer.spritePixelsPerUnit = 64f;
+                settings.spriteMeshType = SpriteMeshType.FullRect;
+                settings.spriteAlignment = (int)SpriteAlignment.Center;
+                settings.spritePivot = new Vector2(0.5f, 0.5f);
+                settings.spritePixelsPerUnit = 64f;
+                settings.alphaIsTransparency = true;
+                settings.readable = false;
+                importer.SetTextureSettings(settings);
+                SetMapPlatform(importer, "DefaultTexturePlatform", TextureImporterCompression.Compressed);
+                SetMapPlatform(importer, "Standalone", TextureImporterCompression.Compressed);
+                SetMobile(importer, "Android");
+                SetMobile(importer, "iPhone");
+                importer.SaveAndReimport();
+            }
+        }
+
+        static void SetMapPlatform(TextureImporter importer, string name, TextureImporterCompression compression)
+        {
+            var platform = importer.GetPlatformTextureSettings(name);
+            platform.name = name;
+            platform.overridden = name != "DefaultTexturePlatform";
+            platform.maxTextureSize = 2048;
+            platform.textureCompression = compression;
+            platform.format = TextureImporterFormat.Automatic;
+            importer.SetPlatformTextureSettings(platform);
+        }
+
+        static void SetMobile(TextureImporter importer, string name)
+        {
+            var platform = importer.GetPlatformTextureSettings(name);
+            platform.name = name;
+            platform.overridden = true;
+            platform.maxTextureSize = 2048;
+            platform.format = TextureImporterFormat.ASTC_6x6;
+            platform.compressionQuality = 50;
+            importer.SetPlatformTextureSettings(platform);
         }
 
         static string MapId(string assetPath)

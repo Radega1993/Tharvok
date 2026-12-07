@@ -57,6 +57,9 @@ namespace Umbral.Application.Progression
         public int Stars;
         public int PrepSeconds = 5;
         public bool AutoAdvance;
+        public int AutoRepeat;
+        public bool BriefingSeen;
+        public bool GoblinGift;
         public List<string> GrantedModels = new List<string>();
         public List<string> Presets = new List<string>();
         public List<string> ClaimedContracts = new List<string>();

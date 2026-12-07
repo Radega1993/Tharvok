@@ -26,6 +26,7 @@ namespace Umbral.Presentation.UI
         static bool _fromGuild;
         static bool _trainingGate;
         static bool _pickingSpec;
+        static int _oroTaps;
 
         public static void Close()
         {
@@ -371,6 +372,10 @@ namespace Umbral.Presentation.UI
                 body.minHeight = 168f;
                 body.preferredHeight = 196f;
                 ArtBindings.Stamp(label, ArtBindings.Character(hero.RaceId, hero.Level, hero.ClassId, hero.SpecializationId), 72f);
+                Transform gear = GearScroll(detail);
+                label.transform.SetParent(gear, false);
+                UiFactory.Label("CompanyRole", gear, font, Loc.Get("ui.company.role"));
+                CompanyGear(gear, font, catalog, status, profile, hero);
                 return;
             }
 
@@ -410,6 +415,94 @@ namespace Umbral.Presentation.UI
                     ProfileService.Save();
                 Company(catalog, status);
             });
+        }
+
+        static void CompanyGear(Transform parent, TMP_FontAsset font, CatalogDocument catalog, TMP_Text status, ProfileState profile, RecruitedHero hero)
+        {
+            string heroId = hero.Id;
+            UiFactory.Label("CompanyGearTitle", parent, font, Loc.Get("ui.company.equip_title"));
+            GearSlot(parent, font, catalog, status, profile, hero, "weapon", hero.WeaponId, "ui.company.slot_weapon");
+            GearSlot(parent, font, catalog, status, profile, hero, "armor", hero.ArmorId, "ui.company.slot_armor");
+            GearSlot(parent, font, catalog, status, profile, hero, "accessory", hero.AccessoryId, "ui.company.slot_accessory");
+            UiFactory.Label("CompanyBagTitle", parent, font, Loc.Get("ui.company.bag"));
+            int shown = 0;
+            if (profile.Items != null)
+            {
+                for (int i = 0; i < profile.Items.Count; i++)
+                {
+                    OwnedItem item = profile.Items[i];
+                    if (item == null)
+                        continue;
+                    if (item.Id == hero.WeaponId || item.Id == hero.ArmorId || item.Id == hero.AccessoryId)
+                        continue;
+                    string itemId = item.Id;
+                    string name = ItemLabel(item.OfferId);
+                    UiFactory.Button("CompanyEquip_" + heroId + "_" + itemId, parent, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.tavern.equip"), name), () =>
+                    {
+                        if (TavernBook.TryEquip(profile, heroId, itemId))
+                            ProfileService.Save();
+                        Company(catalog, status);
+                    });
+                    shown++;
+                }
+            }
+
+            if (shown == 0)
+                UiFactory.Label("CompanyBagEmpty", parent, font, Loc.Get("ui.company.bag_empty"));
+        }
+
+        static void GearSlot(Transform parent, TMP_FontAsset font, CatalogDocument catalog, TMP_Text status, ProfileState profile, RecruitedHero hero, string slot, string itemId, string labelKey)
+        {
+            string worn = string.IsNullOrEmpty(itemId) ? Loc.Get("ui.tavern.none") : ItemNameOf(profile, itemId);
+            string caption = string.Format(CultureInfo.InvariantCulture, Loc.Get(labelKey), worn);
+            if (string.IsNullOrEmpty(itemId))
+            {
+                UiFactory.Label("CompanySlot_" + slot, parent, font, caption);
+                return;
+            }
+
+            string heroId = hero.Id;
+            UiFactory.Button("CompanyClear_" + slot + "_" + heroId, parent, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.company.clear_slot"), caption), () =>
+            {
+                if (TavernBook.TryUnequipSlot(profile, heroId, slot))
+                    ProfileService.Save();
+                Company(catalog, status);
+            });
+        }
+
+        static Transform GearScroll(Transform detail)
+        {
+            var host = new GameObject("CompanyGearScroll", typeof(RectTransform));
+            host.transform.SetParent(detail, false);
+            var hostRect = host.GetComponent<RectTransform>();
+            var space = host.AddComponent<LayoutElement>();
+            space.flexibleHeight = 1f;
+            space.minHeight = 360f;
+            host.AddComponent<RectMask2D>();
+            host.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.01f);
+            var scroll = host.AddComponent<ScrollRect>();
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.viewport = hostRect;
+            var content = new GameObject("Content", typeof(RectTransform));
+            content.transform.SetParent(host.transform, false);
+            var contentRect = content.GetComponent<RectTransform>();
+            contentRect.anchorMin = new Vector2(0f, 1f);
+            contentRect.anchorMax = new Vector2(1f, 1f);
+            contentRect.pivot = new Vector2(0.5f, 1f);
+            contentRect.anchoredPosition = Vector2.zero;
+            var layout = content.AddComponent<VerticalLayoutGroup>();
+            layout.spacing = 8f;
+            layout.padding = new RectOffset(4, 4, 4, 4);
+            layout.childAlignment = TextAnchor.UpperCenter;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+            var fitter = content.AddComponent<ContentSizeFitter>();
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            scroll.content = contentRect;
+            return content.transform;
         }
 
         static Transform Side(string name, Transform parent, float min, float max)
@@ -464,6 +557,14 @@ namespace Umbral.Presentation.UI
             UiFactory.Button("CodexBack", column, font, Loc.Get("ui.common.back"), Close);
         }
 
+        static string RepeatCaption(ProfileState profile)
+        {
+            int mode = profile == null ? 0 : profile.AutoRepeat;
+            if (mode < 0 || mode > 2)
+                mode = 0;
+            return Loc.Get("ui.settings.repeat") + ": " + Loc.Get("ui.settings.repeat." + mode.ToString(CultureInfo.InvariantCulture));
+        }
+
         public static void Settings(CatalogDocument catalog, TMP_Text status)
         {
             Transform column = Open();
@@ -510,6 +611,12 @@ namespace Umbral.Presentation.UI
                 ProfileService.Save();
                 Settings(catalog, status);
             });
+            UiFactory.Button("SettingsRepeat", column, font, RepeatCaption(profile), () =>
+            {
+                profile.AutoRepeat = (profile.AutoRepeat + 1) % 3;
+                ProfileService.Save();
+                Settings(catalog, status);
+            });
             UiFactory.Button("ResetButton", column, font, Loc.Get("ui.settings.reset"), () => ConfirmReset(catalog, status));
             UiFactory.Button("SettingsBack", column, font, Loc.Get("ui.common.back"), Close);
         }
@@ -519,7 +626,16 @@ namespace Umbral.Presentation.UI
             Transform column = Open();
             TMP_FontAsset font = UiFactory.FindFont();
             UiFactory.Label("ResetTitle", column, font, Loc.Get("ui.settings.reset_confirm"));
-            UiFactory.Button("ResetConfirm", column, font, Loc.Get("ui.common.confirm"), () =>
+            UiFactory.Button("ResetContinue", column, font, Loc.Get("ui.settings.reset_continue"), () => ConfirmResetFinal(catalog, status));
+            UiFactory.Button("ResetCancel", column, font, Loc.Get("ui.common.cancel"), () => Settings(catalog, status));
+        }
+
+        static void ConfirmResetFinal(CatalogDocument catalog, TMP_Text status)
+        {
+            Transform column = Open();
+            TMP_FontAsset font = UiFactory.FindFont();
+            UiFactory.Label("ResetFinalTitle", column, font, Loc.Get("ui.settings.reset_final"));
+            UiFactory.Button("ResetConfirm", column, font, Loc.Get("ui.settings.reset_do"), () =>
             {
                 if (ProfileService.ConfirmNew(catalog) && status != null)
                     status.text = Loc.Get("ui.menu.created");
@@ -588,8 +704,74 @@ namespace Umbral.Presentation.UI
             SceneManager.LoadScene("Battle");
         }
 
+        static void TapOro(ProfileState profile, CatalogDocument catalog, TMP_Text status, bool force)
+        {
+            if (profile == null || profile.GoblinGift)
+                return;
+            ArtAudio.Click();
+            _oroTaps++;
+            if (_oroTaps < 10)
+                return;
+            _oroTaps = 0;
+            if (!TavernBook.TryGiftGoblin(profile))
+                return;
+            ProfileService.Save();
+            RecruitedHero last = profile.Heroes[profile.Heroes.Count - 1];
+            if (status != null)
+                status.text = Loc.Get("ui.easter.goblin");
+            Tavern(catalog, status, force && !TavernBook.HasAttacker(profile));
+            TavernMoments.Reveal(last, profile);
+        }
+
+        public static void ShowBriefing(CatalogDocument catalog, TMP_Text status)
+        {
+            Close();
+            Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+            Transform parent = canvas != null ? canvas.transform : null;
+            RectTransform root = UiFactory.Full("MenuOverlay", parent);
+            Transform column = UiFactory.Column(root);
+            TMP_FontAsset font = UiFactory.FindFont();
+            TMP_Text heading = UiFactory.Label("BriefingTitle", column, font, Loc.Get("ui.briefing.title"));
+            heading.fontSize = 54f;
+            heading.enableAutoSizing = false;
+            LayoutElement headingLayout = heading.GetComponent<LayoutElement>();
+            headingLayout.minHeight = 88f;
+            headingLayout.preferredHeight = 88f;
+            TMP_Text body = UiFactory.Label("BriefingBody", column, font, Loc.Get("ui.briefing.body"));
+            body.fontSize = 28f;
+            body.enableAutoSizing = false;
+            body.alignment = TextAlignmentOptions.Top;
+            LayoutElement bodyLayout = body.GetComponent<LayoutElement>();
+            bodyLayout.minHeight = 460f;
+            bodyLayout.preferredHeight = 520f;
+            ProfileState profile = ProfileService.Profile;
+            bool needsRecruit = !TavernBook.HasAttacker(profile);
+            UiFactory.Button("BriefingConfirm", column, font, Loc.Get(needsRecruit ? "ui.briefing.confirm" : "ui.common.confirm"), () =>
+            {
+                if (profile != null)
+                {
+                    profile.BriefingSeen = true;
+                    if (!TavernBook.HasAttacker(profile))
+                        TavernBook.GrantRecruitGold(profile);
+                    ProfileService.Save();
+                }
+
+                if (profile != null && !TavernBook.HasAttacker(profile))
+                    Tavern(catalog, status, true);
+                else
+                    Close();
+            });
+        }
+
         public static void Tavern(CatalogDocument catalog, TMP_Text status)
         {
+            Tavern(catalog, status, false);
+        }
+
+        public static void Tavern(CatalogDocument catalog, TMP_Text status, bool forceRecruit)
+        {
+            if (forceRecruit)
+                _classHeroId = string.Empty;
             if (!string.IsNullOrEmpty(_classHeroId))
             {
                 ShowClasses(catalog, status);
@@ -602,6 +784,13 @@ namespace Umbral.Presentation.UI
             RectTransform root = UiFactory.Full("MenuOverlay", parent);
             TMP_FontAsset font = UiFactory.FindFont();
             ProfileState profile = ProfileService.Profile;
+            bool force = forceRecruit && profile != null && !TavernBook.HasAttacker(profile);
+            if (force)
+            {
+                TavernBook.GrantRecruitGold(profile);
+                ProfileService.Save();
+            }
+
             var header = new GameObject("TavernHeader", typeof(RectTransform));
             header.transform.SetParent(root, false);
             var headerRect = header.GetComponent<RectTransform>();
@@ -615,14 +804,32 @@ namespace Umbral.Presentation.UI
             headerLayout.childAlignment = TextAnchor.MiddleCenter;
             headerLayout.childControlWidth = true;
             headerLayout.childControlHeight = true;
-            headerLayout.childForceExpandWidth = true;
+            headerLayout.childForceExpandWidth = false;
             headerLayout.childForceExpandHeight = true;
-            UiFactory.Label("TavernTitle", header.transform, font, Loc.Get("ui.tavern.title"));
+            if (!force)
+            {
+            Button tavernBack = UiFactory.Button("TavernBack", header.transform, font, Loc.Get("ui.common.back"), () =>
+            {
+                _classHeroId = string.Empty;
+                Close();
+            });
+            LayoutElement tavernBackLayout = tavernBack.GetComponent<LayoutElement>();
+            tavernBackLayout.flexibleWidth = 0f;
+            tavernBackLayout.preferredWidth = 280f;
+            }
+            TMP_Text tavernTitle = UiFactory.Label("TavernTitle", header.transform, font, Loc.Get("ui.tavern.title"));
+            tavernTitle.GetComponent<LayoutElement>().flexibleWidth = 1f;
             int purse = profile == null ? 0 : profile.Purse;
             TMP_Text purseLabel = UiFactory.Label("TavernPurse", header.transform, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.tavern.purse"), purse));
+            purseLabel.GetComponent<LayoutElement>().flexibleWidth = 1f;
             purseLabel.fontSize = 42f;
             purseLabel.enableAutoSizing = false;
             purseLabel.color = new Color(0.95f, 0.78f, 0.28f, 1f);
+            purseLabel.raycastTarget = true;
+            var oro = purseLabel.gameObject.AddComponent<Button>();
+            oro.transition = Selectable.Transition.None;
+            oro.targetGraphic = purseLabel;
+            oro.onClick.AddListener(() => TapOro(profile, catalog, status, force));
             var body = new GameObject("TavernBody", typeof(RectTransform));
             body.transform.SetParent(root, false);
             var bodyRect = body.GetComponent<RectTransform>();
@@ -630,6 +837,8 @@ namespace Umbral.Presentation.UI
             bodyRect.anchorMax = Vector2.one;
             bodyRect.offsetMax = new Vector2(0f, -128f);
             Transform column = UiFactory.Column(bodyRect);
+            if (force)
+                UiFactory.Label("TavernNeed", column, font, Loc.Get("ui.briefing.need"));
             int cost = profile == null ? TavernRules.FirstCharacterCost : TavernRules.CharacterCost(profile.PurchaseCount);
             UiFactory.Button("TavernRecruit", column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.tavern.recruit"), cost), () =>
             {
@@ -637,7 +846,7 @@ namespace Umbral.Presentation.UI
                 {
                     if (status != null)
                         status.text = Loc.Get("ui.tavern.poor");
-                    Tavern(catalog, status);
+                    Tavern(catalog, status, force);
                     return;
                 }
 
@@ -645,10 +854,11 @@ namespace Umbral.Presentation.UI
                 RecruitedHero last = profile.Heroes[profile.Heroes.Count - 1];
                 if (status != null)
                     status.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.tavern.recruited"), Loc.Get("ui.race." + last.RaceId));
-                Tavern(catalog, status);
+                bool stillForced = force && !TavernBook.CanAttack(profile, last);
+                Tavern(catalog, status, stillForced);
                 TavernMoments.Reveal(last, profile);
             });
-            if (profile != null && profile.Stars >= V11Rules.DirectedStars)
+            if (!force && profile != null && profile.Stars >= V11Rules.DirectedStars)
             {
                 int directed = V1Math.DirectedRecruitCost(cost);
                 for (int i = 0; i < TavernRules.Races.Length; i++)
@@ -677,14 +887,11 @@ namespace Umbral.Presentation.UI
                 }
             }
 
-            Shop(column, font, catalog, status, profile);
-            UiFactory.Label("TavernGuildHint", column, font, Loc.Get("ui.guild.heroes"));
-
-            UiFactory.Button("TavernBack", column, font, Loc.Get("ui.common.back"), () =>
+            if (!force)
             {
-                _classHeroId = string.Empty;
-                Close();
-            });
+                Shop(column, font, catalog, status, profile);
+                UiFactory.Label("TavernGuildHint", column, font, Loc.Get("ui.guild.heroes"));
+            }
         }
 
         static void HeroCard(Transform column, TMP_FontAsset font, CatalogDocument catalog, TMP_Text status, ProfileState profile, RecruitedHero hero)
@@ -1034,7 +1241,9 @@ namespace Umbral.Presentation.UI
             {
                 string classId = picks[i];
                 string label = names[i];
-                Button pick = UiFactory.Button("TavernPick_" + classId, column, font, label, () =>
+                string glance = ClassGlance.Line(classId);
+                string caption = string.IsNullOrEmpty(glance) ? label : label + "\n" + glance;
+                Button pick = UiFactory.Button("TavernPick_" + classId, column, font, caption, () =>
                 {
                     ProfileState profile = ProfileService.Profile;
                     bool accepted = false;
@@ -1061,6 +1270,9 @@ namespace Umbral.Presentation.UI
                 int previewLevel = spec ? V1Math.SpecializationLevel : V1Math.ClassLevel;
                 string previewClass = spec && previewHero != null ? previewHero.ClassId : classId;
                 string previewSpec = spec ? classId : string.Empty;
+                LayoutElement pickLayout = pick.GetComponent<LayoutElement>();
+                if (pickLayout != null)
+                    pickLayout.preferredHeight = 168f;
                 ArtBindings.Stamp(pick, ArtBindings.Character(previewRace, previewLevel, previewClass, previewSpec), 72f);
             }
 
@@ -1096,6 +1308,7 @@ namespace Umbral.Presentation.UI
             TMP_FontAsset font = UiFactory.FindFont();
             ProfileState profile = ProfileService.Profile;
             UiFactory.Label("GuildTitle", column, font, Loc.Get("ui.guild.title"));
+            UiFactory.Label("GuildRole", column, font, Loc.Get("ui.guild.role"));
             Transform filters = Pair("GuildFilters", column);
             UiFactory.Button("GuildFilter_all", filters, font, Loc.Get("ui.guild.all"), () =>
             {
@@ -1197,7 +1410,9 @@ namespace Umbral.Presentation.UI
 
         static void GuildCard(Transform parent, TMP_FontAsset font, CatalogDocument catalog, TMP_Text status, ProfileState profile, RecruitedHero hero)
         {
-            string caption = HeroName(hero) + "\n" + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.tavern.hero"), RaceLabel(hero.RaceId), hero.Level, TavernBook.PhysicalOf(profile, hero), TavernBook.MagicOf(profile, hero), ClassLabel(hero), GearLabel(profile, hero));
+            string caption = HeroName(hero) + "\n"
+                + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.company.level"), hero.Level) + "\n"
+                + RaceLabel(hero.RaceId) + " · " + ClassLabel(hero);
             Button card = UiFactory.Button("Guild_" + hero.Id, parent, font, caption, () =>
             {
                 _guildHeroId = hero.Id;

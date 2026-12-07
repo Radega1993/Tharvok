@@ -8,24 +8,27 @@ namespace Umbral.EditorTools
 {
     public static class UmbralDesktopBuild
     {
+        public const string OutputPath = "Builds/Windows/THARVOK.exe";
+
         [MenuItem("Umbral/Build/Windows x64")]
         public static void BuildWindows()
         {
-            Build(BuildTarget.StandaloneWindows64, "Builds/Windows/BastionesDelUmbral.exe");
+            Build(BuildTarget.StandaloneWindows64, OutputPath, false);
         }
 
         [MenuItem("Umbral/Build/Desktop dev")]
         public static void BuildDesktop()
         {
-            Build(BuildTarget.StandaloneLinux64, UmbralLinuxBuild.OutputPath);
-            BuildWindows();
+            Build(BuildTarget.StandaloneLinux64, UmbralLinuxBuild.OutputPath, true);
+            Build(BuildTarget.StandaloneWindows64, OutputPath, true);
         }
 
-        static void Build(BuildTarget target, string outputPath)
+        static void Build(BuildTarget target, string outputPath, bool development)
         {
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, target))
                 throw new System.InvalidOperationException("Build target is not installed: " + target);
 
+            BrandingSetup.Apply();
             string[] scenes = EditorBuildSettings.scenes
                 .Where(scene => scene.enabled)
                 .Select(scene => scene.path)
@@ -39,7 +42,7 @@ namespace Umbral.EditorTools
                 scenes = scenes,
                 locationPathName = outputPath,
                 target = target,
-                options = BuildOptions.Development
+                options = development ? BuildOptions.Development : BuildOptions.None
             };
             BuildReport report = BuildPipeline.BuildPlayer(options);
             if (report.summary.result != BuildResult.Succeeded)

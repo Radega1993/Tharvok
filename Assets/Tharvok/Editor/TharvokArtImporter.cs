@@ -24,6 +24,7 @@ namespace Tharvok.EditorTools
                 ApplyIdentity(importer, relative);
                 return;
             }
+            bool paintedMap = relative.StartsWith("Maps/V1_3/");
             bool map = relative.StartsWith("Maps/");
             bool ui = relative.StartsWith("UI/");
             bool unit = relative.StartsWith("Units/") || relative.StartsWith("Enemies/");
@@ -47,7 +48,7 @@ namespace Tharvok.EditorTools
             var settings = new TextureImporterSettings();
             importer.ReadTextureSettings(settings);
             settings.spriteMeshType = SpriteMeshType.FullRect;
-            settings.spriteAlignment = (int)SpriteAlignment.Custom;
+            settings.spriteAlignment = paintedMap ? (int)SpriteAlignment.Center : (int)SpriteAlignment.Custom;
             bool v1Body = v1 && (relative.StartsWith("V1/Races/") || relative.StartsWith("V1/Enemies/")) && !name.EndsWith("_portrait");
             settings.spritePivot = unit || v1Body ? new Vector2(.5f,.21f) : new Vector2(.5f,.5f);
             if (unit)
@@ -58,6 +59,7 @@ namespace Tharvok.EditorTools
             }
             else if (v1Body) settings.spritePixelsPerUnit = 256;
             else if (v1 && relative.StartsWith("V1/Routes/")) settings.spritePixelsPerUnit = 80;
+            else if (paintedMap) settings.spritePixelsPerUnit = 64;
             else if (map) settings.spritePixelsPerUnit = 80;
             else if (terrain) settings.spritePixelsPerUnit = 256;
             else settings.spritePixelsPerUnit = 100;
@@ -65,6 +67,35 @@ namespace Tharvok.EditorTools
                 settings.spriteBorder = new Vector4(36,36,36,36);
             else settings.spriteBorder = Vector4.zero;
             importer.SetTextureSettings(settings);
+            if (!paintedMap)
+                return;
+            importer.sRGBTexture = true;
+            SetPaintedPlatform(importer, "DefaultTexturePlatform", false);
+            SetPaintedPlatform(importer, "Standalone", true);
+            SetPaintedMobile(importer, "Android");
+            SetPaintedMobile(importer, "iPhone");
+        }
+
+        static void SetPaintedPlatform(TextureImporter importer, string name, bool overridden)
+        {
+            var platform = importer.GetPlatformTextureSettings(name);
+            platform.name = name;
+            platform.overridden = overridden;
+            platform.maxTextureSize = 2048;
+            platform.textureCompression = TextureImporterCompression.Compressed;
+            platform.format = TextureImporterFormat.Automatic;
+            importer.SetPlatformTextureSettings(platform);
+        }
+
+        static void SetPaintedMobile(TextureImporter importer, string name)
+        {
+            var platform = importer.GetPlatformTextureSettings(name);
+            platform.name = name;
+            platform.overridden = true;
+            platform.maxTextureSize = 2048;
+            platform.format = TextureImporterFormat.ASTC_6x6;
+            platform.compressionQuality = 50;
+            importer.SetPlatformTextureSettings(platform);
         }
 
         static void ApplyIdentity(TextureImporter importer, string relative)
