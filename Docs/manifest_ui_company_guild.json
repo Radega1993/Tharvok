@@ -1,0 +1,890 @@
+{
+  "schemaVersion": 1,
+  "palette": {
+    "gold": "#E0B970",
+    "bronze": "#A0713E",
+    "teal": "#5592A1"
+  },
+  "sprites": [
+    {
+      "id": "icon_tavern",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_tavern.png",
+      "source": "Source/SVG/icon_tavern.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_guild",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_guild.png",
+      "source": "Source/SVG/icon_guild.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_search",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_search.png",
+      "source": "Source/SVG/icon_search.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_filter",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_filter.png",
+      "source": "Source/SVG/icon_filter.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_sort",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_sort.png",
+      "source": "Source/SVG/icon_sort.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_dropdown",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_dropdown.png",
+      "source": "Source/SVG/icon_dropdown.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_formation",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_formation.png",
+      "source": "Source/SVG/icon_formation.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_save",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_save.png",
+      "source": "Source/SVG/icon_save.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_swap",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_swap.png",
+      "source": "Source/SVG/icon_swap.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_support",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_support.png",
+      "source": "Source/SVG/icon_support.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_growth",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_growth.png",
+      "source": "Source/SVG/icon_growth.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_cooldown",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_cooldown.png",
+      "source": "Source/SVG/icon_cooldown.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_accessory",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_accessory.png",
+      "source": "Source/SVG/icon_accessory.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_dps",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_dps.png",
+      "source": "Source/SVG/icon_dps.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_unequip",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_unequip.png",
+      "source": "Source/SVG/icon_unequip.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_empty_slot",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_empty_slot.png",
+      "source": "Source/SVG/icon_empty_slot.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_training",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_training.png",
+      "source": "Source/SVG/icon_training.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "icon_compare",
+      "category": "Icons",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Icons/icon_compare.png",
+      "source": "Source/SVG/icon_compare.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "race_dwarf",
+      "category": "Races",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Races/race_dwarf.png",
+      "source": "Source/SVG/race_dwarf.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "race_elf",
+      "category": "Races",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Races/race_elf.png",
+      "source": "Source/SVG/race_elf.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "race_groshak",
+      "category": "Races",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Races/race_groshak.png",
+      "source": "Source/SVG/race_groshak.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "race_korax",
+      "category": "Races",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Races/race_korax.png",
+      "source": "Source/SVG/race_korax.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "race_lincer",
+      "category": "Races",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Races/race_lincer.png",
+      "source": "Source/SVG/race_lincer.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "race_goblin",
+      "category": "Races",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Races/race_goblin.png",
+      "source": "Source/SVG/race_goblin.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "race_draxxis",
+      "category": "Races",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Races/race_draxxis.png",
+      "source": "Source/SVG/race_draxxis.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "race_human",
+      "category": "Races",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Races/race_human.png",
+      "source": "Source/SVG/race_human.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "race_orc",
+      "category": "Races",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Races/race_orc.png",
+      "source": "Source/SVG/race_orc.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "race_gnoll",
+      "category": "Races",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Races/race_gnoll.png",
+      "source": "Source/SVG/race_gnoll.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_assassin",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_assassin.png",
+      "source": "Source/SVG/class_assassin.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_berserker",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_berserker.png",
+      "source": "Source/SVG/class_berserker.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_warlock",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_warlock.png",
+      "source": "Source/SVG/class_warlock.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_knight",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_knight.png",
+      "source": "Source/SVG/class_knight.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_sentinel",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_sentinel.png",
+      "source": "Source/SVG/class_sentinel.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_shaman",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_shaman.png",
+      "source": "Source/SVG/class_shaman.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_cleric",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_cleric.png",
+      "source": "Source/SVG/class_cleric.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_druid",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_druid.png",
+      "source": "Source/SVG/class_druid.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_mage",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_mage.png",
+      "source": "Source/SVG/class_mage.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_paladin",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_paladin.png",
+      "source": "Source/SVG/class_paladin.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_templar",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_templar.png",
+      "source": "Source/SVG/class_templar.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_necromancer",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_necromancer.png",
+      "source": "Source/SVG/class_necromancer.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_assassin_shadow",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_assassin_shadow.png",
+      "source": "Source/SVG/class_assassin_shadow.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_assassin_executioner",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_assassin_executioner.png",
+      "source": "Source/SVG/class_assassin_executioner.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_berserker_ravager",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_berserker_ravager.png",
+      "source": "Source/SVG/class_berserker_ravager.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_berserker_frenzy",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_berserker_frenzy.png",
+      "source": "Source/SVG/class_berserker_frenzy.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_warlock_hex",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_warlock_hex.png",
+      "source": "Source/SVG/class_warlock_hex.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_warlock_abyss",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_warlock_abyss.png",
+      "source": "Source/SVG/class_warlock_abyss.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_knight_bastion",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_knight_bastion.png",
+      "source": "Source/SVG/class_knight_bastion.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_knight_vanguard",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_knight_vanguard.png",
+      "source": "Source/SVG/class_knight_vanguard.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_sentinel_sky",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_sentinel_sky.png",
+      "source": "Source/SVG/class_sentinel_sky.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_sentinel_marksman",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_sentinel_marksman.png",
+      "source": "Source/SVG/class_sentinel_marksman.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_shaman_storm",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_shaman_storm.png",
+      "source": "Source/SVG/class_shaman_storm.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_shaman_totem",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_shaman_totem.png",
+      "source": "Source/SVG/class_shaman_totem.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_cleric_luminary",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_cleric_luminary.png",
+      "source": "Source/SVG/class_cleric_luminary.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_cleric_battle",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_cleric_battle.png",
+      "source": "Source/SVG/class_cleric_battle.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_druid_roots",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_druid_roots.png",
+      "source": "Source/SVG/class_druid_roots.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_druid_thorns",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_druid_thorns.png",
+      "source": "Source/SVG/class_druid_thorns.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_mage_archmage",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_mage_archmage.png",
+      "source": "Source/SVG/class_mage_archmage.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_mage_frost",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_mage_frost.png",
+      "source": "Source/SVG/class_mage_frost.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_paladin_dawn",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_paladin_dawn.png",
+      "source": "Source/SVG/class_paladin_dawn.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_paladin_oath",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_paladin_oath.png",
+      "source": "Source/SVG/class_paladin_oath.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_templar_inquisitor",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_templar_inquisitor.png",
+      "source": "Source/SVG/class_templar_inquisitor.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_templar_crusader",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_templar_crusader.png",
+      "source": "Source/SVG/class_templar_crusader.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_necromancer_blight",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_necromancer_blight.png",
+      "source": "Source/SVG/class_necromancer_blight.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "class_necromancer_soul",
+      "category": "Classes",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Classes/class_necromancer_soul.png",
+      "source": "Source/SVG/class_necromancer_soul.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_critical",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_critical.png",
+      "source": "Source/SVG/effect_critical.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_splash",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_splash.png",
+      "source": "Source/SVG/effect_splash.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_vulnerability",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_vulnerability.png",
+      "source": "Source/SVG/effect_vulnerability.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_slow",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_slow.png",
+      "source": "Source/SVG/effect_slow.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_roots",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_roots.png",
+      "source": "Source/SVG/effect_roots.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_poison",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_poison.png",
+      "source": "Source/SVG/effect_poison.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_aura",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_aura.png",
+      "source": "Source/SVG/effect_aura.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_haste",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_haste.png",
+      "source": "Source/SVG/effect_haste.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_pulse",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_pulse.png",
+      "source": "Source/SVG/effect_pulse.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_penetration",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_penetration.png",
+      "source": "Source/SVG/effect_penetration.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_execute",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_execute.png",
+      "source": "Source/SVG/effect_execute.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_multihit",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_multihit.png",
+      "source": "Source/SVG/effect_multihit.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_onkill",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_onkill.png",
+      "source": "Source/SVG/effect_onkill.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_frost",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_frost.png",
+      "source": "Source/SVG/effect_frost.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_air",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_air.png",
+      "source": "Source/SVG/effect_air.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_fire",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_fire.png",
+      "source": "Source/SVG/effect_fire.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_shadow",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_shadow.png",
+      "source": "Source/SVG/effect_shadow.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "effect_damage",
+      "category": "Effects",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Effects/effect_damage.png",
+      "source": "Source/SVG/effect_damage.svg",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "grade_D",
+      "category": "Grades",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Grades/grade_D.png",
+      "source": "Source/SVG/grade_D.svg",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "grade_C",
+      "category": "Grades",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Grades/grade_C.png",
+      "source": "Source/SVG/grade_C.svg",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "grade_B",
+      "category": "Grades",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Grades/grade_B.png",
+      "source": "Source/SVG/grade_B.svg",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "grade_A",
+      "category": "Grades",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Grades/grade_A.png",
+      "source": "Source/SVG/grade_A.svg",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "grade_S",
+      "category": "Grades",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Grades/grade_S.png",
+      "source": "Source/SVG/grade_S.svg",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "grade_S_plus",
+      "category": "Grades",
+      "path": "Assets/Tharvok/Art/UI/CompanyGuildV1/Grades/grade_S_plus.png",
+      "source": "Source/SVG/grade_S_plus.svg",
+      "size": [
+        256,
+        256
+      ]
+    }
+  ]
+}

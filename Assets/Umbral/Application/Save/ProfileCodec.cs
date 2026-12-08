@@ -108,6 +108,8 @@ namespace Umbral.Application.Save
             WriteStrings(text, profile.CampaignClears);
             text.Append("],\n  \"formations\": [");
             WriteFormations(text, profile.Formations);
+            text.Append("],\n  \"companyIds\": [");
+            WriteStrings(text, profile.CompanyIds);
             text.Append("],\n  \"history\": [");
             WriteHistory(text, profile.History);
             text.Append("]");
@@ -215,6 +217,10 @@ namespace Umbral.Application.Save
             profile.TutorialStep = Int(root, "tutorialStep");
             profile.TutorialSkipped = Bool(root, "tutorialSkipped");
             profile.History = ReadHistory(root.Get("history"));
+            JsonNode companyIds = root.Get("companyIds");
+            profile.CompanyIds = companyIds == null ? CompanyRoster.FirstPrepared(profile) : Strings(root, "companyIds");
+            CompanyRoster.Normalize(profile);
+            TavernBook.RepairGear(profile);
             if (profile.ContentVersion < 1)
             {
                 profile.ContentVersion = V11Rules.ContentVersion;

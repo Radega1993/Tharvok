@@ -57,7 +57,8 @@ El rango II forma parte de la especificación de V1, aunque todavía no está en
 |---|---|
 | Jugar | Tres rutas, estrellas totales, récord, checkpoints disponibles, botón jugar/retomar |
 | Taberna | Reclutar, mostrar coste siguiente, catálogo de 100 objetos, comprar, inventario resumido |
-| Compañía | Colección de reclutas y objetos, equipo activo máximo seis, ficha, entrenamiento, clases y equipamiento |
+| Compañía | Hasta seis héroes preparados, ficha, equipo y formaciones |
+| Gremio | Todos los reclutas, búsqueda, entrenamiento, clase y calidad de tirada |
 | Códice | Razas, clases, especializaciones, enemigos descubiertos, reglas, estrellas y objetos |
 | Ajustes | Música/efectos, idioma ES (arquitectura localizable), calidad, accesibilidad básica, confirmación de borrado de partida |
 
@@ -323,7 +324,7 @@ Cada fila define el kit completo de esa rama. No se suma con la clase anterior. 
 
 - Se compran en Taberna tantas copias como permita el oro. Cada compra crea una **instancia única** del item con UUID, aunque existan otras del mismo modelo.
 - Un personaje tiene tres espacios: **arma**, **protección**, **accesorio**. Cada espacio admite un objeto, sin duplicar espacio. Una instancia solo puede estar equipada a un personaje. Los tres espacios son una propuesta de diseño V1; sin incompatibilidad por raza o clase para no penalizar tiradas.
-- Equipar un objeto en otro personaje lo retira del portador anterior, devuelve la pieza desplazada al inventario y lo asigna atómicamente. No se destruye ni se cobra de nuevo. Desequipar devuelve al inventario. Comprar no lo equipa automáticamente.
+- Equipar una copia libre la coloca en su ranura y devuelve al inventario la pieza que ocupaba ese hueco. Si la copia ya la lleva otro héroe, la pantalla pide confirmación: al aceptar se transfiere y la pieza sustituida queda libre; al cancelar no cambia nada. No se destruye ni se cobra de nuevo. Desequipar devuelve al inventario. Comprar no lo equipa automáticamente. Un perfil antiguo que apunte la misma copia desde dos héroes conserva al primero de la lista y suelta la otra referencia, sin borrar la compra.
 - No hay desgaste, mejora de objetos, requisitos de nivel ni estrellas, límite de stock, venta, efectos aleatorios o rarezas con probabilidades en V1. Todas las piezas del catálogo están visibles desde el inicio y se pueden comprar si hay oro.
 - F y M son bonus planos; R es alcance en casillas; C es reducción de recarga en puntos porcentuales positivos (8 significa −8%); 0 = sin bonus. Respeta los límites de alcance/recarga de §6. No hay stats de armadura personal inútiles.
 - Armas físicas/mágicas no cambian el tipo de ataque: lo define la clase. Todos los objetos siempre suman F y M; el tipo de daño decide qué componentes se aprovechan. Los Clérigos aprovechan alcance, y recarga de equipo en su pulso únicamente si la habilidad define intervalo afectado: para V1 sus pulsos fijos de 5/6/4 s no se acortan por recarga; el alcance sí mejora su cobertura.

@@ -179,6 +179,25 @@ namespace Umbral.Domain.Progression
             }
         }
 
+        public static double Aptitude(string raceId, bool physical, int baseValue, int growth)
+        {
+            RaceBand band = Band(raceId);
+            double sum = 0d;
+            int counted = 0;
+            if (physical)
+            {
+                Fold(baseValue, band.PhysicalMin, band.PhysicalMax, ref sum, ref counted);
+                Fold(growth, band.PhysicalGrowMin, band.PhysicalGrowMax, ref sum, ref counted);
+            }
+            else
+            {
+                Fold(baseValue, band.MagicMin, band.MagicMax, ref sum, ref counted);
+                Fold(growth, band.MagicGrowMin, band.MagicGrowMax, ref sum, ref counted);
+            }
+
+            return counted == 0 ? 1d : sum / counted;
+        }
+
         public static string Quality(string raceId, int physical, int physicalGrowth, int magic, int magicGrowth)
         {
             RaceBand band = Band(raceId);

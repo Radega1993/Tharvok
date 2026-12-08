@@ -1633,14 +1633,15 @@ namespace Umbral.Presentation.Battle
         void FillTeam(Transform dock, TMP_FontAsset font)
         {
             ProfileState profile = ProfileService.Profile;
-            bool heroes = profile != null && profile.Heroes.Count > 0;
+            List<RecruitedHero> prepared = CompanyRoster.Members(profile);
+            bool heroes = prepared.Count > 0;
             int shown = 0;
             if (heroes)
             {
-                int count = profile.Heroes.Count > 6 ? 6 : profile.Heroes.Count;
+                int count = prepared.Count > 6 ? 6 : prepared.Count;
                 for (int i = 0; i < count; i++)
                 {
-                    RecruitedHero hero = profile.Heroes[i];
+                    RecruitedHero hero = prepared[i];
                     string heroId = hero.Id;
                     string caption = HeroLabel(hero) + "\n"
                         + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.company.level"), hero.Level) + "\n"

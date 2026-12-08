@@ -178,6 +178,74 @@ namespace Umbral.Tests.EditMode
             Assert.AreEqual(36, loaded.History[0].Gold);
         }
 
+        [Test]
+        public void Gear_StaysWithOneHero_UntilTransfer()
+        {
+            var profile = new ProfileState();
+            profile.Heroes.Add(new RecruitedHero { Id = "a", RaceId = "human" });
+            profile.Heroes.Add(new RecruitedHero { Id = "b", RaceId = "orc" });
+            profile.Items.Add(new OwnedItem { Id = "blade-1", OfferId = "blade" });
+            profile.Items.Add(new OwnedItem { Id = "blade-2", OfferId = "blade" });
+            Assert.IsTrue(TavernBook.TryEquip(profile, "a", "blade-1"));
+            Assert.IsFalse(TavernBook.TryEquip(profile, "b", "blade-1"));
+            Assert.AreEqual("a", TavernBook.HolderOf(profile, "blade-1").Id);
+            Assert.IsTrue(TavernBook.TryTransfer(profile, "b", "blade-1"));
+            Assert.AreEqual(string.Empty, profile.Heroes[0].WeaponId);
+            Assert.AreEqual("blade-1", profile.Heroes[1].WeaponId);
+            Assert.IsTrue(TavernBook.TryEquip(profile, "a", "blade-2"));
+            Assert.AreEqual("blade-2", profile.Heroes[0].WeaponId);
+            Assert.AreEqual("blade-1", profile.Heroes[1].WeaponId);
+        }
+
+        [Test]
+        public void Repair_ClearsASharedCopy_AndKeepsTheEarlierHero()
+        {
+            var profile = new ProfileState();
+            profile.Heroes.Add(new RecruitedHero { Id = "a", WeaponId = "only" });
+            profile.Heroes.Add(new RecruitedHero { Id = "b", WeaponId = "only" });
+            profile.Items.Add(new OwnedItem { Id = "only", OfferId = "blade" });
+            Assert.AreEqual(1, TavernBook.RepairGear(profile));
+            Assert.AreEqual("only", profile.Heroes[0].WeaponId);
+            Assert.AreEqual(string.Empty, profile.Heroes[1].WeaponId);
+            Assert.AreEqual(0, TavernBook.RepairGear(profile));
+        }
+
+        [Test]
+        public void Company_KeepsSix_AndReplacesInsteadOfDuplicating()
+        {
+            var profile = new ProfileState();
+            for (int i = 0; i < 7; i++)
+                profile.Heroes.Add(new RecruitedHero { Id = "h" + i.ToString() });
+            for (int i = 0; i < 6; i++)
+                Assert.IsTrue(CompanyRoster.TryAdd(profile, "h" + i.ToString()));
+            Assert.IsFalse(CompanyRoster.TryAdd(profile, "h6"));
+            Assert.IsTrue(CompanyRoster.TryReplace(profile, "h0", "h6"));
+            Assert.IsFalse(CompanyRoster.Contains(profile, "h0"));
+            Assert.IsTrue(CompanyRoster.Contains(profile, "h6"));
+            Assert.AreEqual(6, CompanyRoster.Members(profile).Count);
+        }
+
+        [Test]
+        public void Aptitude_IsPerfectOnlyAtTheRaceCeiling()
+        {
+            Assert.AreEqual(1d, TavernRules.Aptitude("orc", true, 16, 3), 0.0001d);
+            Assert.AreEqual(0d, TavernRules.Aptitude("orc", true, 10, 2), 0.0001d);
+            Assert.AreEqual("S+", TavernRules.Quality("orc", 16, 3, 5, 1));
+        }
+
+        [Test]
+        public void MissingCompany_OnAnOldSave_PreparesTheFirstSix()
+        {
+            var profile = new ProfileState { ProfileId = "old" };
+            for (int i = 0; i < 8; i++)
+                profile.Heroes.Add(new RecruitedHero { Id = "h" + i.ToString(), RaceId = "human" });
+            string json = ProfileCodec.Write(profile).Replace(",\n  \"companyIds\": [", ",\n  \"ignoredCompany\": [");
+            Assert.IsTrue(ProfileCodec.TryRead(json, out ProfileState loaded, out _, out string error), error);
+            Assert.AreEqual(6, loaded.CompanyIds.Count);
+            Assert.AreEqual("h0", loaded.CompanyIds[0]);
+            Assert.AreEqual("h5", loaded.CompanyIds[5]);
+        }
+
         static EnemySpec Foe(string id, double hp, FoeTrait trait)
         {
             return new EnemySpec

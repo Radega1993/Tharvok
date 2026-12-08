@@ -72,6 +72,7 @@ namespace Umbral.Application.Progression
         public int TutorialStep;
         public bool TutorialSkipped;
         public List<RunNote> History = new List<RunNote>();
+        public List<string> CompanyIds = new List<string>();
     }
 
     public sealed class RunNote

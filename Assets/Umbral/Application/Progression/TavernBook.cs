@@ -143,6 +143,55 @@ namespace Umbral.Application.Progression
             return AttackStyle.Resolve(hero.RaceId, classId, WeaponSubtype(profile, hero)) != AttackStyle.Aura;
         }
 
+        public static double EstimatedDps(ProfileState profile, RecruitedHero hero)
+        {
+            if (!CanAttack(profile, hero))
+                return 0d;
+            UnitSpec spec = BattleSpec(profile, hero);
+            double interval = spec.IntervalSeconds <= 0d ? 0.35d : spec.IntervalSeconds;
+            return (spec.Damage + spec.MagicDamage) / interval;
+        }
+
+        public static string EffectKey(ClassNumbers numbers)
+        {
+            AbilityNumbers ability = numbers.Ability;
+            if (!numbers.Attacks && ability.PulseHaste > 0d)
+                return "haste";
+            if (!numbers.Attacks && ability.PulseSlow > 0d)
+                return "pulse";
+            if (!numbers.Attacks)
+                return "aura";
+            if (ability.ExecuteBelow > 0d)
+                return "execute";
+            if (ability.Crit > 1d)
+                return "critical";
+            if (ability.OnKill > 0d)
+                return "onkill";
+            if (ability.FollowUpAttacks > 0)
+                return "multihit";
+            if (ability.SplashIfAir || numbers.PrioritizeAir)
+                return "air";
+            if (ability.RootSeconds > 0d)
+                return "roots";
+            if (ability.Dot > 0d)
+                return "poison";
+            if (ability.Slow > 0d && ability.Splash > 0d)
+                return "frost";
+            if (ability.Slow > 0d)
+                return "slow";
+            if (ability.Vulnerable > 0d)
+                return "vulnerability";
+            if (ability.Shred > 0d)
+                return "penetration";
+            if (ability.Splash > 0d)
+                return "splash";
+            if (numbers.Attack == "shadow")
+                return "shadow";
+            if (numbers.Attack == "burn")
+                return "fire";
+            return "damage";
+        }
+
         public static bool TryGiftGoblin(ProfileState profile)
         {
             if (profile == null || profile.GoblinGift)
@@ -162,6 +211,7 @@ namespace Umbral.Application.Progression
                 CooldownSeconds = cooldown,
                 RangeTiles = range
             });
+            CompanyRoster.Offer(profile, profile.Heroes[profile.Heroes.Count - 1].Id);
             return true;
         }
 
@@ -203,6 +253,7 @@ namespace Umbral.Application.Progression
                 CooldownSeconds = cooldown,
                 RangeTiles = range
             });
+            CompanyRoster.Offer(profile, profile.Heroes[profile.Heroes.Count - 1].Id);
             return true;
         }
 
@@ -235,6 +286,7 @@ namespace Umbral.Application.Progression
                 CooldownSeconds = cooldown,
                 RangeTiles = range
             });
+            CompanyRoster.Offer(profile, profile.Heroes[profile.Heroes.Count - 1].Id);
             return true;
         }
 
@@ -313,20 +365,104 @@ namespace Umbral.Application.Progression
             return true;
         }
 
+        public static RecruitedHero HolderOf(ProfileState profile, string itemId)
+        {
+            if (profile == null || profile.Heroes == null || string.IsNullOrEmpty(itemId))
+                return null;
+            for (int i = 0; i < profile.Heroes.Count; i++)
+            {
+                RecruitedHero hero = profile.Heroes[i];
+                if (hero == null)
+                    continue;
+                if (hero.WeaponId == itemId || hero.ArmorId == itemId || hero.AccessoryId == itemId)
+                    return hero;
+            }
+
+            return null;
+        }
+
         public static bool TryEquip(ProfileState profile, string heroId, string itemId)
+        {
+            if (!CanTake(profile, heroId, itemId, false))
+                return false;
+            RecruitedHero hero = FindHero(profile, heroId);
+            OwnedItem item = FindItem(profile, itemId);
+            string slot = SlotOf(item.OfferId);
+            if (HolderOf(profile, itemId) == hero && SlotOn(hero, itemId) == slot)
+                return true;
+            Assign(hero, slot, itemId);
+            return true;
+        }
+
+        public static bool TryTransfer(ProfileState profile, string heroId, string itemId)
+        {
+            if (!CanTake(profile, heroId, itemId, true))
+                return false;
+            RecruitedHero hero = FindHero(profile, heroId);
+            OwnedItem item = FindItem(profile, itemId);
+            for (int i = 0; i < profile.Heroes.Count; i++)
+                ClearSlot(profile.Heroes[i], itemId);
+            Assign(hero, SlotOf(item.OfferId), itemId);
+            return true;
+        }
+
+        public static int RepairGear(ProfileState profile)
+        {
+            if (profile == null || profile.Heroes == null)
+                return 0;
+            Ensure(profile);
+            int fixes = 0;
+            var seen = new Dictionary<string, string>();
+            for (int i = 0; i < profile.Heroes.Count; i++)
+            {
+                RecruitedHero hero = profile.Heroes[i];
+                if (hero == null)
+                    continue;
+                fixes += RepairSlot(profile, hero, "weapon", seen);
+                fixes += RepairSlot(profile, hero, "armor", seen);
+                fixes += RepairSlot(profile, hero, "accessory", seen);
+            }
+
+            return fixes;
+        }
+
+        static int RepairSlot(ProfileState profile, RecruitedHero hero, string slot, Dictionary<string, string> seen)
+        {
+            string itemId = slot == "armor" ? hero.ArmorId : slot == "accessory" ? hero.AccessoryId : hero.WeaponId;
+            if (string.IsNullOrEmpty(itemId))
+                return 0;
+            OwnedItem item = FindItem(profile, itemId);
+            bool wrong = item == null || SlotOf(item.OfferId) != slot || (seen.ContainsKey(itemId) && seen[itemId] != hero.Id);
+            if (item != null && !seen.ContainsKey(itemId))
+                seen[itemId] = hero.Id;
+            if (!wrong)
+                return 0;
+            ClearSlot(hero, itemId);
+            return 1;
+        }
+
+        static bool CanTake(ProfileState profile, string heroId, string itemId, bool transfer)
         {
             if (profile == null)
                 return false;
             Ensure(profile);
             RecruitedHero hero = FindHero(profile, heroId);
             OwnedItem item = FindItem(profile, itemId);
-            if (hero == null || item == null)
+            if (hero == null || item == null || string.IsNullOrEmpty(SlotOf(item.OfferId)))
                 return false;
-            string slot = SlotOf(item.OfferId);
-            for (int i = 0; i < profile.Heroes.Count; i++)
-                ClearSlot(profile.Heroes[i], itemId);
-            Assign(hero, slot, itemId);
-            return true;
+            RecruitedHero holder = HolderOf(profile, itemId);
+            return holder == null || holder.Id == hero.Id || transfer;
+        }
+
+        static string SlotOn(RecruitedHero hero, string itemId)
+        {
+            if (hero.WeaponId == itemId)
+                return "weapon";
+            if (hero.ArmorId == itemId)
+                return "armor";
+            if (hero.AccessoryId == itemId)
+                return "accessory";
+            return string.Empty;
         }
 
         public static bool TryUnequipSlot(ProfileState profile, string heroId, string slot)
@@ -612,7 +748,7 @@ namespace Umbral.Application.Progression
             return offer.Id;
         }
 
-        static string SlotOf(string offerId)
+        public static string SlotOf(string offerId)
         {
             if (V1Content.IsLoaded)
             {

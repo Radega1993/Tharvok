@@ -1,0 +1,191 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 597e33c3f987d6f3d8b98ffdcbc35f7b, type: 3}
+  m_Name: CompanyGuildArt
+  m_EditorClassIdentifier: Umbral.Presentation::Umbral.Presentation.UI.CompanyGuildArt
+  Entries:
+  - Name: class_assassin
+    Sprite: {fileID: 21300000, guid: 8f89e78083228f037b6f09f29e621617, type: 3}
+  - Name: class_assassin_executioner
+    Sprite: {fileID: 21300000, guid: 569c42d8b13dc3c75a1b7b4d4b3999ca, type: 3}
+  - Name: class_assassin_shadow
+    Sprite: {fileID: 21300000, guid: 3a80d570857a36d98871034f9ce34549, type: 3}
+  - Name: class_berserker
+    Sprite: {fileID: 21300000, guid: 0f423ab7bb51a7bfb83d08f8406171ab, type: 3}
+  - Name: class_berserker_frenzy
+    Sprite: {fileID: 21300000, guid: 21121f8da702d03fb9fae9a7ab13b387, type: 3}
+  - Name: class_berserker_ravager
+    Sprite: {fileID: 21300000, guid: e16739926ad8703baac086c3cbc5f7d9, type: 3}
+  - Name: class_cleric
+    Sprite: {fileID: 21300000, guid: b8aeeef2d683b00aa9b7c7cd5d6418bb, type: 3}
+  - Name: class_cleric_battle
+    Sprite: {fileID: 21300000, guid: c995363edcdd25a16b3dbc524fe8dc49, type: 3}
+  - Name: class_cleric_luminary
+    Sprite: {fileID: 21300000, guid: 84a8b9d638e8ba1e3a1a08a992622c26, type: 3}
+  - Name: class_druid
+    Sprite: {fileID: 21300000, guid: 3f92ab3d19a78de60934ac1fe20ca428, type: 3}
+  - Name: class_druid_roots
+    Sprite: {fileID: 21300000, guid: 5249db0815a7c1d21ac6f6e823680fa5, type: 3}
+  - Name: class_druid_thorns
+    Sprite: {fileID: 21300000, guid: 5fd208636871088f390697d0816b663d, type: 3}
+  - Name: class_knight
+    Sprite: {fileID: 21300000, guid: 406ceb4e231ca7c169741cad0ecf1fc3, type: 3}
+  - Name: class_knight_bastion
+    Sprite: {fileID: 21300000, guid: c939d6e2234b4d4e980abf43a0c4e578, type: 3}
+  - Name: class_knight_vanguard
+    Sprite: {fileID: 21300000, guid: e0edde5c5a799d48f909fcd60ffb4881, type: 3}
+  - Name: class_mage
+    Sprite: {fileID: 21300000, guid: 04f0233bc32ce1bf8a8f24aefe1a407d, type: 3}
+  - Name: class_mage_archmage
+    Sprite: {fileID: 21300000, guid: 04cff64f3dfcd69fea9e1140a9b38e6f, type: 3}
+  - Name: class_mage_frost
+    Sprite: {fileID: 21300000, guid: bf45eed72cf1a6ae8b3c9b16e701a36d, type: 3}
+  - Name: class_necromancer
+    Sprite: {fileID: 21300000, guid: ecfcc79dc2f42536db0ed5cc860a2eac, type: 3}
+  - Name: class_necromancer_blight
+    Sprite: {fileID: 21300000, guid: 5440fd5fdfe1504088848772f6d4648f, type: 3}
+  - Name: class_necromancer_soul
+    Sprite: {fileID: 21300000, guid: e0386b5f3b99869de92b5bc325da256f, type: 3}
+  - Name: class_paladin
+    Sprite: {fileID: 21300000, guid: 56eedb7b02c558a2caa353bb5a82e68d, type: 3}
+  - Name: class_paladin_dawn
+    Sprite: {fileID: 21300000, guid: b0b38f088631c908d89be6295608ceb3, type: 3}
+  - Name: class_paladin_oath
+    Sprite: {fileID: 21300000, guid: 074cd8a7a1f9aea1b9fefadf367bf12a, type: 3}
+  - Name: class_sentinel
+    Sprite: {fileID: 21300000, guid: 41945a6b59209f8f6adfcaa7f39f7552, type: 3}
+  - Name: class_sentinel_marksman
+    Sprite: {fileID: 21300000, guid: 869f629b379abf987a437a49d89b3ae0, type: 3}
+  - Name: class_sentinel_sky
+    Sprite: {fileID: 21300000, guid: 88ce0c082dd7424ddbd6f89701cd3fa6, type: 3}
+  - Name: class_shaman
+    Sprite: {fileID: 21300000, guid: a69d0ddefe3edea1a818b08170dccece, type: 3}
+  - Name: class_shaman_storm
+    Sprite: {fileID: 21300000, guid: 9724c978efb3b12f6a5fe56bf12905c3, type: 3}
+  - Name: class_shaman_totem
+    Sprite: {fileID: 21300000, guid: 6609ab9546495527d88a3e334c40b9b8, type: 3}
+  - Name: class_templar
+    Sprite: {fileID: 21300000, guid: 17c8f26046ec708d9a0bc86f8573265a, type: 3}
+  - Name: class_templar_crusader
+    Sprite: {fileID: 21300000, guid: 18b645fd1eae6c9388a1a5aaca0263e1, type: 3}
+  - Name: class_templar_inquisitor
+    Sprite: {fileID: 21300000, guid: 888424263c73ddc6a88ef26136993b9b, type: 3}
+  - Name: class_warlock
+    Sprite: {fileID: 21300000, guid: 5d085c9c105d32c47b907252134fa700, type: 3}
+  - Name: class_warlock_abyss
+    Sprite: {fileID: 21300000, guid: 3cf1c55e4b55587b28e94faa19c28fd7, type: 3}
+  - Name: class_warlock_hex
+    Sprite: {fileID: 21300000, guid: ae68f5870a45ae5e196c4ebe853e4c75, type: 3}
+  - Name: effect_air
+    Sprite: {fileID: 21300000, guid: d80126842b744eea6ad1cc94def4f09a, type: 3}
+  - Name: effect_aura
+    Sprite: {fileID: 21300000, guid: 934c1b1fa64d4ed7d93d8e45a8e8b478, type: 3}
+  - Name: effect_critical
+    Sprite: {fileID: 21300000, guid: 65204a8fcaed8b3adb78cd1b250783a6, type: 3}
+  - Name: effect_damage
+    Sprite: {fileID: 21300000, guid: 1f97652b9ac9e77d49c0ec28ff64ddb2, type: 3}
+  - Name: effect_execute
+    Sprite: {fileID: 21300000, guid: 48b254a21b16df906b261abf3092a8a3, type: 3}
+  - Name: effect_fire
+    Sprite: {fileID: 21300000, guid: ddc309937b2228bd3ab52cb296dab604, type: 3}
+  - Name: effect_frost
+    Sprite: {fileID: 21300000, guid: d6705a8f45518f23bab4adb0c9fa7c61, type: 3}
+  - Name: effect_haste
+    Sprite: {fileID: 21300000, guid: 64c5986c673a9243b87317de6fed1e6c, type: 3}
+  - Name: effect_multihit
+    Sprite: {fileID: 21300000, guid: 001c60a4529ed4338ad44e75ccf3a3f9, type: 3}
+  - Name: effect_onkill
+    Sprite: {fileID: 21300000, guid: ae3e843e76a301fb0a9aceaceeb26648, type: 3}
+  - Name: effect_penetration
+    Sprite: {fileID: 21300000, guid: b3fd5902c4a186e18851261b1916ee40, type: 3}
+  - Name: effect_poison
+    Sprite: {fileID: 21300000, guid: 03a0c0a874bd8e4d78e53857f4b56120, type: 3}
+  - Name: effect_pulse
+    Sprite: {fileID: 21300000, guid: 7bc81a8e700410a76ae59151963b565a, type: 3}
+  - Name: effect_roots
+    Sprite: {fileID: 21300000, guid: 6475541411624313fb2a70eedaab1766, type: 3}
+  - Name: effect_shadow
+    Sprite: {fileID: 21300000, guid: 24e25ed0145817d9a8cd2be43e3adf5a, type: 3}
+  - Name: effect_slow
+    Sprite: {fileID: 21300000, guid: 02e1e4185c8d40093861c884a4646200, type: 3}
+  - Name: effect_splash
+    Sprite: {fileID: 21300000, guid: 077e861f86bcc174681f80f6b3efe2d5, type: 3}
+  - Name: effect_vulnerability
+    Sprite: {fileID: 21300000, guid: 981cbcbe3101d2a419c51826c59a4784, type: 3}
+  - Name: grade_A
+    Sprite: {fileID: 21300000, guid: eda1de0963eb651039e70b5b60d3cf77, type: 3}
+  - Name: grade_B
+    Sprite: {fileID: 21300000, guid: dc2ef3f821a5c2b328dfc5d02e5eedb9, type: 3}
+  - Name: grade_C
+    Sprite: {fileID: 21300000, guid: ed5578be67e7222bd933e78558c33e43, type: 3}
+  - Name: grade_D
+    Sprite: {fileID: 21300000, guid: 266bb15e975bb6442b4802de78a8a00c, type: 3}
+  - Name: grade_S
+    Sprite: {fileID: 21300000, guid: 24c9a98f55e3341eb933fa80bfed56c9, type: 3}
+  - Name: grade_S_plus
+    Sprite: {fileID: 21300000, guid: 9b93130bc780878438bd8393998481b8, type: 3}
+  - Name: icon_accessory
+    Sprite: {fileID: 21300000, guid: dfed644d1785dea9ba2bb72c8af1a3d7, type: 3}
+  - Name: icon_compare
+    Sprite: {fileID: 21300000, guid: 4c7996f988a77bf6fb3764070c5ec2dd, type: 3}
+  - Name: icon_cooldown
+    Sprite: {fileID: 21300000, guid: 61e982e0166cf9ad6898309938d7bb32, type: 3}
+  - Name: icon_dps
+    Sprite: {fileID: 21300000, guid: ccf89296640e1ad4d8f1b68c62434c03, type: 3}
+  - Name: icon_dropdown
+    Sprite: {fileID: 21300000, guid: d1a86b51d3bf7575da31257c5aa6626d, type: 3}
+  - Name: icon_empty_slot
+    Sprite: {fileID: 21300000, guid: e14f1677cd7670f9aa6c998cedeef0d2, type: 3}
+  - Name: icon_filter
+    Sprite: {fileID: 21300000, guid: 56e26b5588a9b21f19ab587f123cea5a, type: 3}
+  - Name: icon_formation
+    Sprite: {fileID: 21300000, guid: 7f41f8144993ddceca342563c093635e, type: 3}
+  - Name: icon_growth
+    Sprite: {fileID: 21300000, guid: 1f1a72cd8723339d1914cdd7fb9e6792, type: 3}
+  - Name: icon_guild
+    Sprite: {fileID: 21300000, guid: 94defb8c4d6af588788a6171b0083b98, type: 3}
+  - Name: icon_save
+    Sprite: {fileID: 21300000, guid: 1d1e15eb9c99d4bc7b44bb963922d1c7, type: 3}
+  - Name: icon_search
+    Sprite: {fileID: 21300000, guid: 8ab137d4e10475aef993c7959d180ecc, type: 3}
+  - Name: icon_sort
+    Sprite: {fileID: 21300000, guid: 6bd6b991b298c994683f691f4aa40b93, type: 3}
+  - Name: icon_support
+    Sprite: {fileID: 21300000, guid: 9f6648bf37d7cf659aab4b011b73aeba, type: 3}
+  - Name: icon_swap
+    Sprite: {fileID: 21300000, guid: b9f31837d73c326c2ae41f37258ac598, type: 3}
+  - Name: icon_tavern
+    Sprite: {fileID: 21300000, guid: 5032b53f83e2bbb23b5f2c2d109c0beb, type: 3}
+  - Name: icon_training
+    Sprite: {fileID: 21300000, guid: 9d699d49490a1e6669aaf43afb78f8b9, type: 3}
+  - Name: icon_unequip
+    Sprite: {fileID: 21300000, guid: 945a8b3caa85638a0a847f67ebb82a19, type: 3}
+  - Name: race_draxxis
+    Sprite: {fileID: 21300000, guid: be1ecf4e1460d2191b8b3efdd661160c, type: 3}
+  - Name: race_dwarf
+    Sprite: {fileID: 21300000, guid: 3344193ce0d477a318a5598f009ef803, type: 3}
+  - Name: race_elf
+    Sprite: {fileID: 21300000, guid: ef3867973eea9e9fd86aefbab1d9674e, type: 3}
+  - Name: race_gnoll
+    Sprite: {fileID: 21300000, guid: 81b92d92776b8fd9b81ac63c8b262a39, type: 3}
+  - Name: race_goblin
+    Sprite: {fileID: 21300000, guid: f81251e243166067686f0c0d489f7f05, type: 3}
+  - Name: race_groshak
+    Sprite: {fileID: 21300000, guid: c43b967d45763229097c0854dbd245aa, type: 3}
+  - Name: race_human
+    Sprite: {fileID: 21300000, guid: 8681d303cf0cda9be9a245afce9c661f, type: 3}
+  - Name: race_korax
+    Sprite: {fileID: 21300000, guid: 0f17049240efd3ef7893465ae2daa826, type: 3}
+  - Name: race_lincer
+    Sprite: {fileID: 21300000, guid: e7f9f6849a583b959952d9dd910094ae, type: 3}
+  - Name: race_orc
+    Sprite: {fileID: 21300000, guid: 146e9eed8fea2bb1ab7f13f2d037add8, type: 3}
