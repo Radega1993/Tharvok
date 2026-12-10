@@ -19,6 +19,10 @@ namespace Umbral.Tests.EditMode
             Assert.AreEqual(1.2d, SettingsRules.ClampTextScale(1.2d), 0.001d);
             Assert.AreEqual(0d, SettingsRules.ClampVolume(-0.2d), 0.001d);
             Assert.AreEqual(1d, SettingsRules.ClampVolume(3d), 0.001d);
+            Assert.AreEqual(0.6d, SettingsRules.NextVolume(1d), 0.001d);
+            Assert.AreEqual(0.3d, SettingsRules.NextVolume(0.6d), 0.001d);
+            Assert.AreEqual(0d, SettingsRules.NextVolume(0.3d), 0.001d);
+            Assert.AreEqual(1d, SettingsRules.NextVolume(0d), 0.001d);
             Assert.AreEqual(0, SettingsRules.ClampQuality(-4));
             Assert.AreEqual(2, SettingsRules.ClampQuality(9));
         }

@@ -32,6 +32,11 @@ namespace Umbral.Presentation.UI
 
         public static void Reveal(RecruitedHero hero, ProfileState profile)
         {
+            Reveal(hero, profile, null);
+        }
+
+        public static void Reveal(RecruitedHero hero, ProfileState profile, string quote)
+        {
             if (hero == null)
                 return;
             Dismiss();
@@ -74,7 +79,7 @@ namespace Umbral.Presentation.UI
             statsRect.sizeDelta = new Vector2(720f, 280f);
             var stats = statsObject.AddComponent<TextMeshProUGUI>();
             stats.font = font;
-            stats.text = Loc.Get("ui.tavern.reveal") + "\n" + sheet;
+            stats.text = (string.IsNullOrEmpty(quote) ? Loc.Get("ui.tavern.reveal") : quote) + "\n" + sheet;
             stats.fontSize = 32f;
             stats.alignment = TextAlignmentOptions.Center;
             stats.color = UiFactory.Ink;
@@ -121,7 +126,7 @@ namespace Umbral.Presentation.UI
 
         static Transform CanvasParent()
         {
-            Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+            Canvas canvas = UiFactory.SceneCanvas();
             return canvas != null ? canvas.transform : null;
         }
 
@@ -138,6 +143,7 @@ namespace Umbral.Presentation.UI
             var image = go.AddComponent<Image>();
             image.color = new Color(0.02f, 0.02f, 0.02f, 0.78f);
             image.raycastTarget = true;
+            UiFactory.Raise(go, 55);
             return rect;
         }
 

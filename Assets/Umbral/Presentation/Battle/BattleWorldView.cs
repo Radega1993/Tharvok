@@ -15,6 +15,8 @@ namespace Umbral.Presentation.Battle
     public sealed class BattleWorldView : MonoBehaviour
     {
         const int ProjectileCap = 128;
+        const float ShotSize = 1.15f;
+        const float HitSize = 1.65f;
         readonly Dictionary<int, SpriteRenderer> _units = new Dictionary<int, SpriteRenderer>();
         readonly Dictionary<int, SpriteRenderer> _enemies = new Dictionary<int, SpriteRenderer>();
         readonly Dictionary<int, double> _enemyDistance = new Dictionary<int, double>();
@@ -234,12 +236,6 @@ namespace Umbral.Presentation.Battle
                 return;
             if (string.IsNullOrEmpty(style))
                 style = "projectile";
-            if (style == "slash")
-            {
-                SpawnBurst((float)attack.OtherX, (float)attack.OtherY, "slash");
-                return;
-            }
-
             if (style == "aura")
             {
                 SpawnBurst((float)attack.X, (float)attack.Y, "aura");
@@ -250,15 +246,23 @@ namespace Umbral.Presentation.Battle
                 return;
             Projectile projectile = _freeProjectiles.Count > 0 ? _freeProjectiles.Pop() : CreateProjectile();
             projectile.Family = style;
+            projectile.Size = ShotSize;
             projectile.From = new Vector3((float)attack.X, (float)attack.Y, 0f);
             projectile.To = new Vector3((float)attack.OtherX, (float)attack.OtherY, 0f);
-            projectile.Life = 0.22f;
-            projectile.Duration = 0.22f;
+            projectile.Life = 0.34f;
+            projectile.Duration = 0.34f;
             FaceShot(projectile.Renderer, projectile.From, projectile.To);
-            ApplyFrame(projectile.Renderer, style, 0);
+            ApplyFrame(projectile.Renderer, style, 0, projectile.Size);
             projectile.Renderer.enabled = true;
             projectile.Renderer.transform.position = projectile.From;
             _projectiles.Add(projectile);
+        }
+
+        public void PlayMark(float x, float y, string family)
+        {
+            if (ReduceVfx || string.IsNullOrEmpty(family))
+                return;
+            SpawnBurst(x, y, family);
         }
 
         void Update()
@@ -271,10 +275,10 @@ namespace Umbral.Presentation.Battle
                 float duration = projectile.Duration > 0.01f ? projectile.Duration : 0.22f;
                 float t = Mathf.Clamp01(1f - projectile.Life / duration);
                 projectile.Renderer.transform.position = Vector3.Lerp(projectile.From, projectile.To, t);
-                ApplyFrame(projectile.Renderer, projectile.Family, (int)(t * 7f));
+                ApplyFrame(projectile.Renderer, projectile.Family, (int)(t * 7f), projectile.Size);
                 if (projectile.Life > 0f)
                     continue;
-                SpawnBurst(projectile.To.x, projectile.To.y, projectile.Family == "projectile" ? "impact" : projectile.Family);
+                SpawnBurst(projectile.To.x, projectile.To.y, Landing(projectile.Family));
                 projectile.Renderer.enabled = false;
                 _projectiles.RemoveAt(i);
                 _freeProjectiles.Push(projectile);
@@ -286,7 +290,7 @@ namespace Umbral.Presentation.Battle
                 burst.Life -= step;
                 float duration = burst.Duration > 0.01f ? burst.Duration : 0.28f;
                 float t = Mathf.Clamp01(1f - burst.Life / duration);
-                ApplyFrame(burst.Renderer, burst.Family, (int)(t * 7f));
+                ApplyFrame(burst.Renderer, burst.Family, (int)(t * 7f), burst.Size);
                 if (burst.Life > 0f)
                     continue;
                 burst.Renderer.enabled = false;
@@ -450,7 +454,7 @@ namespace Umbral.Presentation.Battle
             renderer.sprite = sprite;
             renderer.color = Color.white;
             float height = sprite.rect.height / Mathf.Max(1f, sprite.pixelsPerUnit);
-            float scale = height > 0.01f ? 1.45f / height : 1f;
+            float scale = height > 0.01f ? 2.25f / height : 1f;
             renderer.transform.localScale = new Vector3(scale, scale, 1f);
         }
 
@@ -550,10 +554,11 @@ namespace Umbral.Presentation.Battle
                 family = "impact";
             Burst burst = _freeBursts.Count > 0 ? _freeBursts.Pop() : CreateBurst();
             burst.Family = family;
-            burst.Life = 0.28f;
-            burst.Duration = 0.28f;
+            burst.Size = HitSize;
+            burst.Life = 0.42f;
+            burst.Duration = 0.42f;
             burst.Renderer.transform.position = new Vector3(x, y, 0f);
-            ApplyFrame(burst.Renderer, family, 0);
+            ApplyFrame(burst.Renderer, family, 0, burst.Size);
             burst.Renderer.enabled = true;
             _bursts.Add(burst);
         }
@@ -569,7 +574,7 @@ namespace Umbral.Presentation.Battle
             return new Burst { Renderer = renderer };
         }
 
-        void ApplyFrame(SpriteRenderer renderer, string family, int frame)
+        void ApplyFrame(SpriteRenderer renderer, string family, int frame, float worldSize)
         {
             if (renderer == null || _catalog == null)
                 return;
@@ -582,14 +587,21 @@ namespace Umbral.Presentation.Battle
             if (sprite == null)
                 sprite = _catalog.FindSprite("fx", family);
             if (sprite == null)
-                sprite = _catalog.FindSprite("fx", "impact");
+                sprite = _catalog.FindSprite("fx", "impact_00");
             if (sprite == null)
                 return;
             renderer.sprite = sprite;
             renderer.color = Color.white;
             float width = sprite.rect.width / Mathf.Max(1f, sprite.pixelsPerUnit);
-            float scale = 0.7f / Mathf.Max(0.05f, width);
+            float scale = worldSize / Mathf.Max(0.05f, width);
             renderer.transform.localScale = new Vector3(scale, scale, 1f);
+        }
+
+        static string Landing(string style)
+        {
+            if (string.IsNullOrEmpty(style) || style == "projectile")
+                return "impact";
+            return style;
         }
 
         static void FaceShot(SpriteRenderer renderer, Vector3 from, Vector3 to)
@@ -647,6 +659,7 @@ namespace Umbral.Presentation.Battle
             public float Life;
             public float Duration;
             public string Family;
+            public float Size;
         }
 
         sealed class Burst
@@ -655,6 +668,7 @@ namespace Umbral.Presentation.Battle
             public float Life;
             public float Duration;
             public string Family;
+            public float Size;
         }
 
         sealed class Floater

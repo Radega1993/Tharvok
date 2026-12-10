@@ -25,7 +25,9 @@ namespace Umbral.Presentation.UI
             Sfx = (float)SettingsRules.ClampVolume(settings.Sfx);
             ReduceVfx = settings.ReduceVfx;
             Vibration = settings.Vibration;
-            AudioListener.volume = (float)SettingsRules.ClampVolume(settings.Master);
+            float master = (float)SettingsRules.ClampVolume(settings.Master);
+            // Exact zero mutes the Linux stream and the desktop remembers it after the game turns the volume back up.
+            AudioListener.volume = master <= 0.001f ? 0.001f : master;
             ArtAudio.ApplyMusicVolume();
             ApplyQuality(SettingsRules.ClampQuality(settings.Quality));
         }

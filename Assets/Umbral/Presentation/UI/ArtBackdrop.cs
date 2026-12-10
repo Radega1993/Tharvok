@@ -13,7 +13,7 @@ namespace Umbral.Presentation.UI
         {
             if (title != null)
                 title.font = ArtSkin.TitleFont(title.font);
-            Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+            Canvas canvas = UiFactory.SceneCanvas();
             if (canvas == null || canvas.transform.Find("MenuArt") != null)
                 return;
             Sprite background = ArtSkin.Sprite("ui", "menu_background");

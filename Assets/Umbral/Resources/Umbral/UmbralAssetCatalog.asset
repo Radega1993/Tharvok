@@ -773,6 +773,14 @@ MonoBehaviour:
     Clip: {fileID: 8300000, guid: 76727068cc8647dbe9cafbce31736620, type: 3}
   - Id: ambient_fortress
     Clip: {fileID: 8300000, guid: c051832a6b85b58f69fab1108ecd3147, type: 3}
+  - Id: music_menu
+    Clip: {fileID: 8300000, guid: 6742d25262a749078e98170674c297c0, type: 3}
+  - Id: music_pass
+    Clip: {fileID: 8300000, guid: 33a8dda912034e4f95920f482ab7d207, type: 3}
+  - Id: music_forest
+    Clip: {fileID: 8300000, guid: db142658371249e2bf3b78dbe6f105ef, type: 3}
+  - Id: music_ridge
+    Clip: {fileID: 8300000, guid: defe803211be484bb4e4eee976358280, type: 3}
   - Id: sfx_boss_phase
     Clip: {fileID: 8300000, guid: 38effc6c0fa77f35b80d4e8721e4d86c, type: 3}
   - Id: sfx_boss_warning

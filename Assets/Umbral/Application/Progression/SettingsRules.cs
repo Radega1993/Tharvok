@@ -30,6 +30,19 @@ namespace Umbral.Application.Progression
             return value;
         }
 
+        /// <summary>Same steps as the always-visible chip: 100, 60, 30, silence, 100.</summary>
+        public static double NextVolume(double current)
+        {
+            current = ClampVolume(current);
+            if (current > 0.75d)
+                return 0.6d;
+            if (current > 0.45d)
+                return 0.3d;
+            if (current > 0.05d)
+                return 0d;
+            return 1d;
+        }
+
         public static int ClampQuality(int value)
         {
             if (value < 0)

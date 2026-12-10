@@ -157,12 +157,14 @@ namespace Tharvok.EditorTools
         {
             if (!assetPath.StartsWith("Assets/Tharvok/Audio/")) return;
             var importer = (AudioImporter)assetImporter;
-            bool music = assetPath.EndsWith("ambient_fortress.wav");
+            bool music = assetPath.EndsWith("ambient_fortress.wav") || assetPath.Contains("/Audio/Music/");
             importer.forceToMono = !music;
+            importer.loadInBackground = false;
             var s = importer.defaultSampleSettings;
-            s.loadType = music ? AudioClipLoadType.Streaming : AudioClipLoadType.DecompressOnLoad;
+            s.loadType = music ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
             s.compressionFormat = music ? AudioCompressionFormat.Vorbis : AudioCompressionFormat.PCM;
             s.quality = .75f;
+            s.preloadAudioData = true;
             importer.defaultSampleSettings = s;
         }
     }

@@ -60,6 +60,11 @@ namespace Umbral.Application.Progression
         public int AutoRepeat;
         public bool BriefingSeen;
         public bool GoblinGift;
+        public List<string> Travelers = new List<string>();
+        public int TravelerPaw;
+        public int TravelerWords;
+        public List<string> TravelerFalls = new List<string>();
+        public bool TravelerTitle;
         public List<string> GrantedModels = new List<string>();
         public List<string> Presets = new List<string>();
         public List<string> ClaimedContracts = new List<string>();

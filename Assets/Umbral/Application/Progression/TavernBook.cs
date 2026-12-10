@@ -212,6 +212,7 @@ namespace Umbral.Application.Progression
                 RangeTiles = range
             });
             CompanyRoster.Offer(profile, profile.Heroes[profile.Heroes.Count - 1].Id);
+            HiddenTravelers.NoteGoblin(profile);
             return true;
         }
 
@@ -536,6 +537,31 @@ namespace Umbral.Application.Progression
             return true;
         }
 
+        public static int StepsBeforeChoice(int level, string classId, bool specialized)
+        {
+            if (level >= V1Math.LevelCap)
+                return 0;
+            if (level < V1Math.ClassLevel - 1)
+                return V1Math.ClassLevel - 1 - level;
+            if (level == V1Math.ClassLevel - 1)
+                return 0;
+            if (level < V1Math.SpecializationLevel - 1)
+                return V1Math.SpecializationLevel - 1 - level;
+            if (level == V1Math.SpecializationLevel - 1 && !string.IsNullOrEmpty(classId))
+                return 0;
+            if (specialized || level >= V1Math.SpecializationLevel)
+                return V1Math.LevelCap - level;
+            return 0;
+        }
+
+        public static int StepsBeforeChoice(ProfileState profile, string heroId)
+        {
+            RecruitedHero hero = FindHero(profile, heroId);
+            if (hero == null)
+                return 0;
+            return StepsBeforeChoice(hero.Level, hero.ClassId, !string.IsNullOrEmpty(hero.SpecializationId));
+        }
+
         public static int QuoteTraining(ProfileState profile, string heroId, int steps)
         {
             RecruitedHero hero = FindHero(profile, heroId);
@@ -575,11 +601,55 @@ namespace Umbral.Application.Progression
             return done;
         }
 
-        static bool StopsForChoice(RecruitedHero hero, int level)
+        public static int TryTrainUnitMany(ProfileState profile, string unitId, int steps)
+        {
+            int done = 0;
+            for (int i = 0; i < steps; i++)
+            {
+                int level = LevelOf(profile, unitId);
+                if (StopsForChoice(level, ClassIdOf(profile, unitId)) || level >= V1Math.LevelCap)
+                    break;
+                if (!TryTrainUnit(profile, unitId, string.Empty))
+                    break;
+                done++;
+            }
+
+            return done;
+        }
+
+        public static int QuoteUnitTraining(ProfileState profile, string unitId, int steps)
+        {
+            if (profile == null || steps < 1)
+                return 0;
+            int level = LevelOf(profile, unitId);
+            string classId = ClassIdOf(profile, unitId);
+            int purse = profile.Purse;
+            int total = 0;
+            for (int i = 0; i < steps && level < V1Math.LevelCap; i++)
+            {
+                if (StopsForChoice(level, classId))
+                    break;
+                int cost = V1Math.TrainingCost(level);
+                if (purse < cost)
+                    break;
+                purse -= cost;
+                total += cost;
+                level++;
+            }
+
+            return total;
+        }
+
+        static bool StopsForChoice(int level, string classId)
         {
             if (level == V1Math.ClassLevel - 1)
                 return true;
-            return level == V1Math.SpecializationLevel - 1 && !string.IsNullOrEmpty(hero.ClassId);
+            return level == V1Math.SpecializationLevel - 1 && !string.IsNullOrEmpty(classId);
+        }
+
+        static bool StopsForChoice(RecruitedHero hero, int level)
+        {
+            return hero != null && StopsForChoice(level, hero.ClassId);
         }
 
         public static int LevelOf(ProfileState profile, string unitId)

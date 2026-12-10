@@ -98,6 +98,15 @@ namespace Umbral.Application.Save
             text.Append(",\n  \"autoRepeat\": ").Append(repeat.ToString(CultureInfo.InvariantCulture));
             text.Append(",\n  \"briefingSeen\": ").Append(profile.BriefingSeen ? "true" : "false");
             text.Append(",\n  \"goblinGift\": ").Append(profile.GoblinGift ? "true" : "false");
+            text.Append(",\n  \"travelers\": [");
+            WriteStrings(text, profile.Travelers);
+            text.Append("]");
+            Number(text, "travelerPaw", profile.TravelerPaw < 0 ? 0 : profile.TravelerPaw);
+            Number(text, "travelerWords", profile.TravelerWords < 0 ? 0 : profile.TravelerWords);
+            text.Append(",\n  \"travelerFalls\": [");
+            WriteStrings(text, profile.TravelerFalls);
+            text.Append("]");
+            text.Append(",\n  \"travelerTitle\": ").Append(profile.TravelerTitle ? "true" : "false");
             text.Append(",\n  \"grantedModels\": [");
             WriteStrings(text, profile.GrantedModels);
             text.Append("],\n  \"presets\": [");
@@ -205,6 +214,11 @@ namespace Umbral.Application.Save
                 profile.AutoRepeat = 0;
             profile.BriefingSeen = Bool(root, "briefingSeen");
             profile.GoblinGift = Bool(root, "goblinGift");
+            profile.Travelers = Strings(root, "travelers");
+            profile.TravelerPaw = Int(root, "travelerPaw");
+            profile.TravelerWords = Int(root, "travelerWords");
+            profile.TravelerFalls = Strings(root, "travelerFalls");
+            profile.TravelerTitle = Bool(root, "travelerTitle");
             profile.GrantedModels = Strings(root, "grantedModels");
             profile.Presets = Strings(root, "presets");
             profile.ClaimedContracts = Strings(root, "claimedContracts");

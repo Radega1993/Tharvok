@@ -36,6 +36,12 @@ namespace Umbral.Presentation.UI
             return Find(raceId + "_rank1", variant);
         }
 
+        public static Sprite Preview(string raceId, int level, string classId, string specializationId)
+        {
+            Sprite sprite = Character(raceId, level, classId, specializationId);
+            return sprite != null ? sprite : Body(raceId);
+        }
+
         public static Sprite Body(string raceId)
         {
             return Character(raceId, 1, string.Empty, string.Empty);

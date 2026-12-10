@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Umbral.Presentation.UI
@@ -20,6 +21,77 @@ namespace Umbral.Presentation.UI
             if (sample != null && sample.font != null)
                 return sample.font;
             return TMP_Settings.defaultFontAsset;
+        }
+
+        public static Canvas SceneCanvas()
+        {
+            Scene active = SceneManager.GetActiveScene();
+            Canvas[] canvases = Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            Canvas fallback = null;
+            for (int i = 0; i < canvases.Length; i++)
+            {
+                Canvas canvas = canvases[i];
+                if (canvas == null || !canvas.isRootCanvas || canvas.gameObject.name == "SoundChipCanvas")
+                    continue;
+                if (!canvas.gameObject.scene.IsValid() || canvas.gameObject.scene != active)
+                    continue;
+                if (canvas.renderMode == RenderMode.ScreenSpaceOverlay)
+                    return canvas;
+                if (fallback == null)
+                    fallback = canvas;
+            }
+
+            return fallback;
+        }
+
+        public static void ClearSoundChipOverlays()
+        {
+            GameObject chip = GameObject.Find("SoundChipCanvas");
+            if (chip == null)
+                return;
+            for (int i = chip.transform.childCount - 1; i >= 0; i--)
+            {
+                Transform child = chip.transform.GetChild(i);
+                if (child.name == "SoundLevel")
+                    continue;
+                Object.Destroy(child.gameObject);
+            }
+        }
+
+        public static void Raise(GameObject go, int order)
+        {
+            if (go == null)
+                return;
+            Canvas canvas = go.GetComponent<Canvas>();
+            if (canvas == null)
+                canvas = go.AddComponent<Canvas>();
+            canvas.overrideSorting = true;
+            canvas.sortingOrder = order;
+            if (go.GetComponent<GraphicRaycaster>() == null)
+                go.AddComponent<GraphicRaycaster>();
+        }
+
+        public static Transform Stack(RectTransform panel)
+        {
+            var body = new GameObject("Body", typeof(RectTransform));
+            body.transform.SetParent(panel, false);
+            var rect = body.GetComponent<RectTransform>();
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(24f, 24f);
+            rect.offsetMax = new Vector2(-24f, -24f);
+            var image = body.AddComponent<Image>();
+            image.color = new Color(0f, 0f, 0f, 0.01f);
+            image.raycastTarget = true;
+            var layout = body.AddComponent<VerticalLayoutGroup>();
+            layout.spacing = 8f;
+            layout.padding = new RectOffset(8, 8, 8, 8);
+            layout.childAlignment = TextAnchor.UpperCenter;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+            return body.transform;
         }
 
         public static RectTransform Full(string name, Transform parent)
@@ -162,6 +234,34 @@ namespace Umbral.Presentation.UI
             if (label != null)
                 label.rectTransform.offsetMin = new Vector2(104f, 6f);
             return button;
+        }
+
+        public static void ShowPortrait(Button button, Sprite sprite)
+        {
+            if (button == null || sprite == null)
+                return;
+            var face = new GameObject("ClassFace", typeof(RectTransform));
+            face.transform.SetParent(button.transform, false);
+            face.transform.SetAsFirstSibling();
+            var rect = face.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(0f, 0.5f);
+            rect.anchorMax = new Vector2(0f, 0.5f);
+            rect.pivot = new Vector2(0f, 0.5f);
+            rect.sizeDelta = new Vector2(112f, 112f);
+            rect.anchoredPosition = new Vector2(16f, 0f);
+            var image = face.AddComponent<Image>();
+            image.sprite = sprite;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            TMP_Text label = button.GetComponentInChildren<TMP_Text>();
+            if (label == null)
+                return;
+            label.alignment = TextAlignmentOptions.MidlineLeft;
+            label.fontSizeMin = 15f;
+            label.fontSizeMax = 22f * UiMetrics.TextScale;
+            var labelRect = label.rectTransform;
+            labelRect.offsetMin = new Vector2(144f, 10f);
+            labelRect.offsetMax = new Vector2(-18f, -10f);
         }
     }
 }

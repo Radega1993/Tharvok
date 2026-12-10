@@ -123,6 +123,13 @@ namespace Umbral.Tests.EditMode
             Assert.AreEqual(0, TavernBook.QuoteTraining(profile, "h", 10));
             Assert.AreEqual(0, TavernBook.TryTrainMany(profile, "h", 10));
             Assert.AreEqual(35, profile.Heroes[0].Level);
+            Assert.AreEqual(0, TavernBook.StepsBeforeChoice(profile, "h"));
+            profile.Heroes[0].Level = 40;
+            profile.Heroes[0].ClassId = "mage";
+            Assert.AreEqual(26, TavernBook.StepsBeforeChoice(profile, "h"));
+            profile.Heroes[0].Level = 67;
+            profile.Heroes[0].SpecializationId = "mage_frost";
+            Assert.AreEqual(32, TavernBook.StepsBeforeChoice(profile, "h"));
         }
 
         [Test]

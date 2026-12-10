@@ -24,7 +24,7 @@ namespace Umbral.Presentation.Battle
     /// Battle presentation. The simulation decides gold, health and hits. This object only presents them.
     /// The menu opens the production pass route. The three-wave fixture stays in tests.
     /// </summary>
-    public sealed class BattleShellController : MonoBehaviour
+    public sealed partial class BattleShellController : MonoBehaviour
     {
         [SerializeField] TMP_Text title;
         [SerializeField] TMP_Text status;
@@ -53,9 +53,18 @@ namespace Umbral.Presentation.Battle
         TMP_Text _info;
         TMP_Text _levelLabel;
         Button _levelButton;
+        TMP_Text _levelFiveLabel;
+        Button _levelFiveButton;
+        TMP_Text _levelUntilLabel;
+        Button _levelUntilButton;
         TMP_Text _startLabel;
         Button _startButton;
         TMP_Text _autoLabel;
+        TMP_Text _recallLabel;
+        Button _recallButton;
+        Button _companyButton;
+        RectTransform _waveStrip;
+        int _previewKey = int.MinValue;
         TMP_Text _repeatLabel;
         float _autoLeft;
         float _openedAt;
@@ -97,6 +106,7 @@ namespace Umbral.Presentation.Battle
         void Start()
         {
             UnityEngine.Application.runInBackground = true;
+            UiFactory.ClearSoundChipOverlays();
             _openedAt = Time.realtimeSinceStartup;
             if (backLabel != null)
             {
@@ -221,6 +231,7 @@ namespace Umbral.Presentation.Battle
             if (GameLaunch.StartWave > 1)
                 _simulation.ResumeAt(GameLaunch.StartWave);
             RestorePlaces();
+            HoldAutoIfEmpty();
             GameLaunch.StartWave = 1;
             GameLaunch.Places = null;
             _clock = new BattleClock();
@@ -246,7 +257,8 @@ namespace Umbral.Presentation.Battle
             BuildHud(document);
             FrameMap();
             Apply(null);
-            ArtAudio.StartMusic();
+            ArtAudio.PlayRoute(route.Id);
+            BuildTravelerMarks();
         }
 
         void Update()
@@ -257,6 +269,7 @@ namespace Umbral.Presentation.Battle
                 FrameMap();
             ReadKeys();
             ReadPointers();
+            TickTravelerMarks();
             _clock.Advance(_simulation, Time.unscaledDeltaTime, 16);
             AdvanceAuto();
             BattleEvent[] events = _simulation.ConsumeEvents();
@@ -318,9 +331,9 @@ namespace Umbral.Presentation.Battle
             _selectedUnit = unitId;
             _placeToken = unitId;
             _selectedHero = string.Empty;
-            _selectedEntity = -1;
+            _selectedEntity = DeployedEntity(unitId);
             if (status != null)
-                status.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.selected"), NameOf(unitId));
+                status.text = string.Format(CultureInfo.InvariantCulture, Loc.Get(_selectedEntity >= 0 ? "ui.battle.selected_field" : "ui.battle.selected"), NameOf(unitId));
             Refresh();
         }
 
@@ -331,9 +344,9 @@ namespace Umbral.Presentation.Battle
             _selectedHero = heroId;
             _selectedUnit = string.Empty;
             _placeToken = "hero:" + heroId;
-            _selectedEntity = -1;
+            _selectedEntity = DeployedEntity(_placeToken);
             if (status != null)
-                status.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.selected"), HeroLabel(hero));
+                status.text = string.Format(CultureInfo.InvariantCulture, Loc.Get(_selectedEntity >= 0 ? "ui.battle.selected_field" : "ui.battle.selected"), HeroLabel(hero));
             Refresh();
         }
 
@@ -390,9 +403,70 @@ namespace Umbral.Presentation.Battle
                 return;
             }
 
+            LevelBy(1);
+        }
+
+        public void LevelFive()
+        {
+            LevelBy(5);
+        }
+
+        public void LevelUntil()
+        {
+            ProfileState profile = ProfileService.Profile;
+            if (profile == null)
+                return;
+            string heroId = SelectedHeroId();
+            string unitId = SelectedUnitId();
+            RecruitedHero hero = TavernBook.FindHero(profile, heroId);
+            int level = hero != null ? hero.Level : TavernBook.LevelOf(profile, unitId);
+            string classId = hero != null ? hero.ClassId : TavernBook.ClassIdOf(profile, unitId);
+            bool specialized = hero != null
+                ? !string.IsNullOrEmpty(hero.SpecializationId)
+                : !string.IsNullOrEmpty(TavernBook.SpecializationIdOf(profile, unitId));
+            LevelBy(TavernBook.StepsBeforeChoice(level, classId, specialized));
+        }
+
+        void LevelBy(int steps)
+        {
+            if (steps < 1)
+                return;
+            if (_simulation == null || _simulation.Phase != BattlePhase.Preparing)
+            {
+                SetStatus(Loc.Get("ui.battle.level_wait"));
+                return;
+            }
+
+            ProfileState profile = ProfileService.Profile;
+            if (profile == null)
+                return;
+            string heroId = SelectedHeroId();
+            string unitId = SelectedUnitId();
+            RecruitedHero hero = TavernBook.FindHero(profile, heroId);
+            if (hero == null && string.IsNullOrEmpty(unitId))
+            {
+                SetStatus(Loc.Get("ui.battle.level_place"));
+                return;
+            }
+
+            int level = hero != null ? hero.Level : TavernBook.LevelOf(profile, unitId);
+            if (level >= V1Math.LevelCap)
+            {
+                SetStatus(Loc.Get("ui.battle.level_max"));
+                return;
+            }
+
+            string classId = hero != null ? hero.ClassId : TavernBook.ClassIdOf(profile, unitId);
+            bool spec = level == V1Math.SpecializationLevel - 1 && !string.IsNullOrEmpty(classId);
+            if (level == V1Math.ClassLevel - 1 || spec)
+            {
+                OpenChoice(heroId, unitId, spec);
+                return;
+            }
+
             bool trained = hero != null
-                ? TavernBook.TryTrain(profile, hero.Id, string.Empty)
-                : TavernBook.TryTrainUnit(profile, unitId, string.Empty);
+                ? TavernBook.TryTrainMany(profile, hero.Id, steps) > 0
+                : TavernBook.TryTrainUnitMany(profile, unitId, steps) > 0;
             if (!trained)
             {
                 SetStatus(Loc.Get("ui.tavern.poor"));
@@ -417,6 +491,8 @@ namespace Umbral.Presentation.Battle
 
             Camera camera = cameraFit.GetComponent<Camera>();
             Vector3 world = camera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, 10f));
+            if (TryTravelerTap(world.x, world.y))
+                return;
             UnitView[] units = _simulation.CopyUnits();
             for (int i = 0; i < units.Length; i++)
             {
@@ -630,6 +706,7 @@ namespace Umbral.Presentation.Battle
         {
             if (battleEvent.Kind == BattleEventKind.Killed)
                 NoteKill(battleEvent.Amount);
+            NoteTravelerEvent(battleEvent);
             if (battleEvent.Kind == BattleEventKind.WaveEnded)
             {
                 CreditWave(battleEvent.Token, battleEvent.Amount);
@@ -639,10 +716,14 @@ namespace Umbral.Presentation.Battle
                 CreditDefeat();
             if (battleEvent.Kind == BattleEventKind.Attacked && _world != null && !UiMetrics.ReduceVfx)
                 _world.PlayAttack(battleEvent, StyleOf(battleEvent));
+            if (battleEvent.Kind == BattleEventKind.Ability && _world != null && !UiMetrics.ReduceVfx && battleEvent.Token == "pulse")
+                _world.PlayMark((float)battleEvent.X, (float)battleEvent.Y, battleEvent.Amount > 0.2d ? "slow" : "aura");
             if (battleEvent.Kind == BattleEventKind.Damaged && _world != null)
             {
                 _world.FlashEnemy(battleEvent.EntityId);
                 _world.FloatDamage(battleEvent.X, battleEvent.Y, battleEvent.Amount, battleEvent.Token);
+                if (!UiMetrics.ReduceVfx)
+                    MarkHit(battleEvent);
             }
 #if UNITY_ANDROID || UNITY_IOS
             if (battleEvent.Kind == BattleEventKind.UnitPlaced && UiMetrics.Vibration)
@@ -795,6 +876,12 @@ namespace Umbral.Presentation.Battle
                 _startLabel.text = WavePreview();
             if (_repeatLabel != null)
                 _repeatLabel.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.repeat"), Loc.Get("ui.settings.repeat." + RepeatMode().ToString(CultureInfo.InvariantCulture)));
+            bool preparing = _simulation.Phase == BattlePhase.Preparing;
+            if (_recallButton != null)
+                _recallButton.interactable = preparing && _selectedEntity >= 0;
+            if (_companyButton != null)
+                _companyButton.interactable = preparing;
+            RefreshWaveStrip();
 
             UnitView[] units = _simulation.CopyUnits();
             EnemyView[] enemies = _simulation.CopyEnemies();
@@ -859,10 +946,9 @@ namespace Umbral.Presentation.Battle
 
         void ShowAbandon()
         {
-            Canvas canvas = FindAnyObjectByType<Canvas>();
-            if (canvas == null)
+            if (UiFactory.SceneCanvas() == null)
                 return;
-            Transform column = OverlayColumn("AbandonOverlay");
+            Transform column = OverlayColumn("AbandonOverlay", false);
             TMP_FontAsset font = UiFactory.FindFont();
             UiFactory.Label("AbandonBody", column, font, Loc.Get("ui.battle.abandon_body"));
             UiFactory.Button("AbandonConfirm", column, font, Loc.Get("ui.common.confirm"), ConfirmAbandon);
@@ -930,12 +1016,12 @@ namespace Umbral.Presentation.Battle
         void ShowResult(RunOutcome outcome, SettlementReport report)
         {
             DestroyOverlay("AbandonOverlay");
-            Transform column = OverlayColumn("ResultOverlay");
+            Transform column = OverlayColumn("ResultOverlay", false);
             TMP_FontAsset font = UiFactory.FindFont();
             string title = outcome.Finish == RunFinish.Victory
                 ? Loc.Get("ui.result.victory")
                 : outcome.Finish == RunFinish.Defeat ? Loc.Get("ui.result.defeat") : Loc.Get("ui.result.abandon");
-            Image plate = column.parent.GetComponent<Image>();
+            Image plate = column.GetComponent<Image>();
             if (plate != null)
             {
                 plate.sprite = null;
@@ -989,6 +1075,16 @@ namespace Umbral.Presentation.Battle
 
             if (report != null && report.Duplicate)
                 UiFactory.Label("ResultDuplicate", column, font, Loc.Get("ui.result.duplicate"));
+            if (outcome.Finish == RunFinish.Defeat)
+            {
+                int fallenWave = outcome.WaveReached;
+                UiFactory.Button("ResultCheckpoint", column, font, Loc.Get("ui.traveler.checkpoint"), () =>
+                {
+                    HiddenTravelers.NoteCheckpoint(ProfileService.Profile, routeId, fallenWave);
+                    ProfileService.Save();
+                    RestartRun(1);
+                });
+            }
             UiFactory.Button("ResultRepeat", column, font, Loc.Get("ui.result.repeat"), () =>
             {
                 GameLaunch.Prepare(ProfileService.Profile, routeId);
@@ -997,12 +1093,20 @@ namespace Umbral.Presentation.Battle
             UiFactory.Button("ResultContinue", column, font, Loc.Get("ui.result.continue"), () => SceneManager.LoadScene(menuScene));
         }
 
-        Transform OverlayColumn(string name)
+        RectTransform OverlayPanel(string name)
         {
             DestroyOverlay(name);
-            Canvas canvas = FindAnyObjectByType<Canvas>();
+            UiFactory.ClearSoundChipOverlays();
+            Canvas canvas = UiFactory.SceneCanvas();
             RectTransform panel = UiFactory.Full(name, canvas != null ? canvas.transform : transform);
-            return UiFactory.Column(panel);
+            UiFactory.Raise(panel.gameObject, 60);
+            return panel;
+        }
+
+        Transform OverlayColumn(string name, bool scroll)
+        {
+            RectTransform panel = OverlayPanel(name);
+            return scroll ? UiFactory.Column(panel) : UiFactory.Stack(panel);
         }
 
         static void DestroyOverlay(string name)
@@ -1094,10 +1198,7 @@ namespace Umbral.Presentation.Battle
                     + "\n" + strike.IntervalSeconds.ToString("0.##", CultureInfo.InvariantCulture) + " s · "
                     + strike.RangeTiles.ToString("0.#", CultureInfo.InvariantCulture)
                     + "\n" + Loc.Get("ui.battle.free");
-                if (_levelLabel != null)
-                    _levelLabel.text = hero.Level >= V1Math.LevelCap
-                        ? Loc.Get("ui.battle.level_max")
-                        : string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.level"), hero.Level + 1, V1Math.TrainingCost(hero.Level));
+                WriteLevels(profile, hero.Level, hero.ClassId, !string.IsNullOrEmpty(hero.SpecializationId), true, hero.Id, string.Empty);
                 return;
             }
 
@@ -1111,16 +1212,59 @@ namespace Umbral.Presentation.Battle
                     + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.company.level"), level) + "\n"
                     + chosen + "\n"
                     + Loc.Get("ui.battle.free");
-                if (_levelLabel != null)
-                    _levelLabel.text = level >= V1Math.LevelCap
-                        ? Loc.Get("ui.battle.level_max")
-                        : string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.level"), level + 1, V1Math.TrainingCost(level));
+                WriteLevels(profile, level, TavernBook.ClassIdOf(profile, unitId), !string.IsNullOrEmpty(TavernBook.SpecializationIdOf(profile, unitId)), false, string.Empty, unitId);
                 return;
             }
 
             _info.text = Loc.Get("ui.battle.info_empty");
             if (_levelLabel != null)
                 _levelLabel.text = Loc.Get("ui.battle.level_need");
+            ShowStep(false, false);
+        }
+
+        void WriteLevels(ProfileState profile, int level, string classId, bool specialized, bool hero, string heroId, string unitId)
+        {
+            if (_levelLabel == null)
+                return;
+            if (level >= V1Math.LevelCap)
+            {
+                _levelLabel.text = Loc.Get("ui.battle.level_max");
+                ShowStep(false, false);
+                return;
+            }
+
+            bool classGate = level == V1Math.ClassLevel - 1;
+            bool specGate = level == V1Math.SpecializationLevel - 1 && !string.IsNullOrEmpty(classId);
+            if (classGate || specGate)
+            {
+                int cost = V1Math.TrainingCost(level);
+                _levelLabel.text = string.Format(CultureInfo.InvariantCulture, Loc.Get(specGate ? "ui.tavern.train_spec" : "ui.tavern.train_class"), cost);
+                ShowStep(false, false);
+                return;
+            }
+
+            int one = hero ? TavernBook.QuoteTraining(profile, heroId, 1) : TavernBook.QuoteUnitTraining(profile, unitId, 1);
+            _levelLabel.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.level"), level + 1, one > 0 ? one : V1Math.TrainingCost(level));
+            int room = TavernBook.StepsBeforeChoice(level, classId, specialized);
+            int five = room >= 5
+                ? (hero ? TavernBook.QuoteTraining(profile, heroId, 5) : TavernBook.QuoteUnitTraining(profile, unitId, 5))
+                : 0;
+            int until = room > 1
+                ? (hero ? TavernBook.QuoteTraining(profile, heroId, room) : TavernBook.QuoteUnitTraining(profile, unitId, room))
+                : 0;
+            if (_levelFiveLabel != null && five > 0)
+                _levelFiveLabel.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.level_five"), five);
+            if (_levelUntilLabel != null && until > 0)
+                _levelUntilLabel.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.battle.level_until"), level + room, until);
+            ShowStep(five > 0, until > 0);
+        }
+
+        void ShowStep(bool five, bool until)
+        {
+            if (_levelFiveButton != null)
+                _levelFiveButton.gameObject.SetActive(five);
+            if (_levelUntilButton != null)
+                _levelUntilButton.gameObject.SetActive(until);
         }
 
         bool CanAfford(string unitId)
@@ -1145,6 +1289,20 @@ namespace Umbral.Presentation.Battle
             }
 
             return false;
+        }
+
+        int DeployedEntity(string token)
+        {
+            if (_simulation == null || string.IsNullOrEmpty(token))
+                return -1;
+            UnitView[] units = _simulation.CopyUnits();
+            for (int i = 0; i < units.Length; i++)
+            {
+                if (units[i].Token == token)
+                    return units[i].EntityId;
+            }
+
+            return -1;
         }
 
         void ReadPointers()
@@ -1296,6 +1454,13 @@ namespace Umbral.Presentation.Battle
         {
             ProfileState profile = ProfileService.Profile;
             bool hold = _dragging || _choosing || _simulation.Paused;
+            if (_simulation.CopyUnits().Length == 0)
+            {
+                _autoArmed = false;
+                _autoLeft = 0f;
+                return;
+            }
+
             if (profile != null && profile.AutoAdvance && _simulation.CanStartWave && !hold)
             {
                 if (!_autoArmed)
@@ -1406,16 +1571,37 @@ namespace Umbral.Presentation.Battle
             for (int i = 0; i < _rosterIds.Count; i++)
             {
                 string id = _rosterIds[i];
-                GameObject button = GameObject.Find("Roster_" + id);
-                if (button == null)
-                    continue;
-                TMP_Text label = button.GetComponentInChildren<TMP_Text>();
-                if (label == null)
-                    continue;
-                label.text = NameOf(id) + "\n"
+                WriteSeat("Roster_" + id, NameOf(id) + "\n"
                     + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.company.level"), TavernBook.LevelOf(profile, id)) + "\n"
-                    + ProgressClass(profile, id);
+                    + ProgressClass(profile, id));
             }
+
+            if (profile.Heroes == null)
+                return;
+            for (int i = 0; i < profile.Heroes.Count; i++)
+            {
+                RecruitedHero hero = profile.Heroes[i];
+                if (hero == null)
+                    continue;
+                WriteSeat("Team_" + hero.Id, TeamCaption(hero));
+            }
+        }
+
+        static void WriteSeat(string name, string caption)
+        {
+            GameObject button = GameObject.Find(name);
+            if (button == null)
+                return;
+            TMP_Text label = button.GetComponentInChildren<TMP_Text>();
+            if (label != null)
+                label.text = caption;
+        }
+
+        static string TeamCaption(RecruitedHero hero)
+        {
+            return HeroLabel(hero) + "\n"
+                + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.company.level"), hero.Level) + "\n"
+                + ClassName(hero);
         }
 
         string ProgressClass(ProfileState profile, string unitId)
@@ -1445,12 +1631,13 @@ namespace Umbral.Presentation.Battle
         {
             CloseChoice();
             _choosing = true;
-            Canvas canvas = FindAnyObjectByType<Canvas>();
+            Canvas canvas = UiFactory.SceneCanvas();
             if (canvas == null)
                 return;
             TMP_FontAsset font = UiFactory.FindFont();
             var root = new GameObject("BattleChoice", typeof(RectTransform));
             root.transform.SetParent(canvas.transform, false);
+            UiFactory.Raise(root, 60);
             var rect = root.GetComponent<RectTransform>();
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
@@ -1516,7 +1703,19 @@ namespace Umbral.Presentation.Battle
                 Button pick = UiFactory.Button("BattlePick_" + choice, choiceColumn, font, caption, () => ConfirmChoice(hero, unit, choice));
                 LayoutElement pickLayout = pick.GetComponent<LayoutElement>();
                 if (pickLayout != null)
-                    pickLayout.preferredHeight = 156f;
+                {
+                    pickLayout.minHeight = 176f;
+                    pickLayout.preferredHeight = 196f;
+                }
+
+                RecruitedHero shown = string.IsNullOrEmpty(heroId) ? null : TavernBook.FindHero(profile, heroId);
+                string race = shown == null ? string.Empty : shown.RaceId;
+                int previewLevel = spec ? V1Math.SpecializationLevel : V1Math.ClassLevel;
+                string previewClass = spec
+                    ? (shown == null ? TavernBook.ClassIdOf(profile, unitId) : shown.ClassId)
+                    : choice;
+                string previewSpec = spec ? choice : string.Empty;
+                UiFactory.ShowPortrait(pick, ArtBindings.Preview(race, previewLevel, previewClass, previewSpec));
             }
 
             UiFactory.Button("BattleChoiceCancel", choiceColumn, font, Loc.Get("ui.common.cancel"), CloseChoice);
@@ -1592,7 +1791,21 @@ namespace Umbral.Presentation.Battle
             LayoutElement infoLayout = _info.gameObject.AddComponent<LayoutElement>();
             infoLayout.minHeight = 160f;
             infoLayout.flexibleHeight = 1f;
-            _levelLabel = ButtonLabel("LevelButton", info, font, LevelSelected, out _levelButton);
+            Transform levels = Row("LevelRow", info, 84f);
+            LayoutElement levelRow = levels.GetComponent<LayoutElement>();
+            if (levelRow != null)
+            {
+                levelRow.flexibleHeight = 0f;
+                levelRow.minHeight = 76f;
+                levelRow.preferredHeight = 84f;
+            }
+
+            _levelLabel = ButtonLabel("LevelButton", levels, font, LevelSelected, out _levelButton);
+            _levelFiveLabel = ButtonLabel("LevelFive", levels, font, LevelFive, out _levelFiveButton);
+            _levelUntilLabel = ButtonLabel("LevelUntil", levels, font, LevelUntil, out _levelUntilButton);
+            StretchLevel(_levelButton);
+            StretchLevel(_levelFiveButton);
+            StretchLevel(_levelUntilButton);
             Transform controls = Row("BattleControls", info, UiMetrics.ButtonHeight);
             _pauseLabel = ButtonLabel("PauseButton", controls, font, TogglePause, out _);
             _speedLabel = ButtonLabel("SpeedButton", controls, font, ToggleSpeed, out _);
@@ -1603,6 +1816,13 @@ namespace Umbral.Presentation.Battle
             _autoLabel.text = Loc.Get("ui.battle.auto");
             _repeatLabel = ButtonLabel("AutoRepeatButton", info, font, ToggleRepeat, out _);
             _repeatLabel.text = Loc.Get("ui.battle.repeat");
+            Transform fieldRow = Row("FieldControls", info, UiMetrics.ButtonHeight);
+            _recallLabel = ButtonLabel("RecallButton", fieldRow, font, SellSelected, out _recallButton);
+            _recallLabel.text = Loc.Get("ui.battle.recall");
+            TMP_Text companyLabel = ButtonLabel("CompanyButton", fieldRow, font, ShowCompanyModal, out _companyButton);
+            companyLabel.text = Loc.Get("ui.battle.company");
+            LiftStatus();
+            EnsureWaveStrip();
 
             var window = new GameObject("MapWindow", typeof(RectTransform));
             window.transform.SetParent(parent, false);
@@ -1643,9 +1863,7 @@ namespace Umbral.Presentation.Battle
                 {
                     RecruitedHero hero = prepared[i];
                     string heroId = hero.Id;
-                    string caption = HeroLabel(hero) + "\n"
-                        + string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.company.level"), hero.Level) + "\n"
-                        + ClassName(hero);
+                    string caption = TeamCaption(hero);
                     TMP_Text label = ButtonLabel("Team_" + hero.Id, dock, font, () => SelectHero(heroId), out Button button);
                     label.text = caption;
                     Seat(button, shown);
@@ -1715,6 +1933,23 @@ namespace Umbral.Presentation.Battle
             text.enableWordWrapping = true;
             text.raycastTarget = false;
             return text;
+        }
+
+        void MarkHit(BattleEvent battleEvent)
+        {
+            string family = null;
+            if (battleEvent.Token == "execute")
+                family = "critical";
+            else if (battleEvent.Token == "splash")
+                family = "impact";
+            else if (battleEvent.Token == "dot")
+                family = "poison";
+            else if (battleEvent.Token == "magic")
+                family = "burn";
+            else if (battleEvent.Token == "onkill")
+                family = "shadow";
+            if (family != null)
+                _world.PlayMark((float)battleEvent.X, (float)battleEvent.Y, family);
         }
 
         string StyleOf(BattleEvent battleEvent)
@@ -2136,6 +2371,20 @@ namespace Umbral.Presentation.Battle
             layout.minWidth = 120f;
             layout.flexibleWidth = 1f;
             return text;
+        }
+
+        static void StretchLevel(Button button)
+        {
+            if (button == null)
+                return;
+            LayoutElement layout = button.GetComponent<LayoutElement>();
+            if (layout == null)
+                return;
+            layout.minWidth = 0f;
+            layout.minHeight = 72f;
+            layout.preferredHeight = 76f;
+            layout.flexibleWidth = 1f;
+            layout.flexibleHeight = 0f;
         }
 
         static TMP_Text ButtonLabel(string name, Transform parent, TMP_FontAsset font, UnityEngine.Events.UnityAction action, out Button button)

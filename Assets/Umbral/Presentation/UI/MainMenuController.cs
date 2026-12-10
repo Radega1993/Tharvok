@@ -42,6 +42,7 @@ namespace Umbral.Presentation.UI
             ArrangeColumns();
             ArtBackdrop.Show(title);
             ArtAudio.StartMusic();
+            TravelerPresence.OnMainMenu(status);
             OfferFirstSteps();
         }
 
@@ -138,9 +139,10 @@ namespace Umbral.Presentation.UI
         void ShowConfirmNew()
         {
             MenuPanels.Close();
-            Canvas canvas = FindAnyObjectByType<Canvas>();
+            Canvas canvas = UiFactory.SceneCanvas();
             Transform parent = canvas != null ? canvas.transform : transform;
             RectTransform panel = UiFactory.Full("MenuOverlay", parent);
+            UiFactory.Raise(panel.gameObject, 30);
             Transform column = UiFactory.Column(panel);
             TMP_FontAsset font = UiFactory.FindFont();
             UiFactory.Label("CorruptTitle", column, font, Loc.Get("ui.menu.corrupt"));

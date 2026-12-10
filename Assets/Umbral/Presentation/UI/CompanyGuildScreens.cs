@@ -64,7 +64,9 @@ namespace Umbral.Presentation.UI
             RectTransform root = Shell();
             TMP_FontAsset font = UiFactory.FindFont();
             Header(root, font, catalog, status, "guild");
+            BindBanner(root, catalog, status);
             RectTransform body = Band(root, "GuildBody", 0.10f, 0.91f);
+            TravelerPresence.PlacePaw(root, 2, status);
             RectTransform list = Pane(body, "GuildList", 0f, 0.61f);
             RectTransform detail = Pane(body, "GuildDetail", 0.61f, 1f);
             int count = profile == null || profile.Heroes == null ? 0 : profile.Heroes.Count;
@@ -88,6 +90,225 @@ namespace Umbral.Presentation.UI
             LayoutElement guildBackLayout = guildBack.GetComponent<LayoutElement>();
             if (guildBackLayout != null)
                 guildBackLayout.ignoreLayout = true;
+            if (profile == null || !HiddenTravelers.Has(profile, HiddenTravelers.Forge))
+            {
+                Button anvil = UiFactory.Button("GuildAnvil", guildFoot, font, "Yunque", () => TravelerPresence.TapAnvil(catalog, status));
+                RectTransform anvilRect = anvil.GetComponent<RectTransform>();
+                anvilRect.anchorMin = new Vector2(0.02f, 0.12f);
+                anvilRect.anchorMax = new Vector2(0.16f, 0.88f);
+                anvilRect.offsetMin = Vector2.zero;
+                anvilRect.offsetMax = Vector2.zero;
+                LayoutElement anvilLayout = anvil.GetComponent<LayoutElement>();
+                if (anvilLayout != null)
+                    anvilLayout.ignoreLayout = true;
+            }
+            Transform paw = root.Find("TravelerPaw_2");
+            if (paw != null)
+                paw.SetAsLastSibling();
+        }
+
+        public static void FillBattleCompany(
+            RectTransform panel,
+            ProfileState profile,
+            string selectedId,
+            UnityAction<string> select,
+            UnityAction<string, bool> change,
+            UnityAction close)
+        {
+            if (panel == null)
+                return;
+            TMP_FontAsset font = UiFactory.FindFont();
+            List<RecruitedHero> members = CompanyRoster.Members(profile);
+            var bench = new List<RecruitedHero>();
+            if (profile != null && profile.Heroes != null)
+            {
+                for (int i = 0; i < profile.Heroes.Count; i++)
+                {
+                    RecruitedHero hero = profile.Heroes[i];
+                    if (hero != null && !CompanyRoster.Contains(profile, hero.Id))
+                        bench.Add(hero);
+                }
+            }
+
+            RecruitedHero selected = Find(profile, selectedId);
+            if (selected == null && members.Count > 0)
+                selected = members[0];
+            if (selected == null && bench.Count > 0)
+                selected = bench[0];
+            string shownId = selected == null ? string.Empty : selected.Id;
+
+            RectTransform body = Band(panel, "BattleCompanyBody", 0.11f, 0.90f);
+            RectTransform list = Pane(body, "BattleCompanyList", 0f, 0.62f);
+            RectTransform detail = Pane(body, "BattleCompanyDetail", 0.62f, 1f);
+            Title(list, font, Loc.Get("ui.battle.company_title"), members.Count.ToString(CultureInfo.InvariantCulture) + "/" + CompanyRoster.Cap.ToString(CultureInfo.InvariantCulture));
+            Transform content = BattleRosterScroll(list);
+            BattleGrid(content, font, profile, members, shownId, select);
+            Heading(content, font, Loc.Get("ui.battle.bench"));
+            BattleGrid(content, font, profile, bench, shownId, select);
+
+            RectTransform column = InspectorColumn(detail);
+            if (selected == null)
+                Line(column, font, Loc.Get("ui.company.empty"));
+            else
+            {
+                Stamp(column, ArtBindings.Character(selected.RaceId, selected.Level, selected.ClassId, selected.SpecializationId), 0.28f, true);
+                Line(column, font, HeroName(selected) + "\n" + RaceTitle(selected.RaceId) + " · " + ClassTitle(selected) + "\n" + LevelText(selected) + " / 99 · " + Grade(selected));
+                Stats(column, font, profile, selected);
+                Line(column, font, Loc.Get("ui.guild.growth") + "\n" + Loc.Get("ui.stat.physical") + " +" + selected.PhysicalGrowth.ToString(CultureInfo.CurrentCulture) + "    " + Loc.Get("ui.stat.magic") + " +" + selected.MagicGrowth.ToString(CultureInfo.CurrentCulture));
+                int physical = Mathf.RoundToInt((float)(TavernRules.Aptitude(selected.RaceId, true, selected.PhysicalBase, selected.PhysicalGrowth) * 100d));
+                int magic = Mathf.RoundToInt((float)(TavernRules.Aptitude(selected.RaceId, false, selected.MagicBase, selected.MagicGrowth) * 100d));
+                Line(column, font, Loc.Get("ui.guild.potential") + " F " + physical.ToString(CultureInfo.InvariantCulture) + "%   M " + magic.ToString(CultureInfo.InvariantCulture) + "%");
+                BattleGear(column, font, profile, selected);
+                KitLine(column, font, selected);
+                bool inside = CompanyRoster.Contains(profile, selected.Id);
+                string id = selected.Id;
+                Button action = UiFactory.Button(
+                    inside ? "CompanyOut_" + id : "CompanyIn_" + id,
+                    column,
+                    font,
+                    Loc.Get(inside ? "ui.battle.remove" : "ui.battle.add"),
+                    () =>
+                    {
+                        if (change != null)
+                            change(id, !inside);
+                    });
+                if (!inside && members.Count >= CompanyRoster.Cap)
+                    action.interactable = false;
+            }
+
+            RectTransform foot = Band(panel, "BattleCompanyFoot", 0.01f, 0.10f);
+            Button back = UiFactory.Button("CompanyClose", foot, font, Loc.Get("ui.common.back"), close);
+            RectTransform backRect = back.GetComponent<RectTransform>();
+            backRect.anchorMin = new Vector2(0.78f, 0.12f);
+            backRect.anchorMax = new Vector2(0.98f, 0.88f);
+            backRect.offsetMin = Vector2.zero;
+            backRect.offsetMax = Vector2.zero;
+            LayoutElement backLayout = back.GetComponent<LayoutElement>();
+            if (backLayout != null)
+                backLayout.ignoreLayout = true;
+        }
+
+        static Transform BattleRosterScroll(RectTransform pane)
+        {
+            var viewport = new GameObject("BattleRosterScroll", typeof(RectTransform));
+            viewport.transform.SetParent(pane, false);
+            var view = viewport.GetComponent<RectTransform>();
+            view.anchorMin = new Vector2(0.03f, 0.02f);
+            view.anchorMax = new Vector2(0.97f, 0.88f);
+            view.offsetMin = Vector2.zero;
+            view.offsetMax = Vector2.zero;
+            viewport.AddComponent<RectMask2D>();
+            var hit = viewport.AddComponent<Image>();
+            hit.color = new Color(0f, 0f, 0f, 0.01f);
+            var scroll = viewport.AddComponent<ScrollRect>();
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 28f;
+            scroll.viewport = view;
+            var content = new GameObject("BattleRosterContent", typeof(RectTransform));
+            content.transform.SetParent(viewport.transform, false);
+            var contentRect = content.GetComponent<RectTransform>();
+            contentRect.anchorMin = new Vector2(0f, 1f);
+            contentRect.anchorMax = new Vector2(1f, 1f);
+            contentRect.pivot = new Vector2(0.5f, 1f);
+            contentRect.anchoredPosition = Vector2.zero;
+            contentRect.sizeDelta = new Vector2(0f, 0f);
+            var layout = content.AddComponent<VerticalLayoutGroup>();
+            layout.spacing = 8f;
+            layout.padding = new RectOffset(4, 4, 4, 12);
+            layout.childAlignment = TextAnchor.UpperLeft;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+            var fitter = content.AddComponent<ContentSizeFitter>();
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            scroll.content = contentRect;
+            return content.transform;
+        }
+
+        static void Heading(Transform parent, TMP_FontAsset font, string value)
+        {
+            TMP_Text text = Line(parent, font, value);
+            text.fontStyle = FontStyles.Bold;
+            text.alignment = TextAlignmentOptions.Left;
+        }
+
+        static void BattleGrid(Transform parent, TMP_FontAsset font, ProfileState profile, List<RecruitedHero> heroes, string selectedId, UnityAction<string> select)
+        {
+            if (heroes == null || heroes.Count == 0)
+                return;
+            const int columns = 3;
+            int rows = (heroes.Count + columns - 1) / columns;
+            float height = rows * 222f + 16f;
+            var gridGo = new GameObject("BattleCards", typeof(RectTransform));
+            gridGo.transform.SetParent(parent, false);
+            var grid = gridGo.AddComponent<GridLayoutGroup>();
+            grid.cellSize = new Vector2(196f, 210f);
+            grid.spacing = new Vector2(12f, 12f);
+            grid.padding = new RectOffset(8, 8, 4, 8);
+            grid.childAlignment = TextAnchor.UpperLeft;
+            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = columns;
+            var layout = gridGo.AddComponent<LayoutElement>();
+            layout.minHeight = height;
+            layout.preferredHeight = height;
+            layout.flexibleWidth = 1f;
+            for (int i = 0; i < heroes.Count; i++)
+            {
+                RecruitedHero hero = heroes[i];
+                if (hero == null)
+                    continue;
+                string heroId = hero.Id;
+                Button card = Face(gridGo.transform, "BattleHero_" + heroId, heroId == selectedId);
+                card.onClick.AddListener(() =>
+                {
+                    if (select != null)
+                        select(heroId);
+                });
+                Stamp(card.transform, ArtBindings.Character(hero.RaceId, hero.Level, hero.ClassId, hero.SpecializationId), 0.52f);
+                Caption(card.transform, font, HeroName(hero) + "\n" + LevelText(hero) + " · " + ClassTitle(hero));
+                Badge(card.transform, font, profile, hero);
+            }
+        }
+
+        static void BattleGear(RectTransform parent, TMP_FontAsset font, ProfileState profile, RecruitedHero hero)
+        {
+            var rowGo = new GameObject("WornGear", typeof(RectTransform));
+            rowGo.transform.SetParent(parent, false);
+            var row = rowGo.AddComponent<HorizontalLayoutGroup>();
+            row.spacing = 6f;
+            row.childControlWidth = true;
+            row.childControlHeight = true;
+            row.childForceExpandWidth = true;
+            row.childForceExpandHeight = true;
+            var layout = rowGo.AddComponent<LayoutElement>();
+            layout.minHeight = 78f;
+            layout.preferredHeight = 78f;
+            layout.flexibleWidth = 1f;
+            BattleWorn(rowGo.transform, font, profile, hero, "weapon");
+            BattleWorn(rowGo.transform, font, profile, hero, "armor");
+            BattleWorn(rowGo.transform, font, profile, hero, "accessory");
+        }
+
+        static void BattleWorn(Transform parent, TMP_FontAsset font, ProfileState profile, RecruitedHero hero, string slot)
+        {
+            string itemId = slot == "armor" ? hero.ArmorId : slot == "accessory" ? hero.AccessoryId : hero.WeaponId;
+            OwnedItem worn = TavernBook.FindItem(profile, itemId);
+            string offer = worn == null ? string.Empty : worn.OfferId;
+            var go = new GameObject("Worn_" + slot, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var image = go.AddComponent<Image>();
+            image.color = new Color(0.1f, 0.11f, 0.1f, 0.9f);
+            image.raycastTarget = false;
+            go.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            Picture(go.transform, SlotIcon(slot, offer), 0.04f, 0.1f, 0.42f, 0.9f);
+            string name = string.IsNullOrEmpty(offer) ? Loc.Get("ui.battle.empty_slot") : ItemTitle(offer);
+            var caption = Note(go.transform, font, Loc.Get("ui.slot." + slot) + "\n" + name, 14f);
+            caption.alignment = TextAlignmentOptions.MidlineLeft;
+            var rect = caption.rectTransform;
+            rect.anchorMin = new Vector2(0.44f, 0.06f);
+            rect.anchorMax = new Vector2(0.98f, 0.94f);
         }
 
         static void Slots(RectTransform parent, TMP_FontAsset font, CatalogDocument catalog, TMP_Text status, ProfileState profile, List<RecruitedHero> members)
@@ -147,7 +368,7 @@ namespace Umbral.Presentation.UI
             contentRect.pivot = new Vector2(0f, 1f);
             contentRect.anchoredPosition = Vector2.zero;
             float width = 860f;
-            Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+            Canvas canvas = UiFactory.SceneCanvas();
             if (canvas != null)
             {
                 float canvasWidth = canvas.GetComponent<RectTransform>().rect.width;
@@ -188,56 +409,72 @@ namespace Umbral.Presentation.UI
 
         static void Inspector(RectTransform parent, TMP_FontAsset font, CatalogDocument catalog, TMP_Text status, ProfileState profile, RecruitedHero hero, bool company)
         {
-            Stack(parent);
+            RectTransform column = InspectorColumn(parent);
             if (hero == null)
             {
-                Line(parent, font, Loc.Get("ui.company.empty"));
+                Line(column, font, Loc.Get("ui.company.empty"));
                 return;
             }
 
-            Stamp(parent, ArtBindings.Character(hero.RaceId, hero.Level, hero.ClassId, hero.SpecializationId), 0.34f);
+            Stamp(column, ArtBindings.Character(hero.RaceId, hero.Level, hero.ClassId, hero.SpecializationId), 0.34f, true);
             string id = hero.Id;
-            Line(parent, font, HeroName(hero) + "\n" + RaceTitle(hero.RaceId) + " · " + ClassTitle(hero) + "\n" + Loc.Get("ui.company.grade") + " " + Grade(hero));
-            NameField(parent, font, catalog, status, profile, hero, false);
-            Stats(parent, font, profile, hero);
-            GearRow(parent, font, catalog, status, profile, hero);
-            KitLine(parent, font, hero);
+            Line(column, font, HeroName(hero) + "\n" + RaceTitle(hero.RaceId) + " · " + ClassTitle(hero) + "\n" + Loc.Get("ui.company.grade") + " " + Grade(hero));
+            NameField(column, font, catalog, status, profile, hero, false);
+            Stats(column, font, profile, hero);
+            GearRow(column, font, catalog, status, profile, hero);
+            KitLine(column, font, hero);
             if (company)
-                UiFactory.Button("CompanyGearEdit_" + id, parent, font, Loc.Get("ui.company.edit_gear"), () => { _gear = true; _slot = "weapon"; ShowCompany(catalog, status); });
+                UiFactory.Button("CompanyGearEdit_" + id, column, font, Loc.Get("ui.company.edit_gear"), () => { _gear = true; _slot = "weapon"; ShowCompany(catalog, status); });
         }
 
         static void GuildInspector(RectTransform parent, TMP_FontAsset font, CatalogDocument catalog, TMP_Text status, ProfileState profile, RecruitedHero hero)
         {
-            Stack(parent);
+            RectTransform column = InspectorColumn(parent);
             if (profile == null || hero == null)
             {
-                Line(parent, font, Loc.Get("ui.guild.empty"));
-                UiFactory.Button("GuildBackInline", parent, font, Loc.Get("ui.common.back"), MenuPanels.Close);
+                Line(column, font, Loc.Get("ui.guild.empty"));
+                UiFactory.Button("GuildBackInline", column, font, Loc.Get("ui.common.back"), MenuPanels.Close);
                 return;
             }
 
-            Stamp(parent, ArtBindings.Character(hero.RaceId, hero.Level, hero.ClassId, hero.SpecializationId), 0.28f);
-            Line(parent, font, HeroName(hero) + "\n" + RaceTitle(hero.RaceId) + " · " + ClassTitle(hero) + "\n" + LevelText(hero) + " / 99 · " + Grade(hero));
-            NameField(parent, font, catalog, status, profile, hero, true);
-            Stats(parent, font, profile, hero);
-            Line(parent, font, Loc.Get("ui.guild.growth") + "\n" + Loc.Get("ui.stat.physical") + " +" + hero.PhysicalGrowth.ToString(CultureInfo.CurrentCulture) + "    " + Loc.Get("ui.stat.magic") + " +" + hero.MagicGrowth.ToString(CultureInfo.CurrentCulture));
-            Line(parent, font, Loc.Get("ui.company.projection_short") + " " + hero.Level.ToString(CultureInfo.InvariantCulture) + " · 36 · 67 · 99");
+            Stamp(column, ArtBindings.Character(hero.RaceId, hero.Level, hero.ClassId, hero.SpecializationId), 0.28f, true);
+            Line(column, font, HeroName(hero) + "\n" + RaceTitle(hero.RaceId) + " · " + ClassTitle(hero) + "\n" + LevelText(hero) + " / 99 · " + Grade(hero));
+            NameField(column, font, catalog, status, profile, hero, true);
+            Stats(column, font, profile, hero);
+            Line(column, font, Loc.Get("ui.guild.growth") + "\n" + Loc.Get("ui.stat.physical") + " +" + hero.PhysicalGrowth.ToString(CultureInfo.CurrentCulture) + "    " + Loc.Get("ui.stat.magic") + " +" + hero.MagicGrowth.ToString(CultureInfo.CurrentCulture));
+            Line(column, font, Loc.Get("ui.company.projection_short") + " " + hero.Level.ToString(CultureInfo.InvariantCulture) + " · 36 · 67 · 99");
             string heroId = hero.Id;
-            int one = TavernBook.QuoteTraining(profile, heroId, 1);
-            Train(parent, font, catalog, status, profile, hero, 1, one);
-            Train(parent, font, catalog, status, profile, hero, 5, TavernBook.QuoteTraining(profile, heroId, 5));
-            Train(parent, font, catalog, status, profile, hero, 10, TavernBook.QuoteTraining(profile, heroId, 10));
-            Train(parent, font, catalog, status, profile, hero, 99, TavernBook.QuoteTraining(profile, heroId, 99));
-            if (one > 0)
-                UiFactory.Button("GuildTrain_" + heroId, parent, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.guild.train"), one), () => TrainSteps(catalog, status, profile, heroId, 1));
+            bool classGate = hero.Level == V1Math.ClassLevel - 1;
+            bool specGate = hero.Level == V1Math.SpecializationLevel - 1 && !string.IsNullOrEmpty(hero.ClassId);
+            if (classGate || specGate)
+            {
+                int cost = V1Math.TrainingCost(hero.Level);
+                string key = specGate ? "ui.tavern.train_spec" : "ui.tavern.train_class";
+                UiFactory.Button("GuildClass_" + heroId, column, font, string.Format(CultureInfo.InvariantCulture, Loc.Get(key), cost), () => MenuPanels.RequestClass(catalog, status, heroId, specGate));
+            }
+            else if (hero.Level < V1Math.LevelCap)
+            {
+                int room = TavernBook.StepsBeforeChoice(profile, heroId);
+                Transform row = TrainRow(column);
+                Train(row, font, catalog, status, profile, hero, 1, TavernBook.QuoteTraining(profile, heroId, 1));
+                if (room >= 5)
+                    Train(row, font, catalog, status, profile, hero, 5, TavernBook.QuoteTraining(profile, heroId, 5));
+                if (room > 1)
+                {
+                    int quote = TavernBook.QuoteTraining(profile, heroId, room);
+                    int target = hero.Level + room;
+                    if (quote > 0)
+                        FitTrain(UiFactory.Button("GuildTrainUntil_" + heroId, row, font, string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.guild.until"), target, quote), () => TrainSteps(catalog, status, profile, heroId, room)));
+                }
+            }
             int physical = Mathf.RoundToInt((float)(TavernRules.Aptitude(hero.RaceId, true, hero.PhysicalBase, hero.PhysicalGrowth) * 100d));
             int magic = Mathf.RoundToInt((float)(TavernRules.Aptitude(hero.RaceId, false, hero.MagicBase, hero.MagicGrowth) * 100d));
-            Line(parent, font, Loc.Get("ui.guild.potential") + " F " + physical.ToString(CultureInfo.InvariantCulture) + "%   M " + magic.ToString(CultureInfo.InvariantCulture) + "%");
-            UiFactory.Button("GuildGear_" + heroId, parent, font, Loc.Get("ui.guild.see_gear"), () => { _gear = true; ShowCompany(catalog, status); });
+            Line(column, font, Loc.Get("ui.guild.potential") + " F " + physical.ToString(CultureInfo.InvariantCulture) + "%   M " + magic.ToString(CultureInfo.InvariantCulture) + "%");
+            UiFactory.Button("GuildGear_" + heroId, column, font, Loc.Get("ui.guild.see_gear"), () => { _gear = true; ShowCompany(catalog, status); });
             if (CompanyRoster.Contains(profile, heroId))
             {
-                Line(parent, font, Loc.Get("ui.company.in"));
-                UiFactory.Button("GuildLeave_" + heroId, parent, font, Loc.Get("ui.company.out"), () =>
+                Line(column, font, Loc.Get("ui.company.in"));
+                UiFactory.Button("GuildLeave_" + heroId, column, font, Loc.Get("ui.company.out"), () =>
                 {
                     CompanyRoster.TryRemove(profile, heroId);
                     ProfileService.Save();
@@ -246,7 +483,7 @@ namespace Umbral.Presentation.UI
             }
             else if (CompanyRoster.Members(profile).Count < CompanyRoster.Cap)
             {
-                UiFactory.Button("GuildJoin_" + heroId, parent, font, Loc.Get("ui.guild.join"), () =>
+                UiFactory.Button("GuildJoin_" + heroId, column, font, Loc.Get("ui.guild.join"), () =>
                 {
                     CompanyRoster.TryAdd(profile, heroId);
                     ProfileService.Save();
@@ -254,15 +491,58 @@ namespace Umbral.Presentation.UI
                 });
             }
             else
-                UiFactory.Button("GuildSwap_" + heroId, parent, font, Loc.Get("ui.guild.swap"), () => { _replace = true; ShowGuild(catalog, status); });
+                UiFactory.Button("GuildSwap_" + heroId, column, font, Loc.Get("ui.guild.swap"), () => { _replace = true; ShowGuild(catalog, status); });
         }
 
-        static void Train(RectTransform parent, TMP_FontAsset font, CatalogDocument catalog, TMP_Text status, ProfileState profile, RecruitedHero hero, int steps, int quote)
+        static Transform TrainRow(Transform parent)
+        {
+            var go = new GameObject("GuildTrainRow", typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var layout = go.AddComponent<HorizontalLayoutGroup>();
+            layout.spacing = 8f;
+            layout.childAlignment = TextAnchor.MiddleCenter;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = true;
+            var element = go.AddComponent<LayoutElement>();
+            element.minHeight = 76f;
+            element.preferredHeight = 84f;
+            element.flexibleWidth = 1f;
+            element.flexibleHeight = 0f;
+            return go.transform;
+        }
+
+        static void FitTrain(Button button)
+        {
+            if (button == null)
+                return;
+            LayoutElement layout = button.GetComponent<LayoutElement>();
+            if (layout != null)
+            {
+                layout.minWidth = 0f;
+                layout.preferredWidth = 0f;
+                layout.minHeight = 72f;
+                layout.preferredHeight = 76f;
+                layout.flexibleWidth = 1f;
+                layout.flexibleHeight = 0f;
+            }
+
+            TMP_Text label = button.GetComponentInChildren<TMP_Text>();
+            if (label == null)
+                return;
+            label.alignment = TextAlignmentOptions.Center;
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 13f;
+            label.fontSizeMax = 20f;
+        }
+
+        static void Train(Transform parent, TMP_FontAsset font, CatalogDocument catalog, TMP_Text status, ProfileState profile, RecruitedHero hero, int steps, int quote)
         {
             if (quote <= 0 || hero.Level >= V1Math.LevelCap)
                 return;
             string heroId = hero.Id;
-            UiFactory.Button("GuildTrain" + steps + "_" + heroId, parent, font, "+" + steps.ToString(CultureInfo.InvariantCulture) + " · " + quote.ToString(CultureInfo.InvariantCulture), () => TrainSteps(catalog, status, profile, heroId, steps));
+            FitTrain(UiFactory.Button("GuildTrain" + steps + "_" + heroId, parent, font, "+" + steps.ToString(CultureInfo.InvariantCulture) + "\n" + quote.ToString(CultureInfo.InvariantCulture), () => TrainSteps(catalog, status, profile, heroId, steps)));
         }
 
         static void TrainSteps(CatalogDocument catalog, TMP_Text status, ProfileState profile, string heroId, int steps)
@@ -688,6 +968,23 @@ namespace Umbral.Presentation.UI
             go.AddComponent<LayoutElement>().minHeight = 48f;
         }
 
+        static void BindBanner(RectTransform root, CatalogDocument catalog, TMP_Text status)
+        {
+            if (root == null)
+                return;
+            Transform mark = root.Find("MenuHeader/HeaderLogo");
+            if (mark == null)
+                return;
+            Image image = mark.GetComponent<Image>();
+            if (image != null)
+                image.raycastTarget = true;
+            Button button = mark.GetComponent<Button>();
+            if (button == null)
+                button = mark.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(() => TravelerPresence.TapBanner(catalog, status));
+        }
+
         static void Header(RectTransform root, TMP_FontAsset font, CatalogDocument catalog, TMP_Text status, string active)
         {
             RectTransform bar = Band(root, "MenuHeader", 0.92f, 1f);
@@ -705,6 +1002,7 @@ namespace Umbral.Presentation.UI
                 rect.anchorMax = new Vector2(0.14f, 0.9f);
                 rect.offsetMin = Vector2.zero;
                 rect.offsetMax = Vector2.zero;
+                TravelerPresence.Frame(mark);
             }
 
             Tab(bar, font, catalog, status, "routes", Loc.Get("ui.campaign.title"), active, () => MenuPanels.Campaign(catalog, status));
@@ -724,10 +1022,11 @@ namespace Umbral.Presentation.UI
             purseRect.offsetMax = Vector2.zero;
             var purseText = purseGo.AddComponent<TextMeshProUGUI>();
             purseText.font = font;
-            purseText.fontSize = 22f;
+            purseText.fontSize = 18f;
             purseText.color = Ivory;
             purseText.alignment = TextAlignmentOptions.MidlineRight;
-            purseText.text = purse.ToString(CultureInfo.InvariantCulture) + "    " + stars.ToString(CultureInfo.InvariantCulture) + "/30";
+            purseText.enableWordWrapping = false;
+            purseText.text = string.Format(CultureInfo.InvariantCulture, Loc.Get("ui.header.balance"), purse, stars);
             purseText.raycastTarget = true;
             var purseHit = purseGo.AddComponent<Button>();
             purseHit.transition = Selectable.Transition.None;
@@ -1042,10 +1341,15 @@ namespace Umbral.Presentation.UI
             text.fontSize = 22f;
             text.color = Ivory;
             text.alignment = TextAlignmentOptions.MidlineLeft;
+            text.raycastTarget = false;
             text.rectTransform.offsetMin = new Vector2(14f, 4f);
             text.rectTransform.offsetMax = new Vector2(-14f, -4f);
             input.textComponent = text;
             input.text = hero.Name ?? string.Empty;
+            input.customCaretColor = true;
+            input.caretColor = Ivory;
+            input.caretWidth = 2;
+            input.selectionColor = new Color(0.94f, 0.76f, 0.36f, 0.35f);
             var placeholderGo = new GameObject("Placeholder", typeof(RectTransform));
             placeholderGo.transform.SetParent(go.transform, false);
             Stretch(placeholderGo.GetComponent<RectTransform>());
@@ -1054,12 +1358,30 @@ namespace Umbral.Presentation.UI
             placeholder.fontSize = 22f;
             placeholder.fontStyle = FontStyles.Italic;
             placeholder.color = new Color(0.78f, 0.72f, 0.58f, 0.65f);
+            placeholder.raycastTarget = false;
             placeholder.text = Loc.Get("ui.hero.rename");
             placeholder.alignment = TextAlignmentOptions.MidlineLeft;
             placeholder.rectTransform.offsetMin = new Vector2(14f, 4f);
             placeholder.rectTransform.offsetMax = new Vector2(-14f, -4f);
             input.placeholder = placeholder;
             input.characterLimit = 24;
+            var frame = go.AddComponent<Outline>();
+            frame.effectColor = new Color(0.62f, 0.45f, 0.24f, 0.85f);
+            frame.effectDistance = new Vector2(1.5f, -1.5f);
+            var face = go.GetComponent<Image>();
+            input.onSelect.AddListener(_ =>
+            {
+                face.color = new Color(0.18f, 0.15f, 0.08f, 1f);
+                frame.effectColor = Gold;
+                frame.effectDistance = new Vector2(2.5f, -2.5f);
+                input.ActivateInputField();
+            });
+            input.onDeselect.AddListener(_ =>
+            {
+                face.color = new Color(0.08f, 0.09f, 0.08f, 1f);
+                frame.effectColor = new Color(0.62f, 0.45f, 0.24f, 0.85f);
+                frame.effectDistance = new Vector2(1.5f, -1.5f);
+            });
             string heroId = hero.Id;
             input.onEndEdit.AddListener(value =>
             {
@@ -1167,9 +1489,11 @@ namespace Umbral.Presentation.UI
         static RectTransform Shell()
         {
             MenuPanels.Close();
-            Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+            UiFactory.ClearSoundChipOverlays();
+            Canvas canvas = UiFactory.SceneCanvas();
             var go = new GameObject("MenuOverlay", typeof(RectTransform));
             go.transform.SetParent(canvas != null ? canvas.transform : null, false);
+            UiFactory.Raise(go, 30);
             var rect = go.GetComponent<RectTransform>();
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
@@ -1261,9 +1585,22 @@ namespace Umbral.Presentation.UI
         static TMP_Text Line(Transform parent, TMP_FontAsset font, string value)
         {
             TMP_Text text = Caption(parent, font, value);
+            text.alignment = TextAlignmentOptions.TopLeft;
+            text.overflowMode = TextOverflowModes.Overflow;
+            int lines = 1;
+            if (!string.IsNullOrEmpty(value))
+            {
+                for (int i = 0; i < value.Length; i++)
+                {
+                    if (value[i] == '\n')
+                        lines++;
+                }
+            }
+
+            float height = 26f * lines + 10f;
             var layout = text.gameObject.AddComponent<LayoutElement>();
-            layout.minHeight = 48f;
-            layout.preferredHeight = 72f;
+            layout.minHeight = height;
+            layout.preferredHeight = height;
             layout.flexibleWidth = 1f;
             return text;
         }
@@ -1311,7 +1648,7 @@ namespace Umbral.Presentation.UI
             return button;
         }
 
-        static void Stamp(Transform parent, Sprite sprite, float height)
+        static void Stamp(Transform parent, Sprite sprite, float height, bool inLayout = false)
         {
             if (sprite == null)
                 return;
@@ -1321,12 +1658,65 @@ namespace Umbral.Presentation.UI
             image.sprite = sprite;
             image.preserveAspect = true;
             image.raycastTarget = false;
-            go.AddComponent<LayoutElement>().preferredHeight = 180f;
+            var element = go.AddComponent<LayoutElement>();
             var rect = go.GetComponent<RectTransform>();
+            if (inLayout)
+            {
+                element.minHeight = 112f;
+                element.preferredHeight = 128f;
+                element.flexibleWidth = 1f;
+                rect.anchorMin = new Vector2(0f, 1f);
+                rect.anchorMax = new Vector2(1f, 1f);
+                rect.pivot = new Vector2(0.5f, 1f);
+                rect.sizeDelta = new Vector2(0f, 128f);
+                return;
+            }
+
+            element.preferredHeight = 180f;
             rect.anchorMin = new Vector2(0.18f, 1f - height);
             rect.anchorMax = new Vector2(0.82f, 0.96f);
             rect.offsetMin = Vector2.zero;
             rect.offsetMax = Vector2.zero;
+        }
+
+        static RectTransform InspectorColumn(RectTransform pane)
+        {
+            var viewport = new GameObject("InspectorScroll", typeof(RectTransform));
+            viewport.transform.SetParent(pane, false);
+            var view = viewport.GetComponent<RectTransform>();
+            view.anchorMin = Vector2.zero;
+            view.anchorMax = Vector2.one;
+            view.offsetMin = new Vector2(22f, 22f);
+            view.offsetMax = new Vector2(-22f, -22f);
+            viewport.AddComponent<RectMask2D>();
+            var hit = viewport.AddComponent<Image>();
+            hit.color = new Color(0f, 0f, 0f, 0.01f);
+            var scroll = viewport.AddComponent<ScrollRect>();
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 28f;
+            scroll.viewport = view;
+
+            var content = new GameObject("InspectorContent", typeof(RectTransform));
+            content.transform.SetParent(viewport.transform, false);
+            var contentRect = content.GetComponent<RectTransform>();
+            contentRect.anchorMin = new Vector2(0f, 1f);
+            contentRect.anchorMax = new Vector2(1f, 1f);
+            contentRect.pivot = new Vector2(0.5f, 1f);
+            contentRect.anchoredPosition = Vector2.zero;
+            contentRect.sizeDelta = new Vector2(0f, 0f);
+            var layout = content.AddComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(8, 8, 4, 12);
+            layout.spacing = 6f;
+            layout.childAlignment = TextAnchor.UpperCenter;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+            var fitter = content.AddComponent<ContentSizeFitter>();
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            scroll.content = contentRect;
+            return contentRect;
         }
 
         static void Badge(Transform parent, TMP_FontAsset font, ProfileState profile, RecruitedHero hero)

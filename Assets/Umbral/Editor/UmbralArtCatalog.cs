@@ -57,6 +57,8 @@ namespace Umbral.EditorTools
             catalog.Audio = LoadAudio("Assets/Umbral/Audio");
             PutAudio(catalog.Audio, "Assets/Tharvok/Audio");
             PutAudio(catalog.Audio, "Assets/Tharvok/Audio/V1_1");
+            PutAudio(catalog.Audio, "Assets/Tharvok/Audio/Music", "*.mp3");
+            PutAudio(catalog.Audio, "Assets/Tharvok/Audio/Music", "*.ogg");
             EditorUtility.SetDirty(catalog);
             EnsureAtlas("Assets/Tharvok/Art/Units/Painted/PaintedUnits.spriteatlas", "Assets/Tharvok/Art/Units/Painted");
             EnsureAtlas("Assets/Tharvok/Art/Enemies/Painted/PaintedEnemies.spriteatlas", "Assets/Tharvok/Art/Enemies/Painted");
@@ -233,10 +235,15 @@ namespace Umbral.EditorTools
 
         static void PutAudio(List<AudioRef> list, string assetFolder)
         {
+            PutAudio(list, assetFolder, "*.wav");
+        }
+
+        static void PutAudio(List<AudioRef> list, string assetFolder, string pattern)
+        {
             string root = Abs(assetFolder);
             if (!Directory.Exists(root))
                 return;
-            string[] files = Directory.GetFiles(root, "*.wav", SearchOption.TopDirectoryOnly);
+            string[] files = Directory.GetFiles(root, pattern, SearchOption.TopDirectoryOnly);
             Array.Sort(files, StringComparer.Ordinal);
             for (int i = 0; i < files.Length; i++)
             {
